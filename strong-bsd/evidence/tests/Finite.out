@@ -1,0 +1,3 @@
+'FiniteTests.minimalDiscriminant_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTests.hasGoodReduction_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -1,0 +1,19 @@
+../../roth/tests/Tests.lean:54:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+../../roth/tests/Tests.lean:93:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sqrt2_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'textbook' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wrong_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -1,0 +1,12 @@
+{
+ "challenge_module": "Challenge",
+ "solution_module": "TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated",
+ "theorem_names": [
+  "WeierstrassCurve.Affine.fg_point_of_numberField"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ]
+}

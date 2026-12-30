@@ -1,0 +1,54 @@
+2026-12-30 03:37:29 patched-paranoid try 4 starts, 22 GB free
+exit code 137 at Wed Dec 30 03:53:41 AM EST 2026
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:11.97
+2026-12-30 03:53:41 patched-paranoid try 4 ran out of memory:
+Dec 30 03:53:40 computer kernel: Out of memory: Killed process 851941 (leanchecker-par) total-vm:19096092kB, anon-rss:15143776kB, file-rss:32kB, shmem-rss:0kB, UID:1000 pgta
+2026-12-30 03:56:02 patched-paranoid try 5 starts, 20 GB free
+exit code 137 at Wed Dec 30 04:12:15 AM EST 2026
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:13.64
+2026-12-30 04:12:16 patched-paranoid try 5 ran out of memory:
+Dec 30 04:12:14 computer kernel: Out of memory: Killed process 853924 (leanchecker-par) total-vm:19096028kB, anon-rss:15160340kB, file-rss:156kB, shmem-rss:0kB, UID:1000 pgt
+2026-12-30 04:13:46 patched-paranoid try 6 starts, 22 GB free
+exit code 137 at Wed Dec 30 04:28:58 AM EST 2026
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:12.51
+2026-12-30 04:28:59 patched-paranoid try 6 ran out of memory:
+Dec 30 04:28:57 computer kernel: Out of memory: Killed process 855911 (leanchecker-par) total-vm:19096028kB, anon-rss:15161472kB, file-rss:32kB, shmem-rss:0kB, UID:1000 pgta
+2026-12-30 04:31:09 patched-paranoid try 7 starts, 21 GB free
+exit code 137 at Wed Dec 30 04:55:55 AM EST 2026
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:46.21
+2026-12-30 04:55:55 patched-paranoid try 7 ran out of memory:
+Dec 30 04:55:54 computer kernel: Out of memory: Killed process 857508 (leanchecker-par) total-vm:19100128kB, anon-rss:15198888kB, file-rss:36kB, shmem-rss:0kB, UID:1000 pgta
+2026-12-30 04:59:15 patched-paranoid try 8 starts, 21 GB free
+exit code 137 at Wed Dec 30 05:31:57 AM EST 2026
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 32:41.63
+2026-12-30 05:31:58 patched-paranoid try 8 ran out of memory:
+Dec 30 05:31:56 computer kernel: Out of memory: Killed process 860349 (leanchecker-par) total-vm:19100128kB, anon-rss:15250360kB, file-rss:32kB, shmem-rss:0kB, UID:1000 pgta
+2026-12-30 05:33:28 patched-paranoid try 9 starts, 20 GB free
+exit code 137 at Wed Dec 30 06:09:07 AM EST 2026
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 35:39.07
+2026-12-30 06:09:07 patched-paranoid try 9 ran out of memory:
+Dec 30 06:09:06 computer kernel: Out of memory: Killed process 864246 (leanchecker-par) total-vm:19100128kB, anon-rss:15189992kB, file-rss:32kB, shmem-rss:0kB, UID:1000 pgta
+export unchanged?
+867c0ef9d30a770eb51ce4d3e336dc8b542b0b49249b70b2f5a85bf3f3076ab8  exports/patched/solution.ndjson
+PARANOID DONE Wed Dec 30 06:10:04 AM EST 2026
+2026-12-30 06:18:02 patched-paranoid try 10 starts, 25868 MB free
+Failed to kill unit sbsd-patched-paranoid-10-870729.scope: Failed to send signal SIGKILL to auxiliary processes: Invalid argument
+./paranoid-guarded.sh: line 21: 870735 Killed                  systemd-run --user --scope --collect --unit="$u" -p MemoryMax=25G -p MemorySwapMax=0 -p OOMPolicy=continue -q -- nice -n 5 choom -n 900 -- ./box.sh $n leanchecker-paranoid --silent --from-export $Q > /dev/null
+2026-12-30 07:24:08 patched-paranoid try 10 stopped: another program needed the memory
+2026-12-30 07:26:48 patched-paranoid try 11 starts, 21273 MB free
+Failed to kill unit sbsd-patched-paranoid-11-870729.scope: Failed to send signal SIGKILL to auxiliary processes: Invalid argument
+./paranoid-guarded.sh: line 21: 886450 Killed                  systemd-run --user --scope --collect --unit="$u" -p MemoryMax=25G -p MemorySwapMax=0 -p OOMPolicy=continue -q -- nice -n 5 choom -n 900 -- ./box.sh $n leanchecker-paranoid --silent --from-export $Q > /dev/null
+2026-12-30 08:20:33 patched-paranoid try 11 stopped: another program needed the memory
+2026-12-30 08:23:33 patched-paranoid try 12 starts, 22669 MB free
+Failed to kill unit sbsd-patched-paranoid-12-870729.scope: Failed to send signal SIGKILL to auxiliary processes: Invalid argument
+./paranoid-guarded.sh: line 21: 899285 Killed                  systemd-run --user --scope --collect --unit="$u" -p MemoryMax=25G -p MemorySwapMax=0 -p OOMPolicy=continue -q -- nice -n 5 choom -n 900 -- ./box.sh $n leanchecker-paranoid --silent --from-export $Q > /dev/null
+2026-12-30 08:40:19 patched-paranoid try 12 stopped: another program needed the memory
+2026-12-30 09:00:00 patched-paranoid try 13 starts, 21255 MB free
+Failed to kill unit sbsd-patched-paranoid-13-870729.scope: Failed to send signal SIGKILL to auxiliary processes: Invalid argument
+./paranoid-guarded.sh: line 21: 904940 Killed                  systemd-run --user --scope --collect --unit="$u" -p MemoryMax=25G -p MemorySwapMax=0 -p OOMPolicy=continue -q -- nice -n 5 choom -n 900 -- ./box.sh $n leanchecker-paranoid --silent --from-export $Q > /dev/null
+2026-12-30 09:24:40 patched-paranoid try 13 stopped: another program needed the memory
+2026-12-30 09:27:30 patched-paranoid try 14 starts, 23021 MB free
+Failed to kill unit sbsd-patched-paranoid-14-870729.scope: Failed to send signal SIGKILL to auxiliary processes: Invalid argument
+./paranoid-guarded.sh: line 21: 910699 Killed                  systemd-run --user --scope --collect --unit="$u" -p MemoryMax=25G -p MemorySwapMax=0 -p OOMPolicy=continue -q -- nice -n 5 choom -n 900 -- ./box.sh $n leanchecker-paranoid --silent --from-export $Q > /dev/null
+2026-12-30 10:33:09 patched-paranoid try 14 stopped: another program needed the memory
+2026-12-30 10:35:29 patched-paranoid try 15 starts, 21142 MB free

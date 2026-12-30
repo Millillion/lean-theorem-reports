@@ -1,0 +1,29 @@
+Running Lean paranoid kernel on solution
+Lean paranoid kernel rejected the solution
+Running Lean default kernel on solution
+error: Lean paranoid exited with 1
+Lean default kernel rejected the solution
+Command exited with non-zero status 1
+	Command being timed: "lake comparator --config bsd-b.json --challenge-from-export=exports/my-challenge.ndjson --solution-from-export=controls/fake.ndjson"
+	User time (seconds): 54.20
+	System time (seconds): 0.47
+	Percent of CPU this job got: 21%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:19.49
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 732864
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 10685
+	Voluntary context switches: 588
+	Involuntary context switches: 227
+	Swaps: 0
+	File system inputs: 16
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

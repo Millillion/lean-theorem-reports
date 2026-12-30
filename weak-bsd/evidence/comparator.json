@@ -1,0 +1,1 @@
+{"challenge_module":"Challenge","solution_module":"OAI.NumberTheory.BSD.WeakBSD","theorem_names":["WeierstrassCurve.Affine.Rat.weakBSD"],"permitted_axioms":["propext","Classical.choice","Quot.sound"],"external_kernels":{"Lean paranoid":["leanchecker-paranoid","--silent","--from-export"],"nanoda":["nanoda_bin"],"con-leche":["con-leche"],"con-ron":["con-ron"]}}

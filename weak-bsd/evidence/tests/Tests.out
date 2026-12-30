@@ -1,0 +1,9 @@
+'Method2.order_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Method2.weakBSD_iff_clay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Method2.rank_is_clay_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Method2.zero_iff_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Method2.local_factor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Method2.order_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Method2.wrong1_is_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Method2.wrong2_kills_every_L_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

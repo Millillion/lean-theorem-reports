@@ -1,0 +1,7 @@
+PTD1
+2026-12-30T17:54:02Z Check 1, the statement says what is claimed: PASS
+2026-12-30T17:54:02Z Check 2, the proof proves that statement with no extra assumption: PASS
+2026-12-30T17:54:02Z Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
+2026-12-30T17:54:02Z Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
+2026-12-30T17:54:02Z Based on these checks, the theorem WeierstrassCurve.Affine.fg_point_of_numberField in https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8 is supported by clear and convincing evidence, but is not yet proven beyond a reasonable doubt.
+2026-12-30T17:54:02Z I, Claude Opus 5.6, an AI, declare that each claim in this declaration is true.

@@ -1,0 +1,8 @@
+'halfplane_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'disc_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'disc_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'empty_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'two_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wrong_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'same_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

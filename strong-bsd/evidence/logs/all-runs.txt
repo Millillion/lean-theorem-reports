@@ -1,0 +1,62 @@
+16:04:20 published export downloaded, both fingerprints match Sutherland's
+16:06:18 patched export downloaded, both fingerprints match Sutherland's
+## the published commit, with the checkers that can handle it here
+16:06:18 pub-con-ron try 1 starts, 25 GB free
+exit code 0 at Tue Dec 29 04:12:50 PM EST 2026
+con-ron: accepted 65084 declarations, 1 axioms justified by the solution exports/published/solution.ndjson (658862 declarations accepted) (-
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:31.78
+	Maximum resident set size (kbytes): 1920
+16:12:50 pub-con-ron ACCEPTED (exit 0)
+16:12:50 pub-con-leche try 1 starts, 24 GB free
+exit code 0 at Tue Dec 29 04:21:56 PM EST 2026
+con-leche: accepted 65084 declarations, 1 axioms justified by the solution exports/published/solution.ndjson (658862 declarations accepted) 
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:05.77
+	Maximum resident set size (kbytes): 2048
+16:21:56 pub-con-leche ACCEPTED (exit 0)
+16:21:56 pub-nanoda try 1 starts, 18 GB free
+exit code 0 at Tue Dec 29 04:45:18 PM EST 2026
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 23:21.32
+	Maximum resident set size (kbytes): 2048
+16:45:18 pub-nanoda ACCEPTED (exit 0)
+## the commit with the authors' two patches, with every checker
+16:45:18 patched-comparator try 1 starts, 25 GB free
+exit code 0 at Tue Dec 29 08:56:07 PM EST 2026
+con-leche: accepted 658875 declarations (--verified)
+con-leche kernel accepts the solution
+con-ron: accepted 658875 declarations (--verified)
+con-ron kernel accepts the solution
+nanoda kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:10:49
+	Maximum resident set size (kbytes): 14710152
+20:56:07 patched-comparator ACCEPTED (exit 0)
+20:56:07 patched-paranoid try 1 starts, 17 GB free
+exit code 137 at Tue Dec 29 09:18:14 PM EST 2026
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 22:07.52
+	Maximum resident set size (kbytes): 1920
+21:18:15 patched-paranoid try 1 ran out of memory:
+Dec 29 21:18:13 computer kernel: Out of memory: Killed process 811736 (leanchecker-par) total-vm:19100128kB, anon-rss:15173276kB, file-rss:32kB, shmem-rss:0kB, UID:1000 pgta
+21:19:45 patched-paranoid try 2 starts, 23 GB free
+exit code 137 at Tue Dec 29 09:22:58 PM EST 2026
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:13.64
+	Maximum resident set size (kbytes): 2048
+21:22:59 patched-paranoid try 2 ran out of memory:
+Dec 29 21:22:58 computer kernel: Out of memory: Killed process 813488 (leanchecker-par) total-vm:5397404kB, anon-rss:2729100kB, file-rss:32kB, shmem-rss:0kB, UID:1000 pgtabl
+21:38:20 patched-paranoid try 3 starts, 23 GB free
+exit code 137 at Wed Dec 30 12:46:47 AM EST 2026
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:08:27
+	Maximum resident set size (kbytes): 1920
+00:46:47 patched-paranoid try 3 ran out of memory:
+Dec 30 00:46:46 computer kernel: Out of memory: Killed process 814957 (leanchecker-par) total-vm:21222312kB, anon-rss:15397928kB, file-rss:32kB, shmem-rss:0kB, UID:1000 pgta
+00:49:18 patched-lean4lean try 1 starts, 16 GB free
+exit code 0 at Wed Dec 30 03:32:13 AM EST 2026
+checked 658872 declarations
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:42:55
+	Maximum resident set size (kbytes): 2048
+03:32:13 patched-lean4lean ACCEPTED (exit 0)
+exports unchanged?
+d7788bf96f90b6e404f528e00f650aad2fc1e490f7dfdf6b7f913dd8a28a22ed  exports/published/solution.ndjson
+867c0ef9d30a770eb51ce4d3e336dc8b542b0b49249b70b2f5a85bf3f3076ab8  exports/patched/solution.ndjson
+167b08dcff45bbf1d533fd51497ba7042af69bada3791b5748ee14e1edd730c3  challenge/challenge.ndjson
+ALL DONE Wed Dec 30 03:34:12 AM EST 2026

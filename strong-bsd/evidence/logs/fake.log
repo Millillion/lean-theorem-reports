@@ -1,0 +1,83 @@
+Running Lean paranoid kernel on solution
+Lean paranoid kernel rejected the solution
+Running con-leche kernel on solution
+con-leche: stats: phases: parse 1.6s (index 0.0s), check 12.3s
+con-leche: stats: check pool: 12.397s wall, 12 workers, 65081 records, busy 147.839s (99.3%); tail 0.090s after the last start, 12 busy then, 0.298s worker-time in it (27.3%)
+con-leche: stats: peak RSS 0.70 GiB
+con-leche: invalid: type mismatch in theorem WeierstrassCurve.Affine.Rat.strongBSD [at theorem WeierstrassCurve.Affine.Rat.strongBSD, fold position 65078] (--verified) t=14.0s
+con-leche kernel rejected the solution
+Running con-ron kernel on solution
+con-ron: rejected: type mismatch in theorem [at theorem WeierstrassCurve.Affine.Rat.strongBSD, fold position 65078] (--verified) t=12.284s
+con-ron kernel rejected the solution
+Running lean4lean kernel on solution
+[anonymous]:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 3325
+[anonymous]:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 3510
+[anonymous]:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 2967
+PANIC at _private.Lean.Environment.0.Lean.EnvExtension.getStateImpl Lean.Environment:1375:4: invalid environment extension has been accessed
+backtrace:
+exports/lean4lean/.lake/build/bin/lean4lean(+0x9c2fd95) [0x6256dd58ed95]
+exports/lean4lean/.lake/build/bin/lean4lean(+0x9c27337) [0x6256dd586337]
+exports/lean4lean/.lake/build/bin/lean4lean(lean_panic_fn_borrowed+0x2b) [0x6256dd58641b]
+exports/lean4lean/.lake/build/bin/lean4lean(Lean.EnvExtension.getStateUnsafe [arity↓, private]+0x8fd) [0x6256d722ab1d]
+exports/lean4lean/.lake/build/bin/lean4lean(Lean.ppExprWithInfos+0xee) [0x6256d729a63e]
+exports/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.ofExpr [λ]+0x110) [0x6256d72f5d90]
+exports/lean4lean/.lake/build/bin/lean4lean(<apply/2>+0xa09) [0x6256dd594589]
+exports/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0x164) [0x6256d72fcb64]
+exports/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0xa4e) [0x6256d72fd44e]
+exports/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0x788) [0x6256d72fd188]
+exports/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0xa4e) [0x6256d72fd44e]
+exports/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0xa3d) [0x6256d72fd43d]
+exports/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0xa3d) [0x6256d72fd43d]
+exports/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.toString+0x15) [0x6256d72fe2f5]
+exports/lean4lean/.lake/build/bin/lean4lean(Lean4Lean.Replay.throwKernelException [arity↓] (lean4lean)+0x9dc) [0x6256d701601c]
+exports/lean4lean/.lake/build/bin/lean4lean(Lean4Lean.Replay.replayConstant [λ] (lean4lean)+0x1b) [0x6256d7018bfb]
+exports/lean4lean/.lake/build/bin/lean4lean(Lean4Lean.Replay.replayConstant (lean4lean)+0x76f) [0x6256d701a29f]
+exports/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x1b8) [0x6256d701b618]
+exports/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x14b) [0x6256d701b5ab]
+exports/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x14b) [0x6256d701b5ab]
+exports/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x14b) [0x6256d701b5ab]
+exports/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x14b) [0x6256d701b5ab]
+exports/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x14b) [0x6256d701b5ab]
+exports/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x14b) [0x6256d701b5ab]
+exports/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x14b) [0x6256d701b5ab]
+exports/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x14b) [0x6256d701b5ab]
+exports/lean4lean/.lake/build/bin/lean4lean(Lean4Lean.Replay.replay (lean4lean)+0x186) [0x6256d701dfd6]
+exports/lean4lean/.lake/build/bin/lean4lean([lean] main+0xa6a) [0x6256d6e54b0a]
+exports/lean4lean/.lake/build/bin/lean4lean(+0x9bde8b7) [0x6256dd53d8b7]
+exports/lean4lean/.lake/build/bin/lean4lean(+0x9bdef35) [0x6256dd53df35]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9c8a4) [0x74dd79c9c8a4]
+/lib/x86_64-linux-gnu/libc.so.6(+0x129b0c) [0x74dd79d29b0c]
+lean4lean kernel rejected the solution
+Running nanoda kernel on solution
+
+thread 'thread_1' (4) panicked at src/tc.rs:985:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+nanoda kernel rejected the solution
+Running Lean default kernel on solution
+error: Lean paranoid exited with 1
+Lean default kernel rejected the solution
+Command exited with non-zero status 1
+	Command being timed: "lake comparator --config fake.json --challenge-from-export=challenge/challenge.ndjson --solution-from-export=controls/fake.ndjson"
+	User time (seconds): 49.96
+	System time (seconds): 0.57
+	Percent of CPU this job got: 10%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:19.73
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1233700
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 14644
+	Voluntary context switches: 1213
+	Involuntary context switches: 370
+	Swaps: 0
+	File system inputs: 1560
+	File system outputs: 72
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

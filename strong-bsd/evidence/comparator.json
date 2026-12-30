@@ -1,0 +1,23 @@
+{
+ "challenge_module": "Challenge",
+ "solution_module": "OAI.NumberTheory.EllipticCurve.BSD.FormalConjectures",
+ "theorem_names": [
+  "WeierstrassCurve.Affine.Rat.strongBSD"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ],
+  "con-leche": [
+   "con-leche"
+  ],
+  "con-ron": [
+   "con-ron"
+  ]
+ }
+}
