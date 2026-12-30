@@ -1,9 +1,0 @@
-'BSDValues.LFunction_prime_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BSDValues.LFunction_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BSDValues.LFunction_37a1' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BSDValues.LFunction_11a1' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BSDValues.LFunction_11a1_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BSDValues.LFunction_37a1_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BSDValues.LFunction_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BSDValues.wrongTrace_37a1' depends on axioms: [propext, Classical.choice, Quot.sound]
-exit 0

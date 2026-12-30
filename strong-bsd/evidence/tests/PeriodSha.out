@@ -1,7 +1,0 @@
-statement/PeriodSha.lean:100:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
-'StrongProbes.naiveHeight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StrongProbes.period_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StrongProbes.sha_rel_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StrongProbes.regulator_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StrongProbes.omegaDenom_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
-exit 0

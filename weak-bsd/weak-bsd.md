@@ -41,7 +41,7 @@ The Lean statement, with its two short definitions unfolded:
    | `Module.finrank ℤ E.Point` | the r in C(Q) ≃ ℤʳ ⊕ (finite group) |
 
    The one real difference is that Clay leaves out the factors at primes dividing 2Δ. None of those factors is zero at s = 1, so the order there is the same.
-2. **Test it.** Proved in Lean, in `evidence/tests/Tests.lean` and `evidence/tests/Values.lean`, without using anything of OpenAI's:
+2. **Test it.** Proved in Lean, without using anything of OpenAI's:
    - a real curve, y² + y = x³ − x, meets the hypothesis
    - every continuation has the same order at 1, so "there exists" is not a loophole
    - the statement is equivalent to Clay's sentence, and it implies Clay's "L(C, 1) = 0 ⇔ C(Q) is infinite"
@@ -49,7 +49,7 @@ The Lean statement, with its two short definitions unfolded:
    - every Euler factor, good or bad, is nonzero at s = 1
    - `LFunction` gives the known values on the curves 37a1 and 11a1 at 2, 3, 5 and 7, and the right value at one bad prime of each kind (37 for 37a1, 11 for 11a1, and 3 for y² + y = x³)
    - three deliberately wrong versions were caught: one that forgets to tie L to the curve (provable in a few lines), one that says "rank + 1" (it would make L(E, 1) = 0 for every curve), and one that forgets the "+ 1" in aₚ (it gives −3 instead of −2 for 37a1 at 2)
-3. **Have it read blind.** Two AIs (Claude Fable 5.2) each saw only the Lean, with every telling name replaced. One got the right statement and said it "is exactly the rank part of the Birch–Swinnerton-Dyer conjecture". The other got a version without the "+ 1" and found the error. The texts and answers are in `evidence/blind`, and the records of what each was given contain no hint. (Two earlier readers gave the same answers, but they could also see the theorem's name, so they don't count.) `evidence/tests/SameStatement.lean` proves that the renamed text is equivalent to the statement checked below.
+3. **Have it read blind.** Two AIs (Claude Fable 5.2) each saw only the Lean, with every telling name replaced. One got the right statement and said it "is exactly the rank part of the Birch–Swinnerton-Dyer conjecture". The other got a version without the "+ 1" and found the error. The records of what each was given contain no hint. (Two earlier readers gave the same answers, but they could also see the theorem's name, so they don't count.) Lean proves that the renamed text is equivalent to the statement checked below.
 
 Also, the statement was not shaped to fit the proof. It is word for word the one in Formal Conjectures, a public library of formal statements, where David Kurniadi Angdinata, an author of Mathlib's elliptic curve files, added it on 22 October 2026, two months before the proof (https://github.com/google-deepmind/formal-conjectures/commit/cf32a611a253c959b1e3c1a284fd47deba37b35c).
 
@@ -63,13 +63,13 @@ So we used comparator's other route. The proof, compiled with its own Lean versi
 
 **Why not `--paranoid`:** it can't be used here. It includes the lean4lean built into comparator, which cannot read exports from Lean 4.34 and rejects even a trivial honest theorem. Instead we named the same checkers one by one, and used lean4lean's own official release for Lean 4.34 (`arena-v4.34.0`).
 
-Comparator finished with **exit code 0** after 1 hour 13 minutes: "Your solution is okay!" (`evidence/logs/comparator.log`). The proof proves exactly our statement and uses only Lean's three standard axioms. Four checkers accepted it, together with everything it depends on, Mathlib included: con-leche, con-ron, nanoda and Lean's default kernel. con-leche and con-ron each report 457,755 accepted declarations.
+Comparator finished with **exit code 0** after 1 hour 13 minutes: "Your solution is okay!". The proof proves exactly our statement and uses only Lean's three standard axioms. Four checkers accepted it, together with everything it depends on, Mathlib included: con-leche, con-ron, nanoda and Lean's default kernel. con-leche and con-ron each report 457,755 accepted declarations.
 
-The other two, Lean's paranoid kernel and lean4lean, ran on the same file outside comparator, in the same sandbox (`evidence/logs/direct.sh`). This computer doesn't have enough memory for comparator and the paranoid kernel at once: four attempts were stopped by Linux for lack of memory, which says nothing about the proof.
+The other two, Lean's paranoid kernel and lean4lean, ran on the same file outside comparator, in the same sandbox. This computer doesn't have enough memory for comparator and the paranoid kernel at once: four attempts were stopped by Linux for lack of memory, which says nothing about the proof.
 
 Both accepted it:
-- **Lean's paranoid kernel:** exit code 0 after 1 hour 3 minutes (`evidence/logs/lean-stricter.log`).
-- **lean4lean:** exit code 0 after 1 hour 54 minutes, "checked 457752 declarations" (`evidence/logs/lean4lean.log`). Its first run was cut off after about half an hour when an app on this computer restarted, so it was started again from the beginning.
+- **Lean's paranoid kernel:** exit code 0 after 1 hour 3 minutes.
+- **lean4lean:** exit code 0 after 1 hour 54 minutes, "checked 457752 declarations". Its first run was cut off after about half an hour when an app on this computer restarted, so it was started again from the beginning.
 
 The export's fingerprint was the same after the last run as before the first.
 
@@ -77,10 +77,10 @@ The same setup was tried on two controls:
 
 | Control | Result |
 |---|---|
-| Fake proof of this same theorem, which Lean's own `#print axioms` reports as clean (`evidence/Fake.lean`) | Exit code 1, rejected by all six |
-| Honest theorem about points on elliptic curves (`evidence/Honest.lean`) | Exit code 0, accepted by all six |
+| Fake proof of this same theorem, which Lean's own `#print axioms` reports as clean | Exit code 1, rejected by all six |
+| Honest theorem about points on elliptic curves | Exit code 0, accepted by all six |
 
-The two direct runs were tried on both controls as well: each accepted the honest theorem and rejected the fake. lean4lean stops with a crash message while printing its rejection of the fake (`evidence/logs/fake-lean4lean.log`); it does the same inside comparator, which counts it as a rejection.
+The two direct runs were tried on both controls as well: each accepted the honest theorem and rejected the fake. lean4lean stops with a crash message while printing its rejection of the fake; it does the same inside comparator, which counts it as a rejection.
 
 Two fingerprints match the ones Sutherland published, byte for byte:
 - **The proof export** (9.3 GB, sha256 `f66afb76…`). So Sutherland and we checked exactly the same proof. Jack McCarthy also got this fingerprint from a separate build.
@@ -88,7 +88,7 @@ Two fingerprints match the ones Sutherland published, byte for byte:
 
 The proof itself was first compiled here without a sandbox, days before this check. That can't have affected the judge: its copy of Lean was installed on 28 December and none of its files has changed since. The export was made in a sandbox.
 
-The statement we checked against is our own file (`evidence/Challenge.lean`), which imports only Mathlib. The 14,694 proof files are identical to the published ones.
+The statement we checked against is our own file, which imports only Mathlib. The 14,694 proof files are identical to the published ones.
 
 ## Check 4: independent humans confirm the statement and the proof: PASS
 
@@ -113,3 +113,5 @@ The statement we checked against is our own file (`evidence/Challenge.lean`), wh
 - **AI is on every side.** The proof was made by OpenAI's model. This check was run by Claude, the blind readers were Claude models, and Sutherland's checks were run with Claude Code. The result doesn't rest on any model's word: anyone can run the same command, and the checkers are separate programs.
 - **One expert fills both roles in check 4.** Sutherland is both the outside expert and the main replication. The skill allows that, and McCarthy's build is separate, but it did not include a full comparator run that we could find.
 - A flaw shared by all the checkers can never be fully excluded. There is no evidence of one.
+
+Anyone can repeat this check with the [verify-lean-theorem](https://github.com/Millillion/verify-lean-theorem) skill.
