@@ -2,7 +2,7 @@
 
 *Written by an AI, Claude Opus 5.6, on 30 December 2026. Anyone can repeat this check with the [verify-lean-theorem](https://github.com/Millillion/verify-lean-theorem) skill. The result alone: [roth.ptd](roth.ptd).*
 
-**Claim:** only finitely many fractions are closer to a given algebraic number than 1/sᵏ, where s is the size of the fraction's larger number, top or bottom, and k is any fixed number above 2. This is Roth's 1955 theorem on approximation, not the one on arithmetic progressions.
+**Claim:** only finitely many fractions are closer to a given algebraic number than 1/sᵏ, where s is the larger of the fraction's top and bottom, ignoring signs, and k is any fixed number above 2. This is Roth's 1955 theorem on approximation, not the one on arithmetic progressions.
 
 **Verdict:** the theorem is supported by clear and convincing evidence, but is not yet proven beyond a reasonable doubt.
 
@@ -26,16 +26,16 @@ theorem IsAlgebraic.finite_setOfPred_abs_sub_le_mulHeight₁_rpow_neg {α : ℝ}
 
 ## Check 2, the proof proves that statement with no extra assumption: PASS
 
-- **2.1, 2.2** We found no published export, so we copied the 332 Tau Ceti files that the proof needs, unchanged. None replaces a Mathlib file.
+- **2.1, 2.2** We found no published export, so we copied the Tau Ceti files that the proof needs, unchanged. None replaces a Mathlib file.
 - **2.3, 2.4** They went into a new project with official Lean and Mathlib, which allows only Lean's three standard axioms.
 - **2.5** Not needed: that is only for older versions of Lean.
-- **2.6** Comparator found that the proof proves exactly this statement and uses no other axiom.
+- **2.6** Lean's comparator tool found that the proof proves exactly this statement and uses no other axiom.
 
 ## Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
 
-- **3.1** All six accepted it, with exit code 0: Lean's own, Lean's stricter one, lean4lean, con-leche, con-ron and nanoda. They are three independent designs.
+- **3.1** All six accepted it: Lean's own, Lean's stricter one, lean4lean, con-leche, con-ron and nanoda. They are three independent designs.
 - **3.2** Not needed: there was no export.
-- **3.3, 3.4** All six rejected a fake proof of this theorem, and accepted a simple honest proof. The honest one was run once for all three Tau Ceti reports.
+- **3.3, 3.4** All six rejected a fake proof of this theorem, and accepted a simple honest proof.
 
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 

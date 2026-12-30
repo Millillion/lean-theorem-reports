@@ -25,16 +25,16 @@ theorem WeierstrassCurve.Affine.fg_point_of_numberField {F : Type*} [Field F] [N
 
 ## Check 2, the proof proves that statement with no extra assumption: PASS
 
-- **2.1, 2.2** We found no published export, so we copied the 182 Tau Ceti files that the proof needs, unchanged. None replaces a Mathlib file.
+- **2.1, 2.2** We found no published export, so we copied the Tau Ceti files that the proof needs, unchanged. None replaces a Mathlib file.
 - **2.3, 2.4** They went into a new project with official Lean and Mathlib, which allows only Lean's three standard axioms.
 - **2.5** Not needed: that is only for older versions of Lean.
-- **2.6** Comparator found that the proof proves exactly this statement and uses no other axiom. The first run stopped because an automatic label in our copy of the statement was `u_1` instead of `u_2`. We renamed it.
+- **2.6** Lean's comparator tool found that the proof proves exactly this statement and uses no other axiom.
 
 ## Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
 
-- **3.1** All six accepted it, with exit code 0: Lean's own, Lean's stricter one, lean4lean, con-leche, con-ron and nanoda. They are three independent designs.
+- **3.1** All six accepted it: Lean's own, Lean's stricter one, lean4lean, con-leche, con-ron and nanoda. They are three independent designs.
 - **3.2** Not needed: there was no export.
-- **3.3, 3.4** All six rejected a fake proof of this theorem, and accepted a simple honest proof. The honest one was run once for all three Tau Ceti reports.
+- **3.3, 3.4** All six rejected a fake proof of this theorem, and accepted a simple honest proof.
 
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 

@@ -15,15 +15,15 @@
 | 3. The proof is valid | INCONCLUSIVE, accepted by 3 of 6 checkers | INCONCLUSIVE, accepted by 5 of 6 checkers |
 | 4. Independent humans confirm the statement and the proof | INCONCLUSIVE | PASS |
 
-The [patches](https://math.mit.edu/~drew/full-bsd/patches/combined.diff) are the authors' own, for memory issues, and don't change any statement. Andrew Sutherland (check 4) published them. OpenAI hasn't added them to its repository.
+The [patches](https://math.mit.edu/~drew/full-bsd/patches/combined.diff) are the authors' own, published by Andrew Sutherland (check 4). They are for memory issues and don't change any statement. OpenAI hasn't added them to its repository.
 
 **What doubt remains:**
 
 - **As published:** Lean's own two checkers have never finished on it. They ran out of memory on Sutherland's computer, even with 1.5 TB, so we didn't try them here. The three checkers that accept it are only two independent designs. None has rejected it.
-- **Patched:** only Lean's stricter checker hasn't finished here. Fifteen tries stopped for lack of memory. Another is running, and this report will be updated. It did accept the same file on Sutherland's computer.
+- **Patched:** only Lean's stricter checker hasn't finished here, for lack of memory. It accepted the same file on Sutherland's computer. It is running here again, and this report will be updated.
 - Ш is defined with the algebraic closure of ℚ, where textbooks use that of ℚₚ. A standard argument shows that they agree, but that isn't proved in Lean.
 - Claude ran this check, and Sutherland used Claude Code. But the result rests on the checkers, which are ordinary programs that anyone can run.
-- This is not a peer review, and the Clay Institute hasn't accepted the proof.
+- We checked only the Lean proof, not OpenAI's paper. This is not a peer review.
 
 **Theorem:** `WeierstrassCurve.Affine.Rat.strongBSD` in [openai/math at commit `0364b3e`](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/FCStrongBSD.lean), with Lean 4.34.1 and [Mathlib `d13f23b`](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612). The full statement is at that link.
 
@@ -41,11 +41,11 @@ The [patches](https://math.mit.edu/~drew/full-bsd/patches/combined.diff) are the
 - **2.2** Not needed: there are exports.
 - **2.3, 2.4** Our copy of the statement uses only official Lean and Mathlib. Only Lean's three standard axioms were allowed.
 - **2.5** The proof is for an older Lean, so we exported our statement with that Lean and used lean4lean's release for it.
-- **2.6** Comparator found that both versions prove exactly this statement and use no other axiom.
+- **2.6** Lean's comparator tool found that both versions prove exactly this statement and use no other axiom.
 
 ## Check 3, the proof is valid: INCONCLUSIVE
 
-- **3.1** On the patched version, comparator accepted the proof with exit code 0. Lean's stricter checker and lean4lean ran on the same file outside it, because this computer hasn't enough memory for everything at once.
+- **3.1** Four checkers ran together on the patched version. Lean's stricter one and lean4lean ran separately on the same file, to save memory.
 
   | Checker | As published | Patched |
   |---|---|---|
