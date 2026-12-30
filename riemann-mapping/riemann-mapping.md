@@ -25,8 +25,8 @@ theorem TauCeti.riemannMapping {Ω : Set ℂ} (hΩo : IsOpen Ω) (hΩc : IsSimpl
 
 ## Check 2, the proof proves that statement with no extra assumption: PASS
 
-- **2.1, 2.2** We found no published export, so we copied Tau Ceti's 530 files, unchanged. None replaces a Mathlib file.
-- **2.3, 2.4** They went into a new project that allows only Lean's three standard axioms.
+- **2.1, 2.2** We found no published export, so we copied the 530 Tau Ceti files that the proof needs, unchanged. None replaces a Mathlib file.
+- **2.3, 2.4** They went into a new project with official Lean and Mathlib, which allows only Lean's three standard axioms.
 - **2.5** Not needed: that is only for older versions of Lean.
 - **2.6** Comparator found that the proof proves exactly this statement and uses no other axiom. The first run stopped because our copy of the statement spelled one part differently. We respelled it, and Lean confirms that both spellings mean the same.
 

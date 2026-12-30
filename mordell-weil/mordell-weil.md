@@ -25,8 +25,8 @@ theorem WeierstrassCurve.Affine.fg_point_of_numberField {F : Type*} [Field F] [N
 
 ## Check 2, the proof proves that statement with no extra assumption: PASS
 
-- **2.1, 2.2** We found no published export, so we copied Tau Ceti's 182 files, unchanged. None replaces a Mathlib file.
-- **2.3, 2.4** They went into a new project that allows only Lean's three standard axioms.
+- **2.1, 2.2** We found no published export, so we copied the 182 Tau Ceti files that the proof needs, unchanged. None replaces a Mathlib file.
+- **2.3, 2.4** They went into a new project with official Lean and Mathlib, which allows only Lean's three standard axioms.
 - **2.5** Not needed: that is only for older versions of Lean.
 - **2.6** Comparator found that the proof proves exactly this statement and uses no other axiom. The first run stopped because an automatic label in our copy of the statement was `u_1` instead of `u_2`. We renamed it.
 
@@ -38,7 +38,7 @@ theorem WeierstrassCurve.Affine.fg_point_of_numberField {F : Type*} [Field F] [N
 
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 
-- **4.1** Not found. Closest: number theorist Barinder Banwait [recognized this statement](https://github.com/google-deepmind/formal-conjectures/pull/5542#discussion_r4206159526) as the Mordell–Weil theorem, but in one line, without explaining it.
+- **4.1** Not found. Closest: number theorist Barinder Banwait [recognized the same statement](https://github.com/google-deepmind/formal-conjectures/pull/5542#discussion_r4206159526), in another library, as the Mordell–Weil theorem, but in one line, without explaining it.
 - **4.2** Not found. Closest: Michael Stoll had all six checkers accept [a proof](https://github.com/MichaelStollBayreuth/EllipticCurves/commit/f8fc1fe88f4f3227e7057232654a5474a61ceafb) that Tau Ceti's is adapted from. But Stoll wrote that proof.
 - **4.3** Not needed: neither source counts.
 - **4.4** We found no objections on GitHub, the Lean forum, the Palomar registry or Tau Ceti's review site.
