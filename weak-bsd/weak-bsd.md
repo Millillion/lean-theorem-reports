@@ -1,28 +1,19 @@
-# Weak BSD: OpenAI's proof of 19 December 2026
+# Weak BSD
 
-*Written by an AI, Claude Opus 5.6, using [verify-lean-theorem](https://github.com/Millillion/verify-lean-theorem). The result as a Plain Text Declaration: [weak-bsd.ptd](weak-bsd.ptd).*
+*Written by an AI, Claude Opus 5.6, on 30 December 2026. Anyone can repeat this check with the [verify-lean-theorem](https://github.com/Millillion/verify-lean-theorem) skill. The result alone: [weak-bsd.ptd](weak-bsd.ptd).*
 
-**Verdict: proven beyond a reasonable doubt** (29 December 2026; blind readings repeated 30 December)
+**Claim:** the Birch and Swinnerton-Dyer conjecture, a Millennium Prize problem, is true. For every elliptic curve over ℚ, the rank of its group of rational points is the order of the zero of its L-function at s = 1. The exact formula is a separate theorem, [Strong BSD](../strong-bsd/strong-bsd.md).
 
-All four checks passed. This is not Clay's acceptance or a peer review, which are separate and haven't happened.
+**Verdict:** the theorem is proven beyond a reasonable doubt.
 
-- **Claim:** the Birch and Swinnerton-Dyer conjecture, as set by the Clay Institute as a Millennium Prize problem, is true: for every elliptic curve over ℚ, the order of vanishing of its L-function at s = 1 is the rank of its group of rational points.
-- **Theorem:** `WeierstrassCurve.Affine.Rat.weakBSD`, in https://github.com/openai/math at commit `25d68c071b4859f800ddbe07a3d51f37830104d2`, published 19 December 2026 (Lean 4.34.1, Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`).
-- **Skill:** https://github.com/Millillion/verify-lean-theorem, started at commit `6dd388f`. The way to check older Lean versions used below was added to the skill on 29 December (`ee1e900`), partly because of this check.
-- This is Weak BSD, the Millennium Prize problem. Strong BSD (`strongBSD`), the exact formula OpenAI released at Christmas, has [its own report](../strong-bsd).
+**What doubt remains:**
 
-| Check | Result |
-|---|---|
-| 1. The statement says what is claimed | PASS |
-| 2. The proof proves that statement with no extra assumption | PASS |
-| 3. The proof is valid | PASS, accepted by 6 of 6 checkers |
-| 4. Independent humans confirm the statement and the proof | PASS |
+- AI is on every side. OpenAI's model wrote the proof, Claude ran this check, and Andrew Sutherland (check 4) used Claude Code. But the result rests on the checkers, which are ordinary programs that anyone can run.
+- Sutherland is both the outside expert and the main outside run.
+- A flaw shared by all the checkers can never be fully ruled out.
+- This is not a peer review, and we didn't check OpenAI's paper, only the Lean proof. We found no sign that the Clay Institute has accepted it.
 
-## Check 1: the statement says what is claimed: PASS
-
-Source: the Clay Institute's official problem description, by Andrew Wiles (https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf): "The Taylor expansion of L(C, s) at s = 1 has the form L(C, s) = c(s − 1)^r + higher order terms with c ≠ 0 and r = rank(C(Q))."
-
-The Lean statement, with its two short definitions unfolded:
+**Theorem:** `WeierstrassCurve.Affine.Rat.weakBSD` in [openai/math at commit `25d68c0`](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/ComparatorChallenges/BSD.lean), with Lean 4.34.1 and [Mathlib `d13f23b`](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612). With its two short definitions written out:
 
 ```lean
 ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic],
@@ -30,88 +21,31 @@ The Lean statement, with its two short definitions unfolded:
     meromorphicOrderAt L 1 = Module.finrank ℤ E.Point
 ```
 
-1. **Read it.** Every part was unfolded down to basic definitions:
+## Check 1, the statement says what is claimed: PASS
 
-   | Lean | Clay |
-   |---|---|
-   | `E` with `IsElliptic`: any Weierstrass equation over ℚ with nonzero discriminant | "an elliptic curve over Q" |
-   | `E.LSeries`: the product over all primes of 1/(1 − aₚp⁻ˢ + p¹⁻²ˢ), with aₚ = p + 1 − (number of points mod p, infinity included) and the standard factors at bad primes | the same product with aₚ = p − (number of points mod p, infinity left out), which is the same number; it leaves out the finitely many primes dividing 2Δ |
-   | `L` is meromorphic on ℂ and equals the series for Re s > 3/2 | the continuation of L(C, s) to the whole plane |
-   | `meromorphicOrderAt L 1 = finrank` | "c(s − 1)^r + higher order terms with c ≠ 0" |
-   | `Module.finrank ℤ E.Point` | the r in C(Q) ≃ ℤʳ ⊕ (finite group) |
+- **1.1** Source: the Clay Institute's [official problem](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf), by Andrew Wiles.
+- **1.2** We read the statement down to basic definitions. One difference: Clay leaves out the L-function's factors at primes dividing 2Δ. None of them is zero at s = 1, so the order is the same. The statement is also older than the proof: it was [added to a public library](https://github.com/google-deepmind/formal-conjectures/commit/cf32a611a253c959b1e3c1a284fd47deba37b35c) two months before.
+- **1.3** Lean proves that the statement is equivalent to Clay's, that a real curve meets its conditions, and that it doesn't matter which continuation of the L-function is used. Known values on famous curves come out right.
+- **1.4** A second AI (Claude Fable 5.2) saw only the Lean, with no hint, and said it "is exactly the rank part of the Birch–Swinnerton-Dyer conjecture".
+- **1.5** Lean caught three wrong versions. A third AI, also with no hint, caught one with a missing "+ 1".
 
-   The one real difference is that Clay leaves out the factors at primes dividing 2Δ. None of those factors is zero at s = 1, so the order there is the same.
-2. **Test it.** Proved in Lean, without using anything of OpenAI's:
-   - a real curve, y² + y = x³ − x, meets the hypothesis
-   - every continuation has the same order at 1, so "there exists" is not a loophole
-   - the statement is equivalent to Clay's sentence, and it implies Clay's "L(C, 1) = 0 ⇔ C(Q) is infinite"
-   - `finrank` is the r in ℤʳ ⊕ (finite group)
-   - every Euler factor, good or bad, is nonzero at s = 1
-   - `LFunction` gives the known values on the curves 37a1 and 11a1 at 2, 3, 5 and 7, and the right value at one bad prime of each kind (37 for 37a1, 11 for 11a1, and 3 for y² + y = x³)
-   - three deliberately wrong versions were caught: one that forgets to tie L to the curve (provable in a few lines), one that says "rank + 1" (it would make L(E, 1) = 0 for every curve), and one that forgets the "+ 1" in aₚ (it gives −3 instead of −2 for 37a1 at 2)
-3. **Have it read blind.** Two AIs (Claude Fable 5.2) each saw only the Lean, with every telling name replaced. One got the right statement and said it "is exactly the rank part of the Birch–Swinnerton-Dyer conjecture". The other got a version without the "+ 1" and found the error. The records of what each was given contain no hint. (Two earlier readers gave the same answers, but they could also see the theorem's name, so they don't count.) Lean proves that the renamed text is equivalent to the statement checked below.
+## Check 2, the proof proves that statement with no extra assumption: PASS
 
-Also, the statement was not shaped to fit the proof. It is word for word the one in Formal Conjectures, a public library of formal statements, where David Kurniadi Angdinata, an author of Mathlib's elliptic curve files, added it on 22 October 2026, two months before the proof (https://github.com/google-deepmind/formal-conjectures/commit/cf32a611a253c959b1e3c1a284fd47deba37b35c).
+- **2.1** We compiled the proof and exported it ourselves. The file is identical to the one [Sutherland checked](https://math.mit.edu/~drew/openai-bsd/) (sha256 `f66afb76…`).
+- **2.2** Not needed: there is an export.
+- **2.3, 2.4** Our copy of the statement uses only official Lean and Mathlib. Only Lean's three standard axioms were allowed.
+- **2.5** The proof is for an older Lean, so we exported our statement with that Lean and used lean4lean's release for it.
+- **2.6** Comparator found that the proof proves exactly this statement and uses no other axiom.
 
-## Checks 2 and 3: the proof proves that statement with no extra assumption, and is valid: PASS
+## Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
 
-The proof uses only Lean's three standard axioms, and all six checkers accept it.
+- **3.1** All six accepted it, with exit code 0: Lean's own, Lean's stricter one, lean4lean, con-leche, con-ron and nanoda. They are three independent designs. Lean's stricter one and lean4lean ran on the same file outside comparator, because this computer hasn't enough memory for everything at once.
+- **3.2** Not needed: no checker rejected the export.
+- **3.3, 3.4** All six rejected a fake proof of this theorem, and accepted a simple honest proof.
 
-The proof is written for Lean 4.34.1, which has no `lake comparator`. We first tried to compile it in our own clean project on Lean 4.35.0, the first version that has it. About 4 of the first 98 files failed to compile. That is a version difference, not a flaw in the proof, but it would have meant rewriting hundreds of files.
+## Check 4, independent humans confirm the statement and the proof: PASS
 
-So we used comparator's other route. The proof, compiled with its own Lean version, was exported to a file with Lean's official export tool, and comparator (Lean 4.37.1) judged that file. An export is untrusted: the checkers recheck every step in it, Mathlib included, so it doesn't matter who compiled the proof or how.
-
-**Why not `--paranoid`:** it can't be used here. It includes the lean4lean built into comparator, which cannot read exports from Lean 4.34 and rejects even a trivial honest theorem. Instead we named the same checkers one by one, and used lean4lean's own official release for Lean 4.34 (`arena-v4.34.0`).
-
-Comparator finished with **exit code 0** after 1 hour 13 minutes: "Your solution is okay!". The proof proves exactly our statement and uses only Lean's three standard axioms. Four checkers accepted it, together with everything it depends on, Mathlib included: con-leche, con-ron, nanoda and Lean's default kernel. con-leche and con-ron each report 457,755 accepted declarations.
-
-The other two, Lean's paranoid kernel and lean4lean, ran on the same file outside comparator, in the same sandbox. This computer doesn't have enough memory for comparator and the paranoid kernel at once: four attempts were stopped by Linux for lack of memory, which says nothing about the proof.
-
-Both accepted it:
-- **Lean's paranoid kernel:** exit code 0 after 1 hour 3 minutes.
-- **lean4lean:** exit code 0 after 1 hour 54 minutes, "checked 457752 declarations". Its first run was cut off after about half an hour when an app on this computer restarted, so it was started again from the beginning.
-
-The export's fingerprint was the same after the last run as before the first.
-
-The same setup was tried on two controls:
-
-| Control | Result |
-|---|---|
-| Fake proof of this same theorem, which Lean's own `#print axioms` reports as clean | Exit code 1, rejected by all six |
-| Honest theorem about points on elliptic curves | Exit code 0, accepted by all six |
-
-The two direct runs were tried on both controls as well: each accepted the honest theorem and rejected the fake. lean4lean stops with a crash message while printing its rejection of the fake; it does the same inside comparator, which counts it as a rejection.
-
-Two fingerprints match the ones Sutherland published, byte for byte:
-- **The proof export** (9.3 GB, sha256 `f66afb76…`). So Sutherland and we checked exactly the same proof. Jack McCarthy also got this fingerprint from a separate build.
-- **The export of OpenAI's challenge file** (sha256 `13da703c…`). Sutherland's came from a Mathlib compiled from source, so this also shows that the prebuilt Mathlib we used is clean where the statement depends on it.
-
-The proof itself was first compiled here without a sandbox, days before this check. That can't have affected the judge: its copy of Lean was installed on 28 December and none of its files has changed since. The export was made in a sandbox.
-
-The statement we checked against is our own file, which imports only Mathlib. The 14,694 proof files are identical to the published ones.
-
-## Check 4: independent humans confirm the statement and the proof: PASS
-
-- **Outside expert:** Andrew Sutherland, a number theorist at MIT, publishes the exact Lean statement of this commit and explains it piece by piece, concluding: "The statement is the rank part of BSD for every elliptic curve over ℚ given by a Weierstrass equation, together with the meromorphic continuation of its L-function." https://math.mit.edu/~drew/openai-bsd/
-- **Replication:** on the same page, Sutherland's checks of the same commit on isolated machines: comparator, two more statement comparisons and four more checkers all accepted this theorem on 20 December, and again on fresh machines on 24 December. The page is on Sutherland's MIT site and linked from the homepage there.
-- **A second replication:** Jack McCarthy compiled the proof on a separate machine with no errors, and con-leche accepted it against the challenge (https://jackmccarthy.org/bsd-check). That build's export has the same fingerprint as Sutherland's and ours, as McCarthy confirmed on the Lean forum on 19 December.
-- **Objections:** none found that names an actual error in this proof, last searched on 29 December: the web, GitHub, Hacker News and the Lean forum, including its thread on this proof (https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Birch.20and.20Swinnerton-Dyer.20conjecture). David Kurniadi Angdinata, who wrote the statement, noted there that the proof uses it, and raised no problem. What people do say:
-  - *It has not been peer reviewed, and Clay has not accepted it.* True as far as we found. That is about the paper and the prize, not about whether the Lean proof is correct. Quanta Magazine (21 December) says experts have not yet had time to unpack the proof in detail: https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/
-  - *It does not cover the leading coefficient.* True. Clay's text puts that in a remark, as a "refined version", not in the problem.
-  - *OpenAI published a correction.* It is in a different paper, on the finiteness of Tate–Shafarevich groups, and not in this proof.
-  - Two public reviews, both made with AI help, agree that the statement is the right one, but neither rebuilt the proof: https://github.com/google-deepmind/formal-conjectures/issues/11108 and https://github.com/lefttosolve2/open-math-agents/issues/328516.
-
-## What was not checked
-
-- OpenAI's 893-page paper. This checks the Lean proof only, and says nothing about whether people can understand or explain it.
-- The full formula for the leading coefficient.
-- Prime-power and composite coefficients of the L-function were read but not tested in Lean.
-- X was not searched directly, and one news article (Nacionale) with a section on whether anyone has found an error could not be opened.
-
-## What doubt remains
-
-- **AI is on every side.** The proof was made by OpenAI's model. This check was run by Claude, the blind readers were Claude models, and Sutherland's checks were run with Claude Code. The result doesn't rest on any model's word: anyone can run the same command, and the checkers are separate programs.
-- **One expert fills both roles in check 4.** Sutherland is both the outside expert and the main replication. The skill allows that, and McCarthy's build is separate, but it did not include a full comparator run that we could find.
-- A flaw shared by all the checkers can never be fully excluded. There is no evidence of one.
-
-Anyone can repeat this check with the [verify-lean-theorem](https://github.com/Millillion/verify-lean-theorem) skill.
+- **4.1** Andrew Sutherland, a number theorist at MIT, [explains the statement piece by piece](https://math.mit.edu/~drew/openai-bsd/) and says that it is the rank part of BSD for every elliptic curve over ℚ.
+- **4.2** Sutherland ran comparator and four more checkers on the same proof, and all accepted it. Jack McCarthy [built it separately](https://jackmccarthy.org/bsd-check), and con-leche accepted that build.
+- **4.3** Sutherland's page is on MIT's site and linked from the homepage there.
+- **4.4** We found nobody who names an error in this proof on the web, GitHub, Hacker News or the Lean forum. The correction OpenAI published is to a different paper.
