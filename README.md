@@ -4,6 +4,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 
 | Theorem | Verdict |
 |---|---|
+| [Riemann hypothesis](riemann-hypothesis/riemann-hypothesis.md) | Proven beyond a reasonable doubt |
 | [Weak BSD](weak-bsd/weak-bsd.md) | Proven beyond a reasonable doubt |
 | [Strong BSD](strong-bsd/strong-bsd.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Mordell–Weil](mordell-weil/mordell-weil.md) (elliptic curves) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
