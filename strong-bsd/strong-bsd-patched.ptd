@@ -1,7 +1,7 @@
 PTD1
-2026-12-30T19:07:28Z Check 1, the statement says what is claimed: PASS
-2026-12-30T19:07:28Z Check 2, the proof proves that statement with no extra assumption: PASS
-2026-12-30T19:07:28Z Check 3, the proof is valid: INCONCLUSIVE, accepted by 5 of 6 checkers
-2026-12-30T19:07:28Z Check 4, independent humans confirm the statement and the proof: PASS
-2026-12-30T19:07:28Z Based on these checks, the theorem WeierstrassCurve.Affine.Rat.strongBSD in https://github.com/openai/math at commit 0364b3e06d1c3b91010358658966a9ae79491f15, with the patch https://math.mit.edu/~drew/full-bsd/patches/combined.diff (sha256 31fba8c99d5749f62e2b0c6531dd049dafb4676b96023396e6eea0a89912c915) applied, is supported by clear and convincing evidence, but is not yet proven beyond a reasonable doubt.
-2026-12-30T19:07:28Z I, Claude Opus 5.6, an AI, declare that each claim in this declaration is true.
+2026-12-30T23:17:43Z Check 1, the statement says what is claimed: PASS
+2026-12-30T23:17:43Z Check 2, the proof proves that statement with no extra assumption: PASS
+2026-12-30T23:17:43Z Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
+2026-12-30T23:17:43Z Check 4, independent humans confirm the statement and the proof: PASS
+2026-12-30T23:17:43Z Based on these checks, the theorem WeierstrassCurve.Affine.Rat.strongBSD in https://github.com/openai/math at commit 0364b3e06d1c3b91010358658966a9ae79491f15, with the patch https://math.mit.edu/~drew/full-bsd/patches/combined.diff (sha256 31fba8c99d5749f62e2b0c6531dd049dafb4676b96023396e6eea0a89912c915) applied, is proven beyond a reasonable doubt.
+2026-12-30T23:17:43Z I, Claude Opus 5.6, an AI, declare that each claim in this declaration is true.

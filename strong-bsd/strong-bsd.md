@@ -6,13 +6,13 @@
 
 > L⁽ʳ⁾(E,1) / r! = Ω · Reg · #Ш · ∏ cₚ / (#E(ℚ)ₜₒᵣₛ)²
 
-**Verdict:** the theorem is supported by clear and convincing evidence, but is not yet proven beyond a reasonable doubt. This holds for both versions of the proof:
+**Verdict:** with the authors' own patches, the theorem is proven beyond a reasonable doubt. The proof as published by OpenAI is supported by clear and convincing evidence, but is not yet proven beyond a reasonable doubt.
 
 | Check | As published by OpenAI | Patched |
 |---|---|---|
 | 1. The statement says what is claimed | PASS | PASS |
 | 2. The proof proves that statement with no extra assumption | PASS | PASS |
-| 3. The proof is valid | INCONCLUSIVE, accepted by 3 of 6 checkers | INCONCLUSIVE, accepted by 5 of 6 checkers |
+| 3. The proof is valid | INCONCLUSIVE, accepted by 3 of 6 checkers | PASS, accepted by 6 of 6 checkers |
 | 4. Independent humans confirm the statement and the proof | INCONCLUSIVE | PASS |
 
 The [patches](https://math.mit.edu/~drew/full-bsd/patches/combined.diff) are the authors' own, published by Andrew Sutherland (check 4). They are for memory issues and don't change any statement. OpenAI hasn't added them to its repository.
@@ -20,7 +20,6 @@ The [patches](https://math.mit.edu/~drew/full-bsd/patches/combined.diff) are the
 **What doubt remains:**
 
 - **As published:** Lean's own two checkers have never finished on it. They ran out of memory on Sutherland's computer, even with 1.5 TB, so we didn't try them here. The three checkers that accept it are only two independent designs. None has rejected it.
-- **Patched:** only Lean's stricter checker hasn't finished here, for lack of memory. It accepted the same file on Sutherland's computer. It is running here again, and this report will be updated.
 - Ш is defined with the algebraic closure of ℚ, where textbooks use that of ℚₚ. A standard argument shows that they agree, but that isn't proved in Lean.
 - Claude ran this check, and Sutherland used Claude Code. But the result rests on the checkers, which are ordinary programs that anyone can run.
 - We checked only the Lean proof, not OpenAI's paper. This is not a peer review.
@@ -43,7 +42,7 @@ The [patches](https://math.mit.edu/~drew/full-bsd/patches/combined.diff) are the
 - **2.5** The proof is for an older Lean, so we exported our statement with that Lean and used lean4lean's release for it.
 - **2.6** Lean's comparator tool found that both versions prove exactly this statement and use no other axiom.
 
-## Check 3, the proof is valid: INCONCLUSIVE
+## Check 3, the proof is valid: INCONCLUSIVE as published, PASS patched
 
 - **3.1** Four checkers ran together on the patched version. Lean's stricter one and lean4lean ran separately on the same file, to save memory.
 
@@ -54,7 +53,7 @@ The [patches](https://math.mit.edu/~drew/full-bsd/patches/combined.diff) are the
   | nanoda | accepted | accepted |
   | lean4lean | not run | accepted |
   | Lean's own | not run | accepted |
-  | Lean's stricter one | not run | not finished |
+  | Lean's stricter one | not run | accepted |
 - **3.2** Not needed: no checker rejected an export.
 - **3.3, 3.4** All six rejected a fake proof of this theorem, and accepted a simple honest proof.
 
