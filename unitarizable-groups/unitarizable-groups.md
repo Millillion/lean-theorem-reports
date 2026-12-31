@@ -57,4 +57,4 @@ It says: if a group is not amenable, then it can act so that no move stretches b
 - **4.1** Not found yet. One expert, [Vadim Alekseev](https://arxiv.org/abs/2612.48798), wrote "a more geometric account of OpenAI's solution", but it doesn't discuss the Lean statement.
 - **4.2** Carlos Toledo, an independent researcher, [ran comparator with two checkers](https://github.com/carlostoledo1891/cert-machine/blob/180253272aab401c8c986dbc8ba75f3445cfb965/corpus/openai-math/kernel-runs/38019899278/Dixmier.json) on this proof, and both accepted.
 - **4.3** The paper is on arXiv under its author's name. Toledo's record is on the GitHub account that carries Toledo's name.
-- **4.4** We found no objection to the proof.
+- **4.4** We found no objection to the proof. But the [Kourovka Notebook](https://arxiv.org/abs/1401.0300), the standard list of open problems about groups, calls it an "unverified AI solution" in its December edition (20.62). That means no mathematician had confirmed it to the editors yet.
