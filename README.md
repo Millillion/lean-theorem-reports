@@ -38,6 +38,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Sidorenko's conjecture is false](sidorenko/sidorenko.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Barnette's conjecture](barnette/barnette.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Falconer's distance conjecture in the plane](falconer/falconer.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [The hot spots conjecture](hot-spots/hot-spots.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Rokhlin's multiple mixing problem](rokhlin/rokhlin.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Billiards in a triangle](triangle-billiards/triangle-billiards.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [The Kervaire conjecture](kervaire/kervaire.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
