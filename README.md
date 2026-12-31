@@ -31,6 +31,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [The circulant Hadamard conjecture](circulant-hadamard/circulant-hadamard.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Leopoldt's conjecture](leopoldt/leopoldt.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [π and the odd zeta values are algebraically independent](odd-zeta-values/odd-zeta-values.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [The irrationality exponent of π is 2](pi-exponent/pi-exponent.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Zagier's conjecture on multiple zeta values](zagier/zagier.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Thompson's group F is not amenable](thompson-group/thompson-group.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Erdős's unit distance problem](unit-distances/unit-distances.md): a better upper bound | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
