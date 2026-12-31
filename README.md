@@ -19,6 +19,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Strong BSD](strong-bsd/strong-bsd.md) | Proven beyond a reasonable doubt, with the authors' patches |
 | [The abc conjecture](abc/abc.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Schanuel's conjecture](schanuel/schanuel.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [Artin's and Dedekind's conjectures](artin-dedekind/artin-dedekind.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [The Unique Games Conjecture](unique-games/unique-games.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [No percolation at the critical point](percolation/percolation.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Five colors are not enough for the plane](plane-coloring/plane-coloring.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |

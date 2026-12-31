@@ -45,7 +45,7 @@ theorem algebraicIndependent_e_pi :
 
 ## Check 4, independent humans confirm the statement and the proof: PASS
 
-- **4.1** Andrew Sutherland, a number theorist at MIT, [says that with this proof](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/New.20openAI.20results/near/649623160) "e and π are algebraically independent". [He also shows in Lean](https://math.mit.edu/~drew/bridges/) that this statement makes e + π and e × π irrational.
+- **4.1** Andrew Sutherland, a number theorist at MIT, [says that with this proof](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/New.20openAI.20results/near/649623160) "e and π are algebraically independent". [Sutherland also shows in Lean](https://math.mit.edu/~drew/bridges/) that this statement makes e + π and e × π irrational.
 - **4.2** Sutherland [ran comparator with five checkers](https://math.mit.edu/~drew/schanuel/) on this proof, and all accepted.
 - **4.3** Both pages are on Sutherland's own site at MIT, and the message is from Sutherland's account on the Lean community's forum.
 - **4.4** We found one objection: that π and e can be treated as exact fractions if one gives up Lean's three standard axioms. That is about other numbers that are close to them, not about e and π.
