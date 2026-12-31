@@ -19,6 +19,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Schanuel's conjecture](schanuel/schanuel.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [No percolation at the critical point](percolation/percolation.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Five colors are not enough for the plane](plane-coloring/plane-coloring.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [Kaplansky's zero divisor conjecture is false](zero-divisors/zero-divisors.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Leopoldt's conjecture](leopoldt/leopoldt.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [π and the odd zeta values are algebraically independent](odd-zeta-values/odd-zeta-values.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Thompson's group F is not amenable](thompson-group/thompson-group.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
