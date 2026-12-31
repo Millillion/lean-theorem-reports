@@ -7,6 +7,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Riemann hypothesis](riemann-hypothesis/riemann-hypothesis.md) | Proven beyond a reasonable doubt |
 | [Generalized and extended Riemann hypotheses](generalized-riemann-hypothesis/generalized-riemann-hypothesis.md) | Proven beyond a reasonable doubt |
 | [Navier–Stokes](navier-stokes/navier-stokes.md), with an outside force | Proven beyond a reasonable doubt |
+| [Euler equations](euler/euler.md), with no outside force | Proven beyond a reasonable doubt |
 | [The smooth Poincaré conjecture in four dimensions is false](exotic-4-sphere/exotic-4-sphere.md) | Proven beyond a reasonable doubt |
 | [Fermat's Last Theorem](fermat/fermat.md), a new proof | Proven beyond a reasonable doubt |
 | [Weak BSD](weak-bsd/weak-bsd.md) | Proven beyond a reasonable doubt |
