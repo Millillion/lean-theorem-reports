@@ -5,7 +5,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | Theorem | Verdict |
 |---|---|
 | [Riemann hypothesis](riemann-hypothesis/riemann-hypothesis.md) | Proven beyond a reasonable doubt |
-| [Generalized and extended Riemann hypotheses](generalized-riemann-hypothesis/generalized-riemann-hypothesis.md) | Proven beyond a reasonable doubt |
+| [Generalized Riemann hypothesis](generalized-riemann-hypothesis/generalized-riemann-hypothesis.md) | Proven beyond a reasonable doubt |
 | [Navier–Stokes](navier-stokes/navier-stokes.md), with an outside force | Proven beyond a reasonable doubt |
 | [Euler equations](euler/euler.md), with no outside force | Proven beyond a reasonable doubt |
 | [VP ≠ VNP](vp-vnp/vp-vnp.md) | Proven beyond a reasonable doubt |
@@ -17,6 +17,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Nagata's conjecture](nagata/nagata.md) | Proven beyond a reasonable doubt |
 | [Weak BSD](weak-bsd/weak-bsd.md) | Proven beyond a reasonable doubt |
 | [Strong BSD](strong-bsd/strong-bsd.md) | Proven beyond a reasonable doubt, with the authors' patches |
+| [Extended Riemann hypothesis](generalized-riemann-hypothesis/generalized-riemann-hypothesis.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [The abc conjecture](abc/abc.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Schanuel's conjecture](schanuel/schanuel.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Artin's and Dedekind's conjectures](artin-dedekind/artin-dedekind.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |

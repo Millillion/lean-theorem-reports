@@ -7,12 +7,12 @@
 - **Generalized:** the same holds for the *L*-function of every primitive Dirichlet character. The zeta function is the simplest of these.
 - **Extended:** the same holds for the zeta function of every number field, for its zeros with real part between 0 and 1. The ordinary zeta function belongs to the simplest field, the rational numbers.
 
-**Verdict:** both theorems are proven beyond a reasonable doubt.
+**Verdict:** the generalized hypothesis is proven beyond a reasonable doubt. The extended one is supported by clear and convincing evidence, but is not yet proven beyond a reasonable doubt.
 
 **What doubt remains:**
 
+- For the extended hypothesis, we found no expert who has said, in their own words, that the Lean statement says what is claimed. Everything else passed.
 - AI is on every side. OpenAI's models wrote the proof, and Claude ran this check. But the result rests on the checkers, which are ordinary programs that anyone can run.
-- For the extended theorem, the only expert's explanation that we found is on a page that Claude helped to make. For the generalized one, an expert's own words back it up too.
 - We checked only the Lean proof, not whether people can follow it. We found no sign that OpenAI's paper has been peer reviewed.
 - The extended theorem speaks of any function that extends the field's zeta series. It doesn't say that one exists, but Erich Hecke proved that long ago.
 
@@ -61,9 +61,9 @@ theorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] :
 - **3.2** Not needed: no checker rejected the export.
 - **3.3, 3.4** All six rejected a fake proof of these theorems, and accepted a simple honest proof.
 
-## Check 4, independent humans confirm the statement and the proof: PASS
+## Check 4, independent humans confirm the statement and the proof: PASS for generalized, INCONCLUSIVE for extended
 
-- **4.1** Michael Rubinstein, a number theorist at the University of Waterloo who studies *L*-functions, [explains both statements](https://mrubinst.github.io/openai-erh-lean-check/) and says what each one means. The page is Rubinstein's, but Claude Code ran the check on it and may have written the words. For the generalized one, David Loeffler, a number theorist who also studies *L*-functions, [wrote on the Lean forum](https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642506926) that a public library has "a precise statement" of it. OpenAI's has the same text.
+- **4.1** For the generalized one: David Loeffler, a number theorist who studies *L*-functions, [wrote on the Lean forum](https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642506926) that a public library has "a precise statement" of it. OpenAI's has the same text. For the extended one: not found yet. The closest is Michael Rubinstein, a number theorist at the University of Waterloo. [Rubinstein's check page](https://mrubinst.github.io/openai-erh-lean-check/) explains the statement in words. But Claude Code ran the check on that page and may have written the words, and [Rubinstein's own page](https://www.math.uwaterloo.ca/~mrubinst/openai_erh/) says that confirming the statement is "a separate matter".
 - **4.2** Andrew Sutherland, a number theorist at MIT, [ran comparator](https://math.mit.edu/~drew/erh/) with five checkers on this commit, and all accepted. Rubinstein ran it too, using Claude Code.
-- **4.3** Rubinstein's page is linked from [a page at Waterloo](https://www.math.uwaterloo.ca/~mrubinst/openai_erh/), and Sutherland's is on MIT's site.
+- **4.3** Loeffler's message is from Loeffler's account on the Lean community's forum. Rubinstein's check page is linked from Rubinstein's own page at Waterloo, and Sutherland's is on MIT's site.
 - **4.4** The objection we found: *[the extended statement in the public library is false](https://github.com/google-deepmind/formal-conjectures/issues/3931).* That was an older version, which used the series where it means nothing. This version uses the extension, and 1.3 shows that it is the right function.

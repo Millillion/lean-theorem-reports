@@ -50,7 +50,7 @@ theorem fermatLastTheorem : FermatLastTheorem
 
 ## Check 4, independent humans confirm the statement and the proof: PASS
 
-- **4.1** Andrew Sutherland, a number theorist at MIT, [explains this Lean statement](https://math.mit.edu/~drew/beal/): for every n ≥ 3, "no nonzero natural numbers a, b, c satisfy a^n + b^n = c^n". Christopher Birkbeck, Riccardo Brasca and others explain it for a single power in [a published paper](https://arxiv.org/abs/2410.01466) about another Lean proof.
+- **4.1** Andrew Sutherland, a number theorist at MIT, [explains this Lean statement](https://math.mit.edu/~drew/beal/): for every n ≥ 3, "no nonzero natural numbers a, b, c satisfy a^n + b^n = c^n". Sutherland also [says on the Lean forum](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/New.20openAI.20results/near/650316846) that OpenAI used Mathlib's own statement of the theorem. Christopher Birkbeck, Riccardo Brasca and others explain it for a single power in [a published paper](https://arxiv.org/abs/2410.01466) about another Lean proof.
 - **4.2** Sutherland also [ran comparator with five checkers](https://math.mit.edu/~drew/beal/) on this proof, and all accepted.
 - **4.3** Sutherland's results are on MIT's own website. The paper gives its authors' university addresses.
 - **4.4** We found no objection to this proof. The general one is that the Lean proof differs from OpenAI's paper. That is true, but it doesn't make the Lean proof wrong.
