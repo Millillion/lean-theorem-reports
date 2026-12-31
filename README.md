@@ -34,6 +34,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Borsuk's conjecture is false in dimension 9](borsuk/borsuk.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Falconer's distance conjecture in the plane](falconer/falconer.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Rokhlin's multiple mixing problem](rokhlin/rokhlin.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [Billiards in a triangle](triangle-billiards/triangle-billiards.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [The Kervaire conjecture](kervaire/kervaire.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Crouzeix's conjecture, complete form](crouzeix/crouzeix.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Mahler's conjecture for symmetric shapes](mahler/mahler.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
