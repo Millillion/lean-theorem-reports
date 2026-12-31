@@ -12,6 +12,7 @@
 **What doubt remains:**
 
 - AI is on every side. OpenAI's models wrote the proof, and Claude ran this check. But the result rests on the checkers, which are ordinary programs that anyone can run.
+- For the extended theorem, the only expert's explanation that we found is on a page that Claude helped to make. For the generalized one, an expert's own words back it up too.
 - We checked only the Lean proof, not whether people can follow it. We found no sign that OpenAI's paper has been peer reviewed.
 - The extended theorem speaks of any function that extends the field's zeta series. It doesn't say that one exists, but Erich Hecke proved that long ago.
 
@@ -62,7 +63,7 @@ theorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] :
 
 ## Check 4, independent humans confirm the statement and the proof: PASS
 
-- **4.1** Michael Rubinstein, a number theorist at the University of Waterloo who studies *L*-functions, [explains both statements](https://mrubinst.github.io/openai-erh-lean-check/) and says what each one means.
+- **4.1** Michael Rubinstein, a number theorist at the University of Waterloo who studies *L*-functions, [explains both statements](https://mrubinst.github.io/openai-erh-lean-check/) and says what each one means. The page is Rubinstein's, but Claude Code ran the check on it and may have written the words. For the generalized one, David Loeffler, a number theorist who also studies *L*-functions, [wrote on the Lean forum](https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642506926) that a public library has "a precise statement" of it. OpenAI's has the same text.
 - **4.2** Andrew Sutherland, a number theorist at MIT, [ran comparator](https://math.mit.edu/~drew/erh/) with five checkers on this commit, and all accepted. Rubinstein ran it too, using Claude Code.
 - **4.3** Rubinstein's page is linked from [a page at Waterloo](https://www.math.uwaterloo.ca/~mrubinst/openai_erh/), and Sutherland's is on MIT's site.
 - **4.4** The objection we found: *[the extended statement in the public library is false](https://github.com/google-deepmind/formal-conjectures/issues/3931).* That was an older version, which used the series where it means nothing. This version uses the extension, and 1.3 shows that it is the right function.
