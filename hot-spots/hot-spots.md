@@ -48,7 +48,7 @@ It covers bounded plates with a smooth edge and no holes. Plates with corners ar
 
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 
-- **4.1** Not found yet. Experts have built on the result in papers, such as [Yutian Li](https://arxiv.org/abs/2611.29324) and [Haiyun Deng, Xuyong Jiang and Xiaoping Yang](https://arxiv.org/abs/2612.20931), but they don't discuss what the Lean statement says.
+- **4.1** Not found yet. Two experts, [Rodrigo Bañuelos](https://arxiv.org/abs/2611.41035) and [Krzysztof Burdzy](https://arxiv.org/abs/2610.12622), have used the result in papers. But Burdzy's paper says nothing about the Lean statement, and Bañuelos [says](https://arxiv.org/abs/2610.32920) "Neither the proof nor the Lean development is assessed here."
 - **4.2** Carlos Toledo, an independent researcher, [ran comparator with two checkers](https://github.com/carlostoledo1891/cert-machine/blob/180253272aab401c8c986dbc8ba75f3445cfb965/corpus/openai-math/kernel-runs/38019899278/HotSpots.json) on this proof, and both accepted.
 - **4.3** The papers are on arXiv under their authors' names. Toledo's record is on the GitHub account that carries Toledo's name.
 - **4.4** We found no objection to the proof.
