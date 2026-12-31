@@ -29,6 +29,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Mahler's conjecture for symmetric shapes](mahler/mahler.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Dixmier's problem on unitarizable groups](unitarizable-groups/unitarizable-groups.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Seymour's second neighborhood conjecture](seymour/seymour.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [The Abhyankar–Sathaye conjecture is false](abhyankar-sathaye/abhyankar-sathaye.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Beal's conjecture](beal/beal.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Mordell–Weil](mordell-weil/mordell-weil.md) (elliptic curves) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Roth](roth/roth.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
