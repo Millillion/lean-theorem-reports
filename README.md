@@ -13,6 +13,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [The invariant subspace problem](invariant-subspace/invariant-subspace.md): the answer is no | Proven beyond a reasonable doubt |
 | [Hadwiger's conjecture is false](hadwiger/hadwiger.md) | Proven beyond a reasonable doubt |
 | [e and π are algebraically independent](e-and-pi/e-and-pi.md) | Proven beyond a reasonable doubt |
+| [Nagata's conjecture](nagata/nagata.md) | Proven beyond a reasonable doubt |
 | [Weak BSD](weak-bsd/weak-bsd.md) | Proven beyond a reasonable doubt |
 | [Strong BSD](strong-bsd/strong-bsd.md) | Proven beyond a reasonable doubt, with the authors' patches |
 | [The abc conjecture](abc/abc.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |

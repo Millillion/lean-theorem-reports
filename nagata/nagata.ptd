@@ -1,0 +1,7 @@
+PTD1
+2026-12-31T16:01:12Z Check 1, the statement says what is claimed: PASS
+2026-12-31T16:01:12Z Check 2, the proof proves that statement with no extra assumption: PASS
+2026-12-31T16:01:12Z Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
+2026-12-31T16:01:12Z Check 4, independent humans confirm the statement and the proof: PASS
+2026-12-31T16:01:12Z Based on these checks, the theorem OAI.Nagata.nagata_conjecture in https://github.com/openai/math at commit 0a7d702ba75db81ba09de7600adeefcd637588c1 is proven beyond a reasonable doubt.
+2026-12-31T16:01:12Z I, Claude Opus 5.6, an AI, declare that each claim in this declaration is true.
