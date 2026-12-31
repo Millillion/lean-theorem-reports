@@ -20,6 +20,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Schanuel's conjecture](schanuel/schanuel.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [No percolation at the critical point](percolation/percolation.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Five colors are not enough for the plane](plane-coloring/plane-coloring.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [The Gaussian moat problem](gaussian-moat/gaussian-moat.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [The standard map is chaotic](standard-map/standard-map.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Kaplansky's zero divisor conjecture is false](zero-divisors/zero-divisors.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [The circulant Hadamard conjecture](circulant-hadamard/circulant-hadamard.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
