@@ -1,0 +1,7 @@
+PTD1
+2026-12-31T06:23:30Z Check 1, the statement says what is claimed: PASS
+2026-12-31T06:23:30Z Check 2, the proof proves that statement with no extra assumption: PASS
+2026-12-31T06:23:30Z Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
+2026-12-31T06:23:30Z Check 4, independent humans confirm the statement and the proof: PASS
+2026-12-31T06:23:30Z Based on these checks, the theorem OAI.Geometry.SmoothPoincare.smooth_dimension_four_false in https://github.com/openai/math at commit 231fff3d84657fd4e36282e32c099d048bbe6b68 is proven beyond a reasonable doubt.
+2026-12-31T06:23:30Z I, Claude Opus 5.6, an AI, declare that each claim in this declaration is true.
