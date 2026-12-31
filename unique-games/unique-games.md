@@ -65,7 +65,7 @@ It says that a fast program, `construct`, turns every 3SAT problem into such a p
 
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 
-- **4.1** Not found yet. We found experts who mention OpenAI's proof, but none who discusses the Lean statement.
+- **4.1** Not found yet. The closest is [a note](https://github.com/fortnow/AI-Papers/blob/main/unique-games-theorem-expository.pdf) published by Lance Fortnow, a well-known expert on the theory of computing. It explains what this Lean statement says. But it was "prepared with Claude", so we can't tell whether Fortnow checked that part.
 - **4.2** Carlos Toledo, an independent researcher, [ran comparator with two checkers](https://github.com/carlostoledo1891/cert-machine/blob/180253272aab401c8c986dbc8ba75f3445cfb965/corpus/openai-math/kernel-runs/42542204488/UniqueGamesTheorem.json) on this proof, and both accepted.
 - **4.3** Toledo's record is on the GitHub account that carries Toledo's name.
 - **4.4** We found no objection to the proof. In November, four experts, [Joshua Brakensiek, Neng Huang, Aaron Potechin and Uri Zwick](https://arxiv.org/abs/2611.38240), wrote: "To the best of our knowledge it has not been independently verified yet."
