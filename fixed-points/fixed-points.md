@@ -54,7 +54,7 @@ theorem exists_fixedPoint_of_canonicallyReflexive
 
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 
-- **4.1** Not found yet. The closest is Ryotaro Tanaka, who works on such spaces at Tokyo University of Science. Tanaka's site has [a detailed explanation of OpenAI's proof](https://exactmathematics.org/topics/fixed-points-reflexive-banach-spaces/), written with ChatGPT, and Tanaka's [Lean library](https://github.com/r-tanaka-math/mathlib-annex) has a version of it. But we found no explanation of OpenAI's Lean statement in Tanaka's own words.
+- **4.1** Not found yet. The closest is Ryotaro Tanaka, who works on such spaces at Tokyo University of Science. Tanaka's site has [a detailed explanation of OpenAI's proof](https://exactmathematics.org/topics/fixed-points-reflexive-banach-spaces/), written with ChatGPT, and Tanaka's [Lean library](https://github.com/r-tanaka-math/mathlib-annex) contains OpenAI's own Lean proof, adapted. But we found no explanation of OpenAI's Lean statement in Tanaka's own words.
 - **4.2** Carlos Toledo, an independent researcher, [ran comparator with two checkers](https://github.com/carlostoledo1891/cert-machine/blob/180253272aab401c8c986dbc8ba75f3445cfb965/corpus/openai-math/kernel-runs/38019899278/ReflexiveFixedPoints.json) on this proof, and both accepted.
 - **4.3** The site and the library are Tanaka's own. Toledo's record is on the GitHub account that carries Toledo's name.
 - **4.4** We found no objection to the proof.
