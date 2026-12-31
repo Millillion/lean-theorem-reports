@@ -17,6 +17,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Strong BSD](strong-bsd/strong-bsd.md) | Proven beyond a reasonable doubt, with the authors' patches |
 | [The abc conjecture](abc/abc.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Schanuel's conjecture](schanuel/schanuel.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [π and the odd zeta values are algebraically independent](odd-zeta-values/odd-zeta-values.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Thompson's group F is not amenable](thompson-group/thompson-group.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Erdős's unit distance problem](unit-distances/unit-distances.md): a better upper bound | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [The Kervaire conjecture](kervaire/kervaire.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
