@@ -1,0 +1,7 @@
+PTD1
+2026-12-31T04:49:08Z Check 1, the statement says what is claimed: PASS
+2026-12-31T04:49:08Z Check 2, the proof proves that statement with no extra assumption: PASS
+2026-12-31T04:49:08Z Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
+2026-12-31T04:49:08Z Check 4, independent humans confirm the statement and the proof: PASS
+2026-12-31T04:49:08Z Based on these checks, the theorem NavierStokes.Comparator.navier_stokes_breakdown_periodic in https://github.com/openai/NavierStokesAndEuler at commit f9e8bc5b38b6e212696e8a30e3e91517af887bbd is proven beyond a reasonable doubt.
+2026-12-31T04:49:08Z I, Claude Opus 5.6, an AI, declare that each claim in this declaration is true.
