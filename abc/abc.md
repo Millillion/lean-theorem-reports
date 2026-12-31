@@ -10,7 +10,7 @@ For example, 1 + 8 = 9 gives r = 2 × 3 = 6, so c is bigger than r. The conjectu
 
 **What doubt remains:**
 
-- Only one step is missing, 4.1. A mathematician has explained that the statement is right, but works in geometry. We found no number theorist who has done so.
+- Only one step is missing, 4.1. We found no number theorist who has explained, in their own words, that the statement is right.
 - AI is on every side. OpenAI's models wrote the proof, and Claude ran this check. But the result rests on the checkers, which are ordinary programs that anyone can run.
 - We checked only the Lean proof, not OpenAI's 82-page paper.
 
@@ -50,9 +50,9 @@ This is not Shinichi Mochizuki's proof from 2012, or the separate one that Leven
 
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 
-- **4.1** Not finished. Tokuhiro Eto, a mathematician at Lyon, [explains this exact Lean statement](https://hexagonmath.org/2612.01760v1) in section 7.1 of a paper about the proof, and derived the textbook version from it. But Eto's field is geometry, not number theory.
+- **4.1** Not finished. We found no number theorist who has explained this Lean statement in their own words. The closest is [a paper by Tokuhiro Eto](https://hexagonmath.org/2612.01760v1), a mathematician at Lyon, which explains it in section 7.1. But its page says that the text is mostly AI-generated, and that a human has checked and understood only some parts.
 - **4.2** Andrew Sutherland, a number theorist at MIT, [ran comparator with five checkers](https://math.mit.edu/~drew/abc/) on this proof, and all accepted. Sutherland says that whether the statement is right is a separate question.
-- **4.3** Sutherland's results are on MIT's own website. Eto's paper gives Eto's address at the University of Lyon.
+- **4.3** Sutherland's results are on MIT's own website.
 - **4.4** The objections we found, and the answers:
   - *The condition on shared primes [skips numbers that are equal](https://github.com/google-deepmind/formal-conjectures/issues/8298).* It makes no difference. Lean proves that the condition is the usual one.
   - *Comparator rejected OpenAI's first release.* That was a different theorem in the same batch, and OpenAI has fixed it.
