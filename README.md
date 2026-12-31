@@ -18,6 +18,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [The abc conjecture](abc/abc.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Schanuel's conjecture](schanuel/schanuel.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Thompson's group F is not amenable](thompson-group/thompson-group.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [Erdős's unit distance problem](unit-distances/unit-distances.md): a better upper bound | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [The Kervaire conjecture](kervaire/kervaire.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Seymour's second neighborhood conjecture](seymour/seymour.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Beal's conjecture](beal/beal.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
