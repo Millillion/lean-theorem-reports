@@ -26,6 +26,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Zagier's conjecture on multiple zeta values](zagier/zagier.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Thompson's group F is not amenable](thompson-group/thompson-group.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Erdős's unit distance problem](unit-distances/unit-distances.md): a better upper bound | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [The polynomial Hirsch conjecture is false](hirsch/hirsch.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [The Kervaire conjecture](kervaire/kervaire.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Crouzeix's conjecture, complete form](crouzeix/crouzeix.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Mahler's conjecture for symmetric shapes](mahler/mahler.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
