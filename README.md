@@ -8,6 +8,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Navier–Stokes](navier-stokes/navier-stokes.md), with an outside force | Proven beyond a reasonable doubt |
 | [Weak BSD](weak-bsd/weak-bsd.md) | Proven beyond a reasonable doubt |
 | [Strong BSD](strong-bsd/strong-bsd.md) | Proven beyond a reasonable doubt, with the authors' patches |
+| [The abc conjecture](abc/abc.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Mordell–Weil](mordell-weil/mordell-weil.md) (elliptic curves) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Roth](roth/roth.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Riemann mapping](riemann-mapping/riemann-mapping.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
