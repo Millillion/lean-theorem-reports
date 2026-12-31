@@ -49,6 +49,6 @@ It is about one kind of stirring, repeated, that can also be undone.
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 
 - **4.1** Not found yet. Two experts, [Amadeus Maldonado and Thomas O'Hare](https://arxiv.org/abs/2612.36292), write that the problem was "very recently answered affirmatively by OpenAI", but they don't discuss the Lean statement.
-- **4.2** Carlos Toledo, an independent researcher, [ran comparator with two checkers](https://github.com/carlostoledo1891/cert-machine/blob/180253272aab401c8c986dbc8ba75f3445cfb965/corpus/openai-math/kernel-runs/38019899278/Rokhlin.json) on this proof, and both accepted.
+- **4.2** Carlos Toledo, an independent researcher, [ran comparator with two checkers](https://github.com/carlostoledo1891/cert-machine/blob/90927231f659de6f31293cc3b63906ba1fc2aad0/corpus/openai-math/kernel-runs-7ef5c0cc/40520726442/Rokhlin.json) on this proof, and both accepted.
 - **4.3** The paper is on arXiv under its authors' names. Toledo's record is on the GitHub account that carries Toledo's name.
-- **4.4** We found no objection to the proof.
+- **4.4** We found one objection. *OpenAI's settings for comparator [left out some definitions](https://leanprover.zulipchat.com/#narrow/channel/583339-AI-authored-projects/topic/OpenAI.20releases.20solutions.20to.20hundreds.20of.20problems/near/630328676), so a fake proof could have passed.* OpenAI fixed that on 26 October. Toledo's run is from after the fix, and our own check compares every definition.

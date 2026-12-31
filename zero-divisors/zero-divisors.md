@@ -10,7 +10,7 @@
 
 - We found no expert on this subject who has publicly explained that the Lean statement says what is claimed. Everything else passed.
 - AI is on every side. OpenAI's models wrote the proof, and Claude ran this check. But the result rests on the checkers, which are ordinary programs that anyone can run.
-- We checked only the Lean proof, not OpenAI's paper. We found no sign that the paper has been peer reviewed.
+- We checked only the Lean proof, not OpenAI's paper. We found no sign that the paper has been peer reviewed, but Sergei Ivanov, an expert, [checked part of it line by line](https://arxiv.org/abs/2610.17662) with an AI's help and found no error that affects the result.
 
 **Theorem:** `OAI.TorsionFreeZeroDivisors.main` in [openai/math at commit `0a7d702`](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/TorsionFreeZeroDivisors.lean):
 
@@ -51,7 +51,7 @@ The numbers in front of the moves are 0 and 1, with 1 + 1 = 0. The conjecture wa
 
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 
-- **4.1** Not found yet. [Nidhal Mghirbi and Seth Douglas](https://arxiv.org/abs/2611.04599) discuss the result in a paper, but not what the Lean statement says.
+- **4.1** Not found yet. [Nidhal Mghirbi and Seth Douglas](https://arxiv.org/abs/2611.04599) explain the Lean definitions in a paper (section 11). But they do so for a theorem of their own, built on this proof, and we found no sign that they are experts on this subject.
 - **4.2** Carlos Toledo, an independent researcher, [ran comparator with two checkers](https://github.com/carlostoledo1891/cert-machine/blob/180253272aab401c8c986dbc8ba75f3445cfb965/corpus/openai-math/kernel-runs/38019899278/TorsionFreeZeroDivisors.json) on this proof, and both accepted.
 - **4.3** The paper is on arXiv under its authors' names. Toledo's record is on the GitHub account that carries Toledo's name.
 - **4.4** We found no objection to the proof.
