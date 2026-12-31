@@ -12,12 +12,14 @@ Paul Seymour asked this in 1990.
 
 - We found no established expert on this subject who has publicly explained that the Lean statement says what is claimed. Everything else passed.
 - AI is on every side. OpenAI's models wrote the proof, and Claude ran this check. But the result rests on the checkers, which are ordinary programs that anyone can run.
-- We checked only the Lean proof, not OpenAI's paper. But four mathematicians have since published a shorter proof of their own (check 4).
+- We checked only the Lean proof, not OpenAI's paper. But four mathematicians have since published a shorter proof, which they say Claude found (check 4).
 
 **Theorem:** `OAI.SeymourSecondNeighborhood.exists_goodVertex` in [openai/math at commit `0a7d702`](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/SeymourSecondNeighborhood.lean):
 
 ```lean
-theorem exists_goodVertex [Nonempty V] (r : V → V → Prop) (hr : Oriented r) :
+variable [Nonempty V]
+
+theorem exists_goodVertex (r : V → V → Prop) (hr : IsOriented r) :
     ∃ v, GoodVertex r v
 ```
 
@@ -45,7 +47,7 @@ theorem exists_goodVertex [Nonempty V] (r : V → V → Prop) (hr : Oriented r) 
 
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 
-- **4.1** Not found yet. Four graph theorists, among them Stéphan Thomassé, who had earlier given a short proof of a special case, [published a shorter proof](https://arxiv.org/abs/2611.32872) that uses part of OpenAI's. They call the conjecture "recently proved by OpenAI", but they don't discuss the Lean statement. Qihuan Xie, a student at the University of British Columbia, [explains an independent Lean version of the same statement](https://github.com/QihuanXie/seymour-second-neighbourhood) and proves it in another way, but we found no earlier work by Xie on this subject.
+- **4.1** Not found yet. Four graph theorists, among them Stéphan Thomassé, who had earlier given a short proof of a special case, [published a shorter proof](https://arxiv.org/abs/2611.32872) that uses part of OpenAI's. They say that Claude found it after a suggestion of theirs. They call the conjecture "recently proved by OpenAI", but they don't discuss the Lean statement. Qihuan Xie, a student at the University of British Columbia, [explains an independent Lean version of the same statement](https://github.com/QihuanXie/seymour-second-neighbourhood) and proves it in another way, with some help from Claude. But we found no earlier work by Xie on this subject.
 - **4.2** Carlos Toledo, an independent researcher, [ran comparator with two checkers](https://github.com/carlostoledo1891/cert-machine/blob/180253272aab401c8c986dbc8ba75f3445cfb965/corpus/openai-math/kernel-runs/38019899278/SeymourSecondNeighborhood.json) on this proof, and both accepted.
 - **4.3** The shorter proof is on arXiv under its four authors' names. Toledo's record is on the GitHub account that carries Toledo's name.
 - **4.4** We found no objection to the proof. Wikipedia still calls the problem unsolved, but mentions both proofs.
