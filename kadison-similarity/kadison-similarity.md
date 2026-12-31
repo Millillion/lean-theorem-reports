@@ -59,7 +59,7 @@ Here `star` is the mirror image, and `S` is the change of viewpoint. The same fi
 
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 
-- **4.1** Not found yet.
+- **4.1** Not found yet. The closest is George Eleftherakis, who works on this problem at the University of Patras. A [December 2026 paper](https://arxiv.org/abs/2612.23201) by Eleftherakis mentions the Lean proof, but doesn't explain its statement. It adds that "to the best of our knowledge, no independent expert verification of the full proof has been published to date."
 - **4.2** Carlos Toledo, an independent researcher, [ran comparator with two checkers](https://github.com/carlostoledo1891/cert-machine/blob/180253272aab401c8c986dbc8ba75f3445cfb965/corpus/openai-math/kernel-runs/38051470892/KadisonSimilarity.json) on this proof, and both accepted.
 - **4.3** Toledo's record is on the GitHub account that carries Toledo's name.
 - **4.4** We found no objection to the proof.
