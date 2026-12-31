@@ -51,7 +51,7 @@ theorem exists_noncoordinate_polynomial (n : ℕ) (hn : 4 ≤ n) :
 
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 
-- **4.1** Not found yet. [MathWorld's page](https://mathworld.wolfram.com/Abhyankar-SathayeConjecture.html), credited to Eric Weisstein, describes the formal result: polynomials that are not coordinates, "in all ambient dimensions at least four". But it doesn't explain the Lean statement itself.
+- **4.1** Not found yet. The closest are Jérémy Blanc and Parnashree Ghosh, two experts on this problem. [They write](https://arxiv.org/abs/2612.41177) that the answer is no in 4 dimensions with complex numbers, and cite another OpenAI paper for it. But they don't mention the Lean statement. [MathWorld's page](https://mathworld.wolfram.com/Abhyankar-SathayeConjecture.html), credited to Eric Weisstein, describes the formal result: polynomials that are not coordinates, "in all ambient dimensions at least four". But it doesn't explain the Lean statement either.
 - **4.2** Carlos Toledo, an independent researcher, [ran comparator with two checkers](https://github.com/carlostoledo1891/cert-machine/blob/180253272aab401c8c986dbc8ba75f3445cfb965/corpus/openai-math/kernel-runs/38017370880/AbhyankarSathaye.json) on this proof, and both accepted.
-- **4.3** The page is on MathWorld's own website, which names Weisstein as its creator. Toledo's record is on the GitHub account that carries Toledo's name.
+- **4.3** The paper is on arXiv under its authors' names. The page is on MathWorld's own website, which names Weisstein as its creator. Toledo's record is on the GitHub account that carries Toledo's name.
 - **4.4** We found no objection to the proof.
