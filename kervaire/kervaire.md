@@ -50,4 +50,4 @@ It says more than the claim: if the new move is used once overall in the rule, t
 - **4.1** Not found yet. The [Kourovka Notebook](https://arxiv.org/abs/1401.0300), the standard list of open problems about groups, now marks this one as solved, by an "AI solution confirmed by N. V. Bogachev" (17.94). But it doesn't discuss the Lean statement.
 - **4.2** Carlos Toledo, an independent researcher, [ran comparator with two checkers](https://github.com/carlostoledo1891/cert-machine/blob/180253272aab401c8c986dbc8ba75f3445cfb965/corpus/openai-math/kernel-runs/38019899278/Kervaire.json) on this proof, and both accepted.
 - **4.3** The Notebook is on arXiv under its editors' names. Toledo's record is on the GitHub account that carries Toledo's name.
-- **4.4** We found no objection to the proof.
+- **4.4** We found no objection to the proof. But some experts are still waiting. In December, [M. A. Mikheenko](https://arxiv.org/abs/2612.10742), who works on this problem, wrote that it's still unknown whether the conjecture is true, at least until OpenAI's proof is verified.
