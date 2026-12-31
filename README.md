@@ -42,6 +42,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Fixed points in reflexive spaces](fixed-points/fixed-points.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Mahler's conjecture for symmetric shapes](mahler/mahler.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Dixmier's problem on unitarizable groups](unitarizable-groups/unitarizable-groups.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [Kadison's similarity problem](kadison-similarity/kadison-similarity.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Naimark's problem: the answer is no](naimark/naimark.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Seymour's second neighborhood conjecture](seymour/seymour.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [The Abhyankar–Sathaye conjecture is false](abhyankar-sathaye/abhyankar-sathaye.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
