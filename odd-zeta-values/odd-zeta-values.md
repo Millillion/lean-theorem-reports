@@ -49,7 +49,7 @@ It says a little more than the claim: besides fractions, the formula may also us
 
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 
-- **4.1** Not found yet. Two papers, by [Adrien Fradin and Abderrahim Bendahi](https://arxiv.org/abs/2612.20550) and by [Li Xiang](https://arxiv.org/abs/2612.21001), already build on this Lean theorem and describe it the same way. But we could not confirm that the authors are known experts in this subject.
+- **4.1** Not found yet. The closest is [a paper by Adrien Fradin and Abderrahim Bendahi](https://arxiv.org/abs/2612.20550), which builds on this Lean theorem and describes it the same way. But they drafted it with ChatGPT, and we found no sign that they are experts on this subject.
 - **4.2** Andrew Sutherland, a number theorist at MIT, [ran comparator with five checkers](https://math.mit.edu/~drew/leopoldt/) on this proof, and all accepted. The page says that it doesn't judge whether the statements say what is claimed.
 - **4.3** The page is on Sutherland's own site at MIT.
 - **4.4** We found no objection to the proof.
