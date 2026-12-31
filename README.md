@@ -10,6 +10,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Euler equations](euler/euler.md), with no outside force | Proven beyond a reasonable doubt |
 | [The smooth Poincaré conjecture in four dimensions is false](exotic-4-sphere/exotic-4-sphere.md) | Proven beyond a reasonable doubt |
 | [Fermat's Last Theorem](fermat/fermat.md), a new proof | Proven beyond a reasonable doubt |
+| [The invariant subspace problem](invariant-subspace/invariant-subspace.md): the answer is no | Proven beyond a reasonable doubt |
 | [Weak BSD](weak-bsd/weak-bsd.md) | Proven beyond a reasonable doubt |
 | [Strong BSD](strong-bsd/strong-bsd.md) | Proven beyond a reasonable doubt, with the authors' patches |
 | [The abc conjecture](abc/abc.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
