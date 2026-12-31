@@ -35,6 +35,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Erdős's unit distance problem](unit-distances/unit-distances.md): a better upper bound | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [The polynomial Hirsch conjecture is false](hirsch/hirsch.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Borsuk's conjecture is false in dimension 9](borsuk/borsuk.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [Sidorenko's conjecture is false](sidorenko/sidorenko.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Falconer's distance conjecture in the plane](falconer/falconer.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Rokhlin's multiple mixing problem](rokhlin/rokhlin.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Billiards in a triangle](triangle-billiards/triangle-billiards.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
