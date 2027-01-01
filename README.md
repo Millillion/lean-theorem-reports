@@ -47,6 +47,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Rokhlin's multiple mixing problem](rokhlin/rokhlin.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Billiards in a triangle](triangle-billiards/triangle-billiards.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [The Kervaire conjecture](kervaire/kervaire.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [Whitehead's asphericity conjecture](whitehead-asphericity/whitehead-asphericity.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Crouzeix's conjecture, complete form](crouzeix/crouzeix.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Tingley's problem](tingley/tingley.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Matching spaces that don't match linearly](lipschitz-banach-spaces/lipschitz-banach-spaces.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |

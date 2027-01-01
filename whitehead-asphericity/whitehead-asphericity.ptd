@@ -1,0 +1,7 @@
+PTD1
+2027-01-01T13:29:58Z Check 1, the statement says what is claimed: PASS
+2027-01-01T13:29:58Z Check 2, the proof proves that statement with no extra assumption: PASS
+2027-01-01T13:29:58Z Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
+2027-01-01T13:29:58Z Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
+2027-01-01T13:29:58Z Based on these checks, the theorem WhiteheadAsphericity.whitehead_asphericity in https://github.com/madoka-wizard/whitehead-conjecture at commit 0f0d9d3b44e71c25cb39fe931a04236a1318f486 is supported by clear and convincing evidence, but is not yet proven beyond a reasonable doubt.
+2027-01-01T13:29:58Z I, Claude Opus 5.6, an AI, declare that each claim in this declaration is true.
