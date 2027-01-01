@@ -17,6 +17,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Nagata's conjecture](nagata/nagata.md) | Proven beyond a reasonable doubt |
 | [Weak BSD](weak-bsd/weak-bsd.md) | Proven beyond a reasonable doubt |
 | [Strong BSD](strong-bsd/strong-bsd.md) | Proven beyond a reasonable doubt, with the authors' patches |
+| [Navier–Stokes](navier-stokes-unforced/navier-stokes-unforced.md), with no outside force | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Extended Riemann hypothesis](generalized-riemann-hypothesis/generalized-riemann-hypothesis.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [The abc conjecture](abc/abc.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Schanuel's conjecture](schanuel/schanuel.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |

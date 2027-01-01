@@ -9,7 +9,7 @@ The Clay Institute's Millennium Prize problem asks for a proof of any one of fou
 - **(C):** the fluid fills all of space, with finite energy.
 - **(D):** the flow repeats itself in every direction, like a tiled pattern.
 
-**This is the version with an outside force.** It doesn't say whether a fluid can break down without one.
+**This is the version with an outside force.** We checked [a newer proof with no outside force](../navier-stokes-unforced/navier-stokes-unforced.md) separately.
 
 **Verdict:** both theorems are proven beyond a reasonable doubt.
 
