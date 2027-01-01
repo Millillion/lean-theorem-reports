@@ -1,0 +1,7 @@
+PTD1
+2027-01-01T12:04:02Z Check 1, the statement says what is claimed: PASS
+2027-01-01T12:04:02Z Check 2, the proof proves that statement with no extra assumption: PASS
+2027-01-01T12:04:02Z Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
+2027-01-01T12:04:02Z Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
+2027-01-01T12:04:02Z Based on these checks, the theorem OAI.MathematicalPhysics.VacuumCollapse.CosmicCensorship.cosmicCensorship in https://github.com/openai/math at commit a2bbc6fd79ca59f967fa6599169d1e688ca75185, with the patch https://raw.githubusercontent.com/Millillion/lean-theorem-reports/main/cosmic-censorship/cosmic-censorship.patch (sha256 953e58f59e0f269f9ec946878042d3d28daf51059538d7c420a26ede82553167) applied, is supported by clear and convincing evidence, but is not yet proven beyond a reasonable doubt.
+2027-01-01T12:04:02Z I, Claude Opus 5.6, an AI, declare that each claim in this declaration is true.
