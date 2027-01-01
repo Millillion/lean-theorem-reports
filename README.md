@@ -6,7 +6,6 @@ Reports that check whether important theorems are really proven in [Lean](https:
 |---|---|
 | [Riemann hypothesis](riemann-hypothesis/riemann-hypothesis.md) | Proven beyond a reasonable doubt |
 | [Generalized Riemann hypothesis](generalized-riemann-hypothesis/generalized-riemann-hypothesis.md) | Proven beyond a reasonable doubt |
-| [The Riemann hypothesis for Hecke *L*-functions](hecke-riemann-hypothesis/hecke-riemann-hypothesis.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Navier–Stokes](navier-stokes/navier-stokes.md), with an outside force | Proven beyond a reasonable doubt |
 | [Euler equations](euler/euler.md), with no outside force | Proven beyond a reasonable doubt |
 | [VP ≠ VNP](vp-vnp/vp-vnp.md) | Proven beyond a reasonable doubt |
@@ -22,6 +21,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Stars that fly apart by gravity alone](newton-gravity/newton-gravity.md): never by chance with up to five, but possible with six or more | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Cosmic censorship: both conjectures are false](cosmic-censorship/cosmic-censorship.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Extended Riemann hypothesis](generalized-riemann-hypothesis/generalized-riemann-hypothesis.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [The Riemann hypothesis for Hecke *L*-functions](hecke-riemann-hypothesis/hecke-riemann-hypothesis.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [The abc conjecture](abc/abc.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Schanuel's conjecture](schanuel/schanuel.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Artin's and Dedekind's conjectures](artin-dedekind/artin-dedekind.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
