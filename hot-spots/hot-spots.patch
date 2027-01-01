@@ -1,0 +1,163 @@
+diff --git a/lean/OAI/Analysis/HotSpots/Cauchy.lean b/lean/OAI/Analysis/HotSpots/Cauchy.lean
+--- a/lean/OAI/Analysis/HotSpots/Cauchy.lean
++++ b/lean/OAI/Analysis/HotSpots/Cauchy.lean
+@@ -118,9 +118,9 @@
+       simp only [d,indicator_of_mem hxΩ,gradient,hdu.fderiv]
+     · simp only [d,indicator_of_notMem hxΩ,map_zero]
+   have hmv : MemLp (Ω.indicator u) 2 (volume.restrict B) :=
+-    ((memLp_indicator_iff_restrict hΩ.measurableSet).mpr hu.1).mono_measure Measure.restrict_le_self
++    ((memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hu.1).mono_measure Measure.restrict_le_self
+   have hmg : MemLp (Ω.indicator (gradient u)) 2 (volume.restrict B) :=
+-    ((memLp_indicator_iff_restrict hΩ.measurableSet).mpr hu.2.1).mono_measure Measure.restrict_le_self
++    ((memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hu.2.1).mono_measure Measure.restrict_le_self
+   have hh := weakGradient_of_continuous_derivative hB
+     (fun x hx => zeroExtension_hasFDerivAt hΩ hB hD hz hx)
+     (zeroExtension_continuousOn hDc (fun x hx => (hz x hx).2)) hmv ((memLp_congr_ae hd).mpr hmg)
+diff --git a/lean/OAI/Analysis/HotSpots/Conformal.lean b/lean/OAI/Analysis/HotSpots/Conformal.lean
+--- a/lean/OAI/Analysis/HotSpots/Conformal.lean
++++ b/lean/OAI/Analysis/HotSpots/Conformal.lean
+@@ -458,6 +458,7 @@
+   exact (Lp.coeFn_compMeasurePreserving f (measurableChart_preserving e d hd)).trans
+     ((measurableChart_ae e d).fun_comp f)
+ 
++set_option maxHeartbeats 2000000 in
+ lemma chartPull_test_ae
+     (hd : ∀ x ∈ e.source, HasFDerivAt e (planeMul (d x)) x)
+     {f : CoordinatePlane → ℝ} (hf : MemLp f 2 (volume.restrict e.target)) :
+diff --git a/lean/OAI/Analysis/HotSpots/Helmholtz.lean b/lean/OAI/Analysis/HotSpots/Helmholtz.lean
+--- a/lean/OAI/Analysis/HotSpots/Helmholtz.lean
++++ b/lean/OAI/Analysis/HotSpots/Helmholtz.lean
+@@ -111,7 +111,7 @@
+   [NormedAddCommGroup E] [NormedSpace ℝ E] {s : Set α} (hs : MeasurableSet s)
+ 
+ def lift (f : Lp E 2 (μ.restrict s)) : Lp E 2 μ :=
+-  ((memLp_indicator_iff_restrict hs).mpr (Lp.memLp f)).toLp (s.indicator f)
++  ((memLp_indicator_iff_restrict hs.nullMeasurableSet).mpr (Lp.memLp f)).toLp (s.indicator f)
+ 
+ omit [NormedSpace ℝ E] in
+ lemma lift_ae (f : Lp E 2 (μ.restrict s)) : lift hs f =ᵐ[μ] s.indicator f :=
+@@ -119,7 +119,7 @@
+ 
+ omit [NormedSpace ℝ E] in
+ lemma lift_norm (f : Lp E 2 (μ.restrict s)) : ‖lift hs f‖ = ‖f‖ := by
+-  rw [lift,Lp.norm_toLp,eLpNorm_indicator_eq_eLpNorm_restrict hs,Lp.norm_def]
++  rw [lift,Lp.norm_toLp,eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet,Lp.norm_def]
+ 
+ def linearIsometry : Lp E 2 (μ.restrict s) →ₗᵢ[ℝ] Lp E 2 μ where
+   toFun := lift hs
+diff --git a/lean/OAI/Analysis/HotSpots/Hodge.lean b/lean/OAI/Analysis/HotSpots/Hodge.lean
+--- a/lean/OAI/Analysis/HotSpots/Hodge.lean
++++ b/lean/OAI/Analysis/HotSpots/Hodge.lean
+@@ -90,9 +90,9 @@
+       Lp Plane 2 (volume.restrict Ω) →L[ℝ] ℝ := innerSL ℝ
+   let b : N1 hb →L[ℝ] Lp Plane 2 (volume.restrict Ω) →L[ℝ] ℝ := a.comp (grad hb)
+   let c : Lp Plane 2 (volume.restrict Ω) →L[ℝ] N1 hb →L[ℝ] ℝ :=
+-    ContinuousLinearMap.flip (E := N1 hb) (F := Lp Plane 2 (volume.restrict Ω)) b
++    ContinuousLinearMap.flip (E' := N1 hb) (F' := Lp Plane 2 (volume.restrict Ω)) b
+   let d : N1 hb →L[ℝ] N1 hb →L[ℝ] ℝ := c.comp (grad hb)
+-  exact ContinuousLinearMap.flip (E := N1 hb) (F := N1 hb) d
++  exact ContinuousLinearMap.flip (E' := N1 hb) (F' := N1 hb) d
+ 
+ @[simp] lemma energy_apply (u v : N1 hb) :
+     energy hb u v = inner ℝ (grad hb u) (grad hb v) := rfl
+diff --git a/lean/OAI/Analysis/HotSpots/KernelLimit.lean b/lean/OAI/Analysis/HotSpots/KernelLimit.lean
+--- a/lean/OAI/Analysis/HotSpots/KernelLimit.lean
++++ b/lean/OAI/Analysis/HotSpots/KernelLimit.lean
+@@ -14,7 +14,7 @@
+ 
+ include hs in
+ lemma extension_memLp (f : Lp ℝ 2 (ν.restrict s)) : MemLp (s.indicator f) 2 ν :=
+-  (memLp_indicator_iff_restrict hs).2 (Lp.memLp f)
++  (memLp_indicator_iff_restrict hs.nullMeasurableSet).2 (Lp.memLp f)
+ 
+ def extension : Lp ℝ 2 (ν.restrict s) →L[ℝ] Lp ℝ 2 ν := by
+   let J : Lp ℝ 2 (ν.restrict s) →ₗ[ℝ] Lp ℝ 2 ν :=
+@@ -44,7 +44,7 @@
+         · simp [indicator_of_notMem hx] }
+   refine J.mkContinuous 1 (fun f => ?_)
+   change ‖(extension_memLp s hs f).toLp _‖ ≤ 1 * ‖f‖
+-  rw [Lp.norm_toLp, eLpNorm_indicator_eq_eLpNorm_restrict hs, one_mul]
++  rw [Lp.norm_toLp, eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet, one_mul]
+   rfl
+ 
+ lemma extension_ae (f : Lp ℝ 2 (ν.restrict s)) :
+@@ -52,7 +52,7 @@
+ 
+ lemma extension_norm (f : Lp ℝ 2 (ν.restrict s)) : ‖extension s hs f‖ = ‖f‖ := by
+   change ‖(extension_memLp s hs f).toLp _‖ = _
+-  rw [Lp.norm_toLp, eLpNorm_indicator_eq_eLpNorm_restrict hs]
++  rw [Lp.norm_toLp, eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet]
+   rfl
+ 
+ lemma extension_norm_le : ‖extension (ν := ν) s hs‖ ≤ 1 := by
+@@ -152,7 +152,7 @@
+     (hex : ∀ᵐ x ∂ν, ∀ᶠ n in atTop, x ∈ s n) (f : Lp ℝ 2 ν) :
+     Tendsto (fun n => projection (s n) (hs n) f) atTop (𝓝 f) := by
+   let hf : ∀ n, MemLp ((s n).indicator f) 2 ν :=
+-    fun n => (Lp.memLp f).indicator (hs n)
++    fun n => (Lp.memLp f).indicator (hs n).nullMeasurableSet
+   have ht := L2Limits.tendsto_toLp_of_dominated hf (Lp.memLp f) (Lp.memLp f).norm
+     (Eventually.of_forall fun n => Eventually.of_forall fun x => by
+       by_cases hx : x ∈ s n <;> simp [hx])
+diff --git a/lean/OAI/Analysis/HotSpots/Multiplicity.lean b/lean/OAI/Analysis/HotSpots/Multiplicity.lean
+--- a/lean/OAI/Analysis/HotSpots/Multiplicity.lean
++++ b/lean/OAI/Analysis/HotSpots/Multiplicity.lean
+@@ -29,7 +29,7 @@
+     (hu : MemLp u 2 (volume.restrict Ω)) (hp : ∀ x ∈ U, 0 < u x) :
+     0 < ∫ x in Ω, U.indicator u x := by
+   let : IsFiniteMeasure (volume.restrict Ω) := isFiniteMeasure_restrict.mpr hb.measure_lt_top.ne
+-  have hi := (hu.indicator hU.measurableSet).integrable (by norm_num : 1 ≤ (2:ENNReal))
++  have hi := (hu.indicator hU.measurableSet.nullMeasurableSet).integrable (by norm_num : 1 ≤ (2:ENNReal))
+   have hn (x : Plane) : 0 ≤ U.indicator u x := by
+     by_cases hx : x ∈ U
+     · simpa only [indicator_of_mem hx] using (hp x hx).le
+diff --git a/lean/OAI/Analysis/HotSpots/Multiplier.lean b/lean/OAI/Analysis/HotSpots/Multiplier.lean
+--- a/lean/OAI/Analysis/HotSpots/Multiplier.lean
++++ b/lean/OAI/Analysis/HotSpots/Multiplier.lean
+@@ -296,7 +296,7 @@
+ 
+ def zeroPair (μ : ℝ) : H10 ho →L[ℝ] H10 ho →L[ℝ] ℝ := by
+   let a : H10 ho →L[ℝ] H1 Ω →L[ℝ] ℝ := (pair μ).comp (incl ho)
+-  let b : H1 Ω →L[ℝ] H10 ho →L[ℝ] ℝ := ContinuousLinearMap.flip (E := H10 ho) (F := H1 Ω) a
++  let b : H1 Ω →L[ℝ] H10 ho →L[ℝ] ℝ := ContinuousLinearMap.flip (E' := H10 ho) (F' := H1 Ω) a
+   exact b.comp (incl ho)
+ 
+ lemma zeroPair_apply (μ : ℝ) (u v : H10 ho) : zeroPair ho μ u v =
+@@ -337,7 +337,7 @@
+ 
+ def forcing (μ : ℝ) : H1 Ω →L[ℝ] H10 ho →L[ℝ] ℝ := by
+   let a : H10 ho →L[ℝ] H1 Ω →L[ℝ] ℝ := (pair μ).flip.comp (incl ho)
+-  let b : H1 Ω →L[ℝ] H10 ho →L[ℝ] ℝ := ContinuousLinearMap.flip (E := H10 ho) (F := H1 Ω) a
++  let b : H1 Ω →L[ℝ] H10 ho →L[ℝ] ℝ := ContinuousLinearMap.flip (E' := H10 ho) (F' := H1 Ω) a
+   exact -b
+ 
+ def correction (hb : Bornology.IsBounded Ω) {μ L : ℝ}
+diff --git a/lean/OAI/Analysis/HotSpots/Sobolev.lean b/lean/OAI/Analysis/HotSpots/Sobolev.lean
+--- a/lean/OAI/Analysis/HotSpots/Sobolev.lean
++++ b/lean/OAI/Analysis/HotSpots/Sobolev.lean
+@@ -527,9 +527,9 @@
+       Lp Plane 2 (volume.restrict Ω) →L[ℝ] ℝ := innerSL ℝ
+   let b : H10 hΩ →L[ℝ] Lp Plane 2 (volume.restrict Ω) →L[ℝ] ℝ :=
+     a.comp (grad hΩ)
+-  let c : Lp Plane 2 (volume.restrict Ω) →L[ℝ] H10 hΩ →L[ℝ] ℝ := ContinuousLinearMap.flip (E := H10 hΩ) (F := Lp Plane 2 (volume.restrict Ω)) b
++  let c : Lp Plane 2 (volume.restrict Ω) →L[ℝ] H10 hΩ →L[ℝ] ℝ := ContinuousLinearMap.flip (E' := H10 hΩ) (F' := Lp Plane 2 (volume.restrict Ω)) b
+   let d : H10 hΩ →L[ℝ] H10 hΩ →L[ℝ] ℝ := c.comp (grad hΩ)
+-  exact ContinuousLinearMap.flip (E := H10 hΩ) (F := H10 hΩ) d
++  exact ContinuousLinearMap.flip (E' := H10 hΩ) (F' := H10 hΩ) d
+ 
+ @[simp] lemma energy_apply (u v : H10 hΩ) :
+     energy hΩ u v = inner ℝ (grad hΩ u) (grad hΩ v) := rfl
+diff --git a/lean/OAI/Analysis/HotSpots/Trace.lean b/lean/OAI/Analysis/HotSpots/Trace.lean
+--- a/lean/OAI/Analysis/HotSpots/Trace.lean
++++ b/lean/OAI/Analysis/HotSpots/Trace.lean
+@@ -414,8 +414,8 @@
+     (hH : HasH1Gradient Ω u (gradient u)) (hU : IsOpen U)
+     (hf : ∀ x ∈ frontier U ∩ Ω, u x = 0) (hpos : ∀ x ∈ U, 0 < u x) :
+     HasH1Gradient Ω (U.indicator u) (U.indicator (gradient u)) := by
+-  refine ⟨MemLp.indicator hU.measurableSet hH.1,
+-    MemLp.indicator hU.measurableSet hH.2.1,?_⟩
++  refine ⟨MemLp.indicator hU.measurableSet.nullMeasurableSet hH.1,
++    MemLp.indicator hU.measurableSet.nullMeasurableSet hH.2.1,?_⟩
+   intro φ hφ hc hs e
+   let F (n : ℕ) := U.indicator (fun x => cutoff n (u x))
+   let G (n : ℕ) := U.indicator (fun x => deriv (cutoff n) (u x) • gradient u x)

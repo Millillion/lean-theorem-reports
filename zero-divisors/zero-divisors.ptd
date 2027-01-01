@@ -1,7 +1,7 @@
 PTD1
-2026-12-31T10:14:19Z Check 1, the statement says what is claimed: PASS
-2026-12-31T10:14:19Z Check 2, the proof proves that statement with no extra assumption: PASS
-2026-12-31T10:14:19Z Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
-2026-12-31T10:14:19Z Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
-2026-12-31T10:14:19Z Based on these checks, the theorem OAI.TorsionFreeZeroDivisors.main in https://github.com/openai/math at commit 0a7d702ba75db81ba09de7600adeefcd637588c1 is supported by clear and convincing evidence, but is not yet proven beyond a reasonable doubt.
-2026-12-31T10:14:19Z I, Claude Opus 5.6, an AI, declare that each claim in this declaration is true.
+2027-01-01T08:09:21Z Check 1, the statement says what is claimed: PASS
+2027-01-01T08:09:21Z Check 2, the proof proves that statement with no extra assumption: PASS
+2027-01-01T08:09:21Z Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
+2027-01-01T08:09:21Z Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
+2027-01-01T08:09:21Z Based on these checks, the theorem OAI.TorsionFreeZeroDivisors.main in https://github.com/openai/math at commit 0a7d702ba75db81ba09de7600adeefcd637588c1, with the patch https://raw.githubusercontent.com/Millillion/lean-theorem-reports/main/zero-divisors/zero-divisors.patch (sha256 59d2bf351b7cb9db68281308957b534c376de23d256680f3389af82af8d81de9) applied, is supported by clear and convincing evidence, but is not yet proven beyond a reasonable doubt.
+2027-01-01T08:09:21Z I, Claude Opus 5.6, an AI, declare that each claim in this declaration is true.

@@ -1,0 +1,184 @@
+diff --git a/lean/OAI/Algebra/GroupRing/AbsorbTracks.lean b/lean/OAI/Algebra/GroupRing/AbsorbTracks.lean
+--- a/lean/OAI/Algebra/GroupRing/AbsorbTracks.lean
++++ b/lean/OAI/Algebra/GroupRing/AbsorbTracks.lean
+@@ -43,7 +43,7 @@
+     mul_comm:=LoopTracks.loopGroup_comm y }
+ abbrev Coef := Additive (FundamentalGroup (Path y y) (Path.refl y))
+ def obstruction (g : G) (i : Q) : Coef y := Additive.ofMul
+-  (Path.Homotopic.Quotient.mk ((initialTrack s w hw f y hv g i).symm.trans (physical s w hw f y hv g i)))
++  (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk ((initialTrack s w hw f y hv g i).symm.trans (physical s w hw f y hv g i))))
+ def obstructionMap : CellModule.Module G Q→+Coef y :=
+   Finsupp.liftAddHom (fun e=>zmultiplesHom _ (obstruction s w hw f y hv e.1 e.2))
+ lemma obstructionMap_single (g : G) (i : Q) : obstructionMap s w hw f y hv (Finsupp.single (g,i) 1)=obstruction s w hw f y hv g i := by
+@@ -72,14 +72,15 @@
+     Path.Homotopic.Quotient.mk (LoopTranspose.turnPath y
+       (((IndexedCells.translated s w hw g i).map (labels s w hw L f y hv).continuous).cast
+         (labels_vertex s w hw L f y hv g).symm (labels_vertex s w hw L f y hv g).symm))=
+-      (obstruction s w hw f y hv g i).toMul := by
++      (obstruction s w hw f y hv g i).toMul.toPath := by
++  refine congrArg FundamentalGroup.toPath (?_ : FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (LoopTranspose.turnPath y _))=_)
+   rw [←LoopTranspose.turn_mk]
+   have he := WordResponse.basedClass_equal (IndexedCells.translated_equal s w hw g i)
+     (labels s w hw L f y hv) (Path.refl y) (labels_vertex s w hw L f y hv g)
+     (labels_vertex s w hw L f y hv g)
+     (WordResponse.source_eq s (labels s w hw L f y hv) (Path.refl y) (labels_vertex s w hw L f y hv) g)
+     (WordResponse.target_eq s (labels s w hw L f y hv) (Path.refl y) (labels_vertex s w hw L f y hv) g (w i))
+-  change Path.Homotopic.Quotient.mk (((IndexedCells.translated s w hw g i).map (labels s w hw L f y hv).continuous).cast _ _)=
++  change FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (((IndexedCells.translated s w hw g i).map (labels s w hw L f y hv).continuous).cast _ _))=
+     (WordResponse.response s (labels s w hw L f y hv) (Path.refl y) (labels_vertex s w hw L f y hv) g (w i)).toMul at he
+   rw [he]
+   have hr:=GraphLabels.realizes s (Path.refl y) (correction s w hw L f y hv) g (w i)
+diff --git a/lean/OAI/Algebra/GroupRing/FreeActionNorm.lean b/lean/OAI/Algebra/GroupRing/FreeActionNorm.lean
+--- a/lean/OAI/Algebra/GroupRing/FreeActionNorm.lean
++++ b/lean/OAI/Algebra/GroupRing/FreeActionNorm.lean
+@@ -49,12 +49,12 @@
+ variable [Fintype H]
+ def norm (x : X→₀ℤ) : X→₀ℤ := ∑h : H,act h x
+ lemma coords_norm (x : X→₀ℤ) (j : Orbit (H:=H) (X:=X)) :
+-    coords (norm (H:=H) x) j=(Rep.leftRegular ℤ H).norm.hom (coords x j) := by
++    coords (norm (H:=H) x) j=(Rep.leftRegular ℤ H).norm.asHom.hom (coords x j) := by
+   simp only [norm,map_sum,Finsupp.finsetSum_apply,coords_act]
+   simp [Rep.norm,Representation.norm,Rep.leftRegular]
+ lemma invariant_norm (g : H) (hg : ∀h,h∈Subgroup.zpowers g) (x : X→₀ℤ) (hx : act g x=x) :
+     ∃y : X→₀ℤ,norm (H:=H) y=x := by
+-  let f := (Rep.leftRegular ℤ H).norm.hom.toLinearMap
++  let f := (Rep.leftRegular ℤ H).norm.asHom.hom.toLinearMap
+   have hxj (j : Orbit (H:=H) (X:=X)) : coords x j∈Set.range f := by
+     change coords x j∈LinearMap.range f
+     rw [Rep.FiniteCyclicGroup.leftRegular.range_norm_eq_ker_applyAsHom_sub ℤ g hg]
+diff --git a/lean/OAI/Algebra/GroupRing/GraphLabels.lean b/lean/OAI/Algebra/GroupRing/GraphLabels.lean
+--- a/lean/OAI/Algebra/GroupRing/GraphLabels.lean
++++ b/lean/OAI/Algebra/GroupRing/GraphLabels.lean
+@@ -14,10 +14,10 @@
+ variable {G S Y : Type} [Group G] [TopologicalSpace G] [DiscreteTopology G]
+   [TopologicalSpace Y] (s : S→G) (y : Y) (k : G×S→FundamentalGroup Y y)
+ def representative (e : G×S) : Path y y :=
+-  (Path.Homotopic.Quotient.mk_surjective (k e)).choose
++  (Path.Homotopic.Quotient.mk_surjective (k e).toPath).choose
+ omit [Group G] [TopologicalSpace G] [DiscreteTopology G] in
+-lemma representative_class (e : G×S) : Path.Homotopic.Quotient.mk (representative y k e)=k e :=
+-  (Path.Homotopic.Quotient.mk_surjective (k e)).choose_spec
++lemma representative_class (e : G×S) : Path.Homotopic.Quotient.mk (representative y k e)=(k e).toPath :=
++  (Path.Homotopic.Quotient.mk_surjective (k e).toPath).choose_spec
+ def edgeMap (e : G×S) : C(Disk 1,Y) :=
+   (representative y k e).toContinuousMap.comp ⟨Cayley.edgeTime,Cayley.continuous_edgeTime⟩
+ omit [Group G] [TopologicalSpace G] [DiscreteTopology G] in
+@@ -63,11 +63,11 @@
+     (WordResponse.source_eq s (map s y k) y (map_vertex s y k) g)
+     (WordResponse.target_eq s (map s y k) y (map_vertex s y k) g (FreeGroup.of a))=k (g,a)
+   erw [WordResponse.basedClass_equal hh (map s y k) y _ _ (map_vertex s y k g) (map_vertex s y k (g*s a))]
+-  change Path.Homotopic.Quotient.mk (((Cayley.edge s g a).map (map s y k).continuous).cast _ _)=k (g,a)
++  change FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (((Cayley.edge s g a).map (map s y k).continuous).cast _ _))=k (g,a)
+   rw [show (((Cayley.edge s g a).map (map s y k).continuous).cast (map_vertex s y k g).symm
+     (map_vertex s y k (g*s a)).symm)=representative y k (g,a) from by
+       ext t;exact map_edge s y k g a t]
+-  exact representative_class y k (g,a)
++  exact congrArg FundamentalGroup.fromPath (representative_class y k (g,a))
+ variable [IsMulCommutative (FundamentalGroup Y y)]
+ local instance : CommGroup (FundamentalGroup Y y) :=
+   { (inferInstance : Group (FundamentalGroup Y y)) with mul_comm:=isMulCommutative_iff.mp inferInstance }
+diff --git a/lean/OAI/Algebra/GroupRing/LoopTracks.lean b/lean/OAI/Algebra/GroupRing/LoopTracks.lean
+--- a/lean/OAI/Algebra/GroupRing/LoopTracks.lean
++++ b/lean/OAI/Algebra/GroupRing/LoopTracks.lean
+@@ -30,24 +30,33 @@
+   · rintro ⟨h⟩;exact ⟨homotopyOfPath h⟩
+ 
+ def piOneHomeo (e : X≃ₜY) (x : X) : FundamentalGroup X x≃*FundamentalGroup Y (e x) where
+-  toFun := Quotient.map (fun p : Path x x => p.map e.continuous)
+-    (fun _ _ h => h.map ⟨e,e.continuous⟩)
+-  invFun := Quotient.map (fun p : Path (e x) (e x) => (p.map e.symm.continuous).cast
+-    (e.symm_apply_apply x).symm (e.symm_apply_apply x).symm) (fun _ _ h => h.map ⟨e.symm,e.symm.continuous⟩)
++  toFun a := .of (Quotient.map (fun p : Path x x => p.map e.continuous)
++    (fun _ _ h => Path.Homotopic.map h ⟨e,e.continuous⟩) a.toPath)
++  invFun a := .of (Quotient.map (fun p : Path (e x) (e x) => (p.map e.symm.continuous).cast
++    (e.symm_apply_apply x).symm (e.symm_apply_apply x).symm) (fun _ _ h => Path.Homotopic.map h ⟨e.symm,e.symm.continuous⟩) a.toPath)
+   left_inv a := by
++    obtain ⟨a⟩ := a
++    change Path.Homotopic.Quotient x x at a
+     induction a using Quotient.inductionOn with | h p =>
++    apply congrArg (fun q : Path.Homotopic.Quotient x x => FundamentalGroup.fromPath q)
+     apply congrArg Path.Homotopic.Quotient.mk
+     ext t
+     exact e.symm_apply_apply (p t)
+   right_inv a := by
++    obtain ⟨a⟩ := a
++    change Path.Homotopic.Quotient (e x) (e x) at a
+     induction a using Quotient.inductionOn with | h p =>
++    apply congrArg (fun q : Path.Homotopic.Quotient (e x) (e x) => FundamentalGroup.fromPath q)
+     apply congrArg Path.Homotopic.Quotient.mk
+     ext t
+     exact e.apply_symm_apply (p t)
+   map_mul' a b := by
++    obtain ⟨a⟩ := a
++    obtain ⟨b⟩ := b
++    change Path.Homotopic.Quotient x x at a b
+     induction a using Quotient.inductionOn with | h p =>
+     induction b using Quotient.inductionOn with | h q =>
+-    exact congrArg Path.Homotopic.Quotient.mk (q.map_trans p e.continuous)
++    exact congrArg (fun q => FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk q)) (q.map_trans p e.continuous)
+ 
+ def uniqueLoopHomeo (N : Type*) [Unique N] (x : X) : GenLoop N X x≃ₜPath x x where
+   toEquiv := genLoopEquivOfUnique N
+diff --git a/lean/OAI/Algebra/GroupRing/LoopTranspose.lean b/lean/OAI/Algebra/GroupRing/LoopTranspose.lean
+--- a/lean/OAI/Algebra/GroupRing/LoopTranspose.lean
++++ b/lean/OAI/Algebra/GroupRing/LoopTranspose.lean
+@@ -47,9 +47,9 @@
+   (equiv x true).symm.trans (equiv x false)
+ 
+ lemma equiv_mk (b : Bool) (p : GenLoop Bool X x) :
+-    equiv x b (Quotient.mk' p)=Path.Homotopic.Quotient.mk
++    equiv x b (Quotient.mk' p)=FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+       (((GenLoop.toLoop b p).map (LoopTracks.uniqueLoopHomeo (Other b) x).continuous).cast
+-        (by ext t;rfl) (by ext t;rfl)) := by
++        (by ext t;rfl) (by ext t;rfl))) := by
+   rfl
+ lemma turn_equiv_mk (p : GenLoop Bool X x) :
+     turn x (equiv x true (Quotient.mk' p))=equiv x false (Quotient.mk' p) := by
+@@ -67,13 +67,13 @@
+   cases b <;> simp [Cube.insertAt]
+ 
+ lemma turn_mk (p : Path (Path.refl x) (Path.refl x)) :
+-    turn x (Path.Homotopic.Quotient.mk p)=Path.Homotopic.Quotient.mk (turnPath x p) := by
+-  obtain ⟨q,hq⟩ := (equiv x true).surjective (Path.Homotopic.Quotient.mk p)
++    turn x (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))=FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (turnPath x p)) := by
++  obtain ⟨q,hq⟩ := (equiv x true).surjective (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))
+   induction q using Quotient.inductionOn with | h q=>
+-  change equiv x true (Quotient.mk' q)=Path.Homotopic.Quotient.mk p at hq
++  change equiv x true (Quotient.mk' q)=FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) at hq
+   rw [←hq,turn_equiv_mk,equiv_mk]
+   rw [equiv_mk] at hq
+-  have h := Path.Homotopic.Quotient.eq.mp hq
++  have h := Path.Homotopic.Quotient.eq.mp (show Path.Homotopic.Quotient.mk _=Path.Homotopic.Quotient.mk p from congrArg FundamentalGroup.toPath hq)
+   have ht : (turnPath x (((GenLoop.toLoop true q).map (LoopTracks.uniqueLoopHomeo (Other true) x).continuous).cast
+       (by ext t;rfl) (by ext t;rfl))).Homotopic (turnPath x p) := by
+     obtain ⟨H⟩ := h
+@@ -106,7 +106,7 @@
+       · change (H (s,z)) 1=_
+         simp only [Path.coe_toContinuousMap,Path.target,Path.refl_apply]
+   rw [turns_representative] at ht
+-  exact Path.Homotopic.Quotient.eq.mpr ht
++  exact congrArg FundamentalGroup.fromPath (Path.Homotopic.Quotient.eq.mpr ht)
+ end
+ end TorsionFreeZeroDivisors.LoopTranspose
+ 
+diff --git a/lean/OAI/Algebra/GroupRing/WordResponse.lean b/lean/OAI/Algebra/GroupRing/WordResponse.lean
+--- a/lean/OAI/Algebra/GroupRing/WordResponse.lean
++++ b/lean/OAI/Algebra/GroupRing/WordResponse.lean
+@@ -15,7 +15,7 @@
+ variable {X : Type u} [TopologicalSpace X] {x : X}
+ def basedClass {a b : X} (p : Path.Homotopic.Quotient a b) {Y : Type*} [TopologicalSpace Y]
+     (f : C(X,Y)) (y : Y) (ha : f a=y) (hb : f b=y) : FundamentalGroup Y y :=
+-  (p.map f).cast ha.symm hb.symm
++  .of ((p.map f).cast ha.symm hb.symm)
+ lemma basedClass_equal {a b c d : X} {p : Path.Homotopic.Quotient a b}
+     {q : Path.Homotopic.Quotient c d} (h : Q.Equal p q) {Y : Type*} [TopologicalSpace Y]
+     (f : C(X,Y)) (y : Y) (ha : f a=y) (hb : f b=y) (hc : f c=y) (hd : f d=y) :
+@@ -34,7 +34,7 @@
+     (f : C(X,Y)) (k : C(Y,Z)) (z : Z) (ha : k (f a)=z) (hb : k (f b)=z) :
+     basedClass (p.map f) k z ha hb=basedClass p (k.comp f) z ha hb := by
+   unfold basedClass
+-  congr 1
++  congr 2
+   induction p using Path.Homotopic.Quotient.ind with | mk p=>rfl
+ variable {G S Y : Type} [Group G] [TopologicalSpace G] [DiscreteTopology G]
+   [TopologicalSpace Y] (s : S→G) (f : C(Cayley.Graph s,Y)) (y : Y)

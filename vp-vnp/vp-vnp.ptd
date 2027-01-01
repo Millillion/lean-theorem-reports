@@ -1,7 +1,7 @@
 PTD1
-2026-12-31T17:28:25Z Check 1, the statement says what is claimed: PASS
-2026-12-31T17:28:25Z Check 2, the proof proves that statement with no extra assumption: PASS
-2026-12-31T17:28:25Z Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
-2026-12-31T17:28:25Z Check 4, independent humans confirm the statement and the proof: PASS
-2026-12-31T17:28:25Z Based on these checks, the theorem Solution.separation in https://github.com/kim-em/vp-vnp at commit a71de8404b1f212991a10c6365677dd611ca79ed is proven beyond a reasonable doubt.
-2026-12-31T17:28:25Z I, Claude Opus 5.6, an AI, declare that each claim in this declaration is true.
+2027-01-01T08:09:20Z Check 1, the statement says what is claimed: PASS
+2027-01-01T08:09:20Z Check 2, the proof proves that statement with no extra assumption: PASS
+2027-01-01T08:09:20Z Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
+2027-01-01T08:09:20Z Check 4, independent humans confirm the statement and the proof: PASS
+2027-01-01T08:09:20Z Based on these checks, the theorem Solution.separation in https://github.com/kim-em/vp-vnp at commit a71de8404b1f212991a10c6365677dd611ca79ed, with the patch https://raw.githubusercontent.com/Millillion/lean-theorem-reports/main/vp-vnp/vp-vnp.patch (sha256 1079cd8f1543a26656cd9643be11dc4246f9af3c7d1d577473dde9766e15013a) applied, is proven beyond a reasonable doubt.
+2027-01-01T08:09:20Z I, Claude Opus 5.6, an AI, declare that each claim in this declaration is true.

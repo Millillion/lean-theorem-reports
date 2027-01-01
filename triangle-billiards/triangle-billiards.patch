@@ -1,0 +1,117 @@
+diff --git a/lean/OAI/Dynamics/TriangleBilliards/ClearanceSmoothing.lean b/lean/OAI/Dynamics/TriangleBilliards/ClearanceSmoothing.lean
+--- a/lean/OAI/Dynamics/TriangleBilliards/ClearanceSmoothing.lean
++++ b/lean/OAI/Dynamics/TriangleBilliards/ClearanceSmoothing.lean
+@@ -83,7 +83,7 @@
+   have hDp : MemLp D 2 (doubleMeasure Q) := (reflectedSmoothing_direction_memLp Q hε hfm hf).sub
+     (reflectedSmoothing_memLp Q hε hpm hp)
+   have hgm : StronglyMeasurable g := hDm.indicator hE
+-  have hgp : MemLp g 2 (doubleMeasure Q) := hDp.indicator hE
++  have hgp : MemLp g 2 (doubleMeasure Q) := hDp.indicator hE.nullMeasurableSet
+   have hH₀ : 0 ≤ H := (norm_nonneg _).trans (hH ((0,1),0))
+   have hJ₀ : 0 ≤ J := (norm_nonneg _).trans (hJ ((0,1),0))
+   let C := 4 * derivativeMass * H / ε + 4*J
+diff --git a/lean/OAI/Dynamics/TriangleBilliards/Localization.lean b/lean/OAI/Dynamics/TriangleBilliards/Localization.lean
+--- a/lean/OAI/Dynamics/TriangleBilliards/Localization.lean
++++ b/lean/OAI/Dynamics/TriangleBilliards/Localization.lean
+@@ -39,14 +39,14 @@
+ 
+ def restrictL2 (E : Set A) (hE : MeasurableSet E) : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ :=
+   LinearMap.mkContinuous
+-    { toFun := fun u => ((Lp.memLp u).indicator hE).toLp (E.indicator u)
++    { toFun := fun u => ((Lp.memLp u).indicator hE.nullMeasurableSet).toLp (E.indicator u)
+       map_add' := fun u v => by
+         apply Lp.ext
+-        filter_upwards [((Lp.memLp (u+v)).indicator hE).coeFn_toLp,
+-          ((Lp.memLp u).indicator hE).coeFn_toLp,
+-          ((Lp.memLp v).indicator hE).coeFn_toLp,
++        filter_upwards [((Lp.memLp (u+v)).indicator hE.nullMeasurableSet).coeFn_toLp,
++          ((Lp.memLp u).indicator hE.nullMeasurableSet).coeFn_toLp,
++          ((Lp.memLp v).indicator hE.nullMeasurableSet).coeFn_toLp,
+           Lp.coeFn_add u v,
+-          Lp.coeFn_add (((Lp.memLp u).indicator hE).toLp _) (((Lp.memLp v).indicator hE).toLp _)]
++          Lp.coeFn_add (((Lp.memLp u).indicator hE.nullMeasurableSet).toLp _) (((Lp.memLp v).indicator hE.nullMeasurableSet).toLp _)]
+           with z h0 h1 h2 h3 h4
+         simp only [Pi.add_apply] at h3 h4
+         rw [h0, h4, h1, h2]
+@@ -55,26 +55,26 @@
+         · simp only [indicator_of_notMem hz, add_zero]
+       map_smul' := fun c u => by
+         apply Lp.ext
+-        filter_upwards [((Lp.memLp (c • u)).indicator hE).coeFn_toLp,
+-          ((Lp.memLp u).indicator hE).coeFn_toLp, Lp.coeFn_smul c u,
+-          Lp.coeFn_smul c (((Lp.memLp u).indicator hE).toLp _)] with z h0 h1 h2 h3
++        filter_upwards [((Lp.memLp (c • u)).indicator hE.nullMeasurableSet).coeFn_toLp,
++          ((Lp.memLp u).indicator hE.nullMeasurableSet).coeFn_toLp, Lp.coeFn_smul c u,
++          Lp.coeFn_smul c (((Lp.memLp u).indicator hE.nullMeasurableSet).toLp _)] with z h0 h1 h2 h3
+         simp only [Pi.smul_apply] at h2 h3
+-        change _ = (c • (((Lp.memLp u).indicator hE).toLp _)) z
++        change _ = (c • (((Lp.memLp u).indicator hE.nullMeasurableSet).toLp _)) z
+         rw [h0, h3, h1]
+         by_cases hz : z ∈ E
+         · simp only [indicator_of_mem hz]; exact h2
+         · simp only [indicator_of_notMem hz, smul_zero] }
+     1 (fun u => by
+       simp only [one_mul]
+-      change ‖((Lp.memLp u).indicator hE).toLp _‖ ≤ ‖u‖
++      change ‖((Lp.memLp u).indicator hE.nullMeasurableSet).toLp _‖ ≤ ‖u‖
+       apply Lp.norm_le_norm_of_ae_le
+-      filter_upwards [((Lp.memLp u).indicator hE).coeFn_toLp] with z hz
++      filter_upwards [((Lp.memLp u).indicator hE.nullMeasurableSet).coeFn_toLp] with z hz
+       rw [hz]
+       exact norm_indicator_le_norm_self _ _)
+ 
+ lemma restrictL2_coe (E : Set A) (hE : MeasurableSet E) (u : Lp ℂ 2 μ) :
+     (restrictL2 E hE u : A → ℂ) =ᵐ[μ] E.indicator u :=
+-  ((Lp.memLp u).indicator hE).coeFn_toLp
++  ((Lp.memLp u).indicator hE.nullMeasurableSet).coeFn_toLp
+ 
+ lemma restrictL2_selfadjoint (E : Set A) (hE : MeasurableSet E) (u v : Lp ℂ 2 μ) :
+     inner ℂ (restrictL2 E hE u) v = inner ℂ u (restrictL2 E hE v) := by
+diff --git a/lean/OAI/Dynamics/TriangleBilliards/Main.lean b/lean/OAI/Dynamics/TriangleBilliards/Main.lean
+--- a/lean/OAI/Dynamics/TriangleBilliards/Main.lean
++++ b/lean/OAI/Dynamics/TriangleBilliards/Main.lean
+@@ -406,7 +406,7 @@
+   classical
+   let f : Phase → ℂ := A.indicator (fun _ => 1)
+   have hfm : StronglyMeasurable f := stronglyMeasurable_const.indicator hA
+-  have hf : MemLp f 2 (phaseMeasure Q) := (memLp_const (1:ℂ)).indicator hA
++  have hf : MemLp f 2 (phaseMeasure Q) := (memLp_const (1:ℂ)).indicator hA.nullMeasurableSet
+   have hb (z : Phase) : ‖f z‖ ≤ 1 := by
+     by_cases hz : z∈A <;> simp [f,hz]
+   obtain ⟨c,hc⟩ := bounded_billiard_invariant_constant Q hQ hfm hf hb
+diff --git a/lean/OAI/Dynamics/TriangleBilliards/SecondDerivatives.lean b/lean/OAI/Dynamics/TriangleBilliards/SecondDerivatives.lean
+--- a/lean/OAI/Dynamics/TriangleBilliards/SecondDerivatives.lean
++++ b/lean/OAI/Dynamics/TriangleBilliards/SecondDerivatives.lean
+@@ -241,7 +241,7 @@
+         (ContinuousLinearMap.opNorm_comp_le _ _) (norm_nonneg _))
+     _ ≤ _ := by
+       rw [← mul_assoc]
+-      exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hC (r x)) (norm_nonneg _)) (norm_nonneg A)
++      exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hC (r x)) (norm_nonneg J)) (norm_nonneg A)
+ 
+ lemma norm_second_eq_iterated (f : ℂ → G) (x : ℂ) :
+     ‖fderiv ℝ (fderiv ℝ f) x‖ = ‖iteratedFDeriv ℝ 2 f x‖ := by
+diff --git a/lean/OAI/Dynamics/TriangleBilliards/SmoothingGenerators.lean b/lean/OAI/Dynamics/TriangleBilliards/SmoothingGenerators.lean
+--- a/lean/OAI/Dynamics/TriangleBilliards/SmoothingGenerators.lean
++++ b/lean/OAI/Dynamics/TriangleBilliards/SmoothingGenerators.lean
+@@ -218,7 +218,7 @@
+   have hDm : StronglyMeasurable D := reflectedSmoothing_direction_stronglyMeasurable Q ε hfm
+   have hDp : MemLp D 2 (doubleMeasure Q) := reflectedSmoothing_direction_memLp Q hε hfm hf
+   have hgm : StronglyMeasurable g := hDm.indicator hE
+-  have hgp : MemLp g 2 (doubleMeasure Q) := hDp.indicator hE
++  have hgp : MemLp g 2 (doubleMeasure Q) := hDp.indicator hE.nullMeasurableSet
+   have hH₀ : 0 ≤ H := (norm_nonneg _).trans (hH ((0,1),0))
+   have hgb : ∀ z, ‖g z‖ ≤ 4 * derivativeMass * H / ε := by
+     intro z
+diff --git a/lean/OAI/Dynamics/TriangleBilliards/SpatialConstancy.lean b/lean/OAI/Dynamics/TriangleBilliards/SpatialConstancy.lean
+--- a/lean/OAI/Dynamics/TriangleBilliards/SpatialConstancy.lean
++++ b/lean/OAI/Dynamics/TriangleBilliards/SpatialConstancy.lean
+@@ -91,7 +91,7 @@
+   have hE : MeasurableSet E := measurableSet_le measurable_const
+     (Q.clearance_lipschitz.continuous.measurable.comp measurable_fst.fst)
+   let g := E.indicator D
+-  have hgp : MemLp g 2 (doubleMeasure Q) := hDp.indicator hE
++  have hgp : MemLp g 2 (doubleMeasure Q) := hDp.indicator hE.nullMeasurableSet
+   have hgm : StronglyMeasurable g := hDm.indicator hE
+   have hH₀ : 0 ≤ H := (norm_nonneg _).trans (hH ((0,1),0))
+   have hgb : ∀ z, ‖g z‖ ≤ 4*derivativeMass*H/ε := by

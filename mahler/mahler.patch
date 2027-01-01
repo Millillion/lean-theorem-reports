@@ -1,0 +1,52 @@
+diff --git a/lean/OAI/Analysis/Mahler/LevelFace.lean b/lean/OAI/Analysis/Mahler/LevelFace.lean
+--- a/lean/OAI/Analysis/Mahler/LevelFace.lean
++++ b/lean/OAI/Analysis/Mahler/LevelFace.lean
+@@ -18,7 +18,7 @@
+   constructor
+   · simpa [coordinateFace] using (contDiff_const (c := R) : ContDiff ℝ 2 (fun _ : Fin n → ℝ => R))
+   · intro j
+-    simpa [coordinateFace] using (contDiff_apply ℝ ℝ j : ContDiff ℝ 2 (fun y : Fin n → ℝ => y j))
++    simpa [coordinateFace] using (contDiff_apply ℝ (fun _ => ℝ) j : ContDiff ℝ 2 (fun y : Fin n → ℝ => y j))
+ 
+ def faceLinear {n : ℕ} (k : Fin (n+1)) : (Fin n → ℝ) →L[ℝ] (Fin (n+1) → ℝ) :=
+   ContinuousLinearMap.pi (k.insertNth (0 : (Fin n → ℝ) →L[ℝ] ℝ)
+diff --git a/lean/OAI/Analysis/Mahler/LogScalarJet.lean b/lean/OAI/Analysis/Mahler/LogScalarJet.lean
+--- a/lean/OAI/Analysis/Mahler/LogScalarJet.lean
++++ b/lean/OAI/Analysis/Mahler/LogScalarJet.lean
+@@ -87,8 +87,8 @@
+     have hpb : Continuous (fun q : ℝ × (E →L[ℝ] ℝ) × (E →L[ℝ] (E →L[ℝ] ℝ)) => q.2.2) :=
+       continuous_snd.comp continuous_snd
+     exact ((hv.inv₀ hn).smul hpb).add
+-      (((smulRightL ℝ E (E →L[ℝ] ℝ)).continuous.comp
+-        ((((hv.pow 2).inv₀ (fun q => pow_ne_zero _ (hn q))).neg).smul hpa)).clm_apply hpa)
++      ((isBoundedBilinearMap_smulRight (𝕜 := ℝ) (E := E) (F := E →L[ℝ] ℝ)).continuous.comp
++        (((((hv.pow 2).inv₀ (fun q => pow_ne_zero _ (hn q))).neg).smul hpa).prodMk hpa))
+   have h1 := uniform_comp_of_compact (E := ℝ × (E →L[ℝ] ℝ) × (E →L[ℝ] (E →L[ℝ] ℝ))) (H := E →L[ℝ] ℝ) hK hcont hq hg1
+   have h2 := uniform_comp_of_compact (E := ℝ × (E →L[ℝ] ℝ) × (E →L[ℝ] (E →L[ℝ] ℝ))) (H := E →L[ℝ] (E →L[ℝ] ℝ)) hK hcont hq hg2
+   refine ⟨⟨c, hc, huc⟩, ?_, ?_, ?_⟩
+diff --git a/lean/OAI/Analysis/Mahler/NormSquareJet.lean b/lean/OAI/Analysis/Mahler/NormSquareJet.lean
+--- a/lean/OAI/Analysis/Mahler/NormSquareJet.lean
++++ b/lean/OAI/Analysis/Mahler/NormSquareJet.lean
+@@ -60,8 +60,8 @@
+     have hpb := (compL ℝ E (E →L[ℂ] ℂ) (E →L[ℝ] ℝ) (projectD p)).continuous.comp
+       ((restrictScalarsL ℂ E (E →L[ℂ] ℂ) ℝ ℝ).continuous.comp hb)
+     exact ((continuous_const.mul (p.continuous.comp hv)).smul hpb).add
+-      (((smulRightL ℝ E (E →L[ℝ] ℝ)).continuous.comp
+-        ((continuous_const (y := (2 : ℝ))).smul hpa)).clm_apply hpa)
++      ((isBoundedBilinearMap_smulRight (𝕜 := ℝ) (E := E) (F := E →L[ℝ] ℝ)).continuous.comp
++        (((continuous_const (y := (2 : ℝ))).smul hpa).prodMk hpa))
+   exact (hp Complex.reCLM).add (hp Complex.imCLM)
+ 
+ lemma hasFDerivAt_sumNormSq {f : J → E → ℂ} {a : J → E →L[ℂ] ℂ} {x : E}
+diff --git a/lean/OAI/Analysis/Mahler/RegularLevelCharts.lean b/lean/OAI/Analysis/Mahler/RegularLevelCharts.lean
+--- a/lean/OAI/Analysis/Mahler/RegularLevelCharts.lean
++++ b/lean/OAI/Analysis/Mahler/RegularLevelCharts.lean
+@@ -83,7 +83,7 @@
+   intro i
+   by_cases hi : i = k
+   · subst i; simpa [levelCoordinates] using hg
+-  · simpa [levelCoordinates, hi] using (contDiffAt_apply ℝ ℝ i (f := x))
++  · simpa [levelCoordinates, hi] using (contDiffAt_apply ℝ (fun _ : Fin d => ℝ) i (f := x))
+ 
+ /-- A genuine C2 chart flattening a regular level. No boundary decomposition is assumed. -/
+ theorem exists_regular_level_chart {d : ℕ} {g : (Fin d → ℝ) → ℝ}

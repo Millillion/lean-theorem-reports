@@ -1,0 +1,353 @@
+diff --git a/NS1/ApproxExtract.lean b/NS1/ApproxExtract.lean
+--- a/NS1/ApproxExtract.lean
++++ b/NS1/ApproxExtract.lean
+@@ -3,6 +3,7 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ SPDX-License-Identifier: Apache-2.0
+ -/
++import Nc.Rc1
+ import NS1.ApproxScale
+ import NS1.ApproxAdd
+ import Nc.Acc.Trie
+@@ -119,7 +120,7 @@
+     (wrap A W P).coeff 0 = P.coeff 0 := by
+   classical
+   rw [wrap_apply, AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+-  simp only [AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
++  simp only [AddMonoidAlgebra.coeff_single, Finsupp.single_apply_rc1]
+   rw [Finset.sum_eq_single 0]
+   · simp
+   · intro i hi hi0
+diff --git a/NS1/ApproxOrd.lean b/NS1/ApproxOrd.lean
+--- a/NS1/ApproxOrd.lean
++++ b/NS1/ApproxOrd.lean
+@@ -3,6 +3,7 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ SPDX-License-Identifier: Apache-2.0
+ -/
++import Nc.Rc1
+ import NS1.Main
+ 
+ /-!
+@@ -27,7 +28,7 @@
+ 
+ theorem coeff_algebraMap (a : A) (i : ℤ) :
+     (algebraMap A E[T;T⁻¹] a).coeff i = if i = 0 then algebraMap A E a else 0 := by
+-  rw [AddMonoidAlgebra.coe_algebraMap, Function.comp_apply, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
++  rw [AddMonoidAlgebra.coe_algebraMap, Function.comp_apply, AddMonoidAlgebra.coeff_single, Finsupp.single_apply_rc1]
+   exact if_congr eq_comm rfl rfl
+ 
+ theorem exists_coeff_mul_ne_zero {P Q : E[T;T⁻¹]} {i : ℤ} (h : (P * Q).coeff i ≠ 0) :
+diff --git a/Nc/CaseI/Fkl.lean b/Nc/CaseI/Fkl.lean
+--- a/Nc/CaseI/Fkl.lean
++++ b/Nc/CaseI/Fkl.lean
+@@ -3,6 +3,7 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ SPDX-License-Identifier: Apache-2.0
+ -/
++import Nc.Rc1
+ import Nc.CaseI.Multi
+ import Nc.Final.CClasses
+ 
+@@ -83,7 +84,7 @@
+     cf univ (fkl F k ℓ) (asm x) = if ∀ e, x e 0 = x e 1 then 1 else 0 := by
+   classical
+   rw [cf, fkl, coeff_sum]
+-  simp only [prod_X, coeff_monomial]
++  simp only [prod_X, coeff_monomial_rc1]
+   by_cases h : ∀ e, x e 0 = x e 1
+   · rw [if_pos h, Finset.sum_eq_single fun e => x e 0]
+     · rw [if_pos]
+diff --git a/Nc/CaseI/Multi.lean b/Nc/CaseI/Multi.lean
+--- a/Nc/CaseI/Multi.lean
++++ b/Nc/CaseI/Multi.lean
+@@ -3,6 +3,7 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ SPDX-License-Identifier: Apache-2.0
+ -/
++import Nc.Rc1
+ import Nc.LowDegree
+ 
+ /-!
+@@ -31,15 +32,15 @@
+   rw [mono, Finsupp.finsetSum_apply]
+   by_cases h : i.1 ∈ S ∧ x i.1 = i.2
+   · rw [if_pos h, Finset.sum_eq_single i.1]
+-    · rw [Finsupp.single_apply, if_pos (show (i.1, x i.1) = i from Prod.ext rfl h.2)]
++    · rw [Finsupp.single_apply_rc1, if_pos (show (i.1, x i.1) = i from Prod.ext rfl h.2)]
+     · intro b _ hb
+-      rw [Finsupp.single_apply, if_neg]
++      rw [Finsupp.single_apply_rc1, if_neg]
+       rintro rfl
+       exact hb rfl
+     · exact fun hn => absurd h.1 hn
+   · rw [if_neg h]
+     refine Finset.sum_eq_zero fun b hb => ?_
+-    rw [Finsupp.single_apply, if_neg]
++    rw [Finsupp.single_apply_rc1, if_neg]
+     rintro rfl
+     exact h ⟨hb, rfl⟩
+ 
+@@ -110,13 +111,13 @@
+ theorem cf_X {S : Finset (Fin k)} (hS : 2 ≤ S.card) (i : Fin k × T) (x : Fin k → T) :
+     cf S (X i : MvPolynomial (Fin k × T) F) x = 0 := by
+   classical
+-  rw [cf, coeff_X, if_neg]
++  rw [cf, coeff_X_rc1, if_neg]
+   intro h
+   obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.1 (by omega : 1 < S.card)
+   have h1 := DFunLike.congr_fun h (a, x a)
+   have h2 := DFunLike.congr_fun h (b, x b)
+-  rw [mono_apply, if_pos ⟨ha, rfl⟩, Finsupp.single_apply] at h1
+-  rw [mono_apply, if_pos ⟨hb, rfl⟩, Finsupp.single_apply] at h2
++  rw [mono_apply, if_pos ⟨ha, rfl⟩, Finsupp.single_apply_rc1] at h1
++  rw [mono_apply, if_pos ⟨hb, rfl⟩, Finsupp.single_apply_rc1] at h2
+   split_ifs at h1 with e1
+   split_ifs at h2 with e2
+   exact hab (Prod.ext_iff.1 (e1.symm.trans e2)).1
+@@ -124,7 +125,7 @@
+ theorem cf_C {S : Finset (Fin k)} (hS : S.Nonempty) (c : F) (x : Fin k → T) :
+     cf S (C c : MvPolynomial (Fin k × T) F) x = 0 := by
+   classical
+-  rw [cf, coeff_C, if_neg]
++  rw [cf, coeff_C_rc1, if_neg]
+   intro h
+   obtain ⟨a, ha⟩ := hS
+   have h1 := DFunLike.congr_fun h (a, x a)
+diff --git a/Nc/End/ApproxThm.lean b/Nc/End/ApproxThm.lean
+--- a/Nc/End/ApproxThm.lean
++++ b/Nc/End/ApproxThm.lean
+@@ -3,6 +3,7 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ SPDX-License-Identifier: Apache-2.0
+ -/
++import Nc.Rc1
+ import Nc.Acc.ApproxMain
+ import Nc.End.PermThm
+ 
+@@ -26,7 +27,7 @@
+     OrdGe n (MvPolynomial.C a : MvPolynomial Y (LaurentSeries F)) := by
+   classical
+   intro d i hi
+-  rw [coeff_C]
++  rw [coeff_C_rc1]
+   split_ifs
+   · exact h i hi
+   · rfl
+diff --git a/Nc/Flag/Exchange.lean b/Nc/Flag/Exchange.lean
+--- a/Nc/Flag/Exchange.lean
++++ b/Nc/Flag/Exchange.lean
+@@ -225,10 +225,10 @@
+   rw [disjoint_def] at d0 d1
+   have m1 : u₁ ∈ span F2 {u₁} := mem_span_singleton_self u₁
+   have m2 : u₂ ∈ span F2 {u₂} := mem_span_singleton_self u₂
+-  refine ⟨fun hA => h1 (d0 _ hA (mem_sup_left m1)), fun hA => h2 (d0 _ hA (mem_sup_right m2)), fun hA => ?_⟩
+-  have e := d0 _ hA (add_mem (mem_sup_left m1) (mem_sup_right m2))
++  refine ⟨fun hA => h1 (d0 _ hA (Submodule.mem_sup_left m1)), fun hA => h2 (d0 _ hA (Submodule.mem_sup_right m2)), fun hA => ?_⟩
++  have e := d0 _ hA (add_mem (Submodule.mem_sup_left m1) (Submodule.mem_sup_right m2))
+   have e' : u₁ = u₂ := by rw [← vadd_cancel_left u₁ u₂, e, add_zero]
+-  exact h1 (d1 _ m1 (mem_sup_right (e' ▸ m2)))
++  exact h1 (d1 _ m1 (Submodule.mem_sup_right (e' ▸ m2)))
+ 
+ /-! ### Transversal matrices of rank one -/
+ 
+diff --git a/Nc/PermCoeff.lean b/Nc/PermCoeff.lean
+--- a/Nc/PermCoeff.lean
++++ b/Nc/PermCoeff.lean
+@@ -3,6 +3,7 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ SPDX-License-Identifier: Apache-2.0
+ -/
++import Nc.Rc1
+ import Mathlib
+ 
+ /-!
+@@ -33,7 +34,7 @@
+   have hap : ∀ c, (∑ i, Finsupp.single (f i) 1 : C →₀ ℕ) c = #{i | f i = c} := by
+     intro c
+     rw [Finsupp.finsetSum_apply, Finset.card_filter]
+-    exact Finset.sum_congr rfl fun i _ => by rw [Finsupp.single_apply]
++    exact Finset.sum_congr rfl fun i _ => by rw [Finsupp.single_apply_rc1]
+   rw [Function.bijective_iff_existsUnique]
+   constructor
+   · intro h c
+@@ -72,7 +73,7 @@
+       monomial (∑ p : N × J, Finsupp.single (g p.1 (f p.1) p.2) 1) 1 := by
+     rw [monomial_sum_one]
+     rfl
+-  rw [this, coeff_monomial]
++  rw [this, coeff_monomial_rc1]
+   simp only [sum_single_eq_ones (fun p : N × J => g p.1 (f p.1) p.2)]
+   split_ifs <;> simp
+ 
+diff --git a/Nc/Rate/Truncate.lean b/Nc/Rate/Truncate.lean
+--- a/Nc/Rate/Truncate.lean
++++ b/Nc/Rate/Truncate.lean
+@@ -3,6 +3,7 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ SPDX-License-Identifier: Apache-2.0
+ -/
++import Nc.Rc1
+ import Nc.Rate.Defs
+ import Nc.Final.CClasses
+ 
+@@ -88,7 +89,7 @@
+   | C_mul_T n a =>
+     rw [← LaurentPolynomial.single_eq_C_mul_T]
+     classical
+-    rw [laurentToSeries, AddMonoidAlgebra.liftNCRingHom_single, AddMonoidAlgebra.coeff_single, Finsupp.single_apply,
++    rw [laurentToSeries, AddMonoidAlgebra.liftNCRingHom_single, AddMonoidAlgebra.coeff_single, Finsupp.single_apply_rc1,
+       HahnSeries.C_apply, HahnSeries.coeff_single_zero_mul]
+     change a * (HahnSeries.single n (1 : F)).coeff i = _
+     rw [HahnSeries.coeff_single]
+@@ -153,7 +154,7 @@
+     | monomial e a =>
+       refine ⟨|a.order|, abs_nonneg _, fun d i hi => ?_⟩
+       classical
+-      rw [coeff_monomial]
++      rw [coeff_monomial_rc1]
+       split_ifs
+       · exact HahnSeries.coeff_eq_zero_of_lt_order (lt_of_lt_of_le hi (neg_abs_le _))
+       · rfl
+@@ -204,7 +205,7 @@
+       · obtain ⟨c', hc'⟩ := exists_laurentPolynomial_coeff c n
+         refine ⟨C c', Or.inr (Or.inl ⟨c', rfl⟩), C (laurentToSeries F c' - c), fun d i hi => ?_, ?_⟩
+         · classical
+-          rw [coeff_C]
++          rw [coeff_C_rc1]
+           split_ifs
+           · rw [HahnSeries.coeff_sub, coeff_laurentToSeries, hc' i hi, sub_self]
+           · rfl
+diff --git a/Nc/Rc1.lean b/Nc/Rc1.lean
+new file mode 100644
+--- /dev/null
++++ b/Nc/Rc1.lean
+@@ -0,0 +1,24 @@
++import Mathlib
++
++/-! Mathlib 4.37.0 turned these lemmas around (`m = n` instead of `n = m`).
++Here they are as in 4.37.0-rc1, the version this proof was written for. -/
++
++theorem Finsupp.single_apply_rc1 {α M : Type*} [Zero M] {a a' : α} {b : M} [Decidable (a = a')] :
++    Finsupp.single a b a' = if a = a' then b else 0 := by
++  classical simp only [Finsupp.single_apply, eq_comm]
++
++theorem MvPolynomial.coeff_monomial_rc1 {σ R : Type*} [CommSemiring R] [DecidableEq σ] (m n : σ →₀ ℕ) (a : R) :
++    (MvPolynomial.monomial n a).coeff m = if n = m then a else 0 := by
++  simp only [MvPolynomial.coeff_monomial, eq_comm]
++
++theorem MvPolynomial.coeff_C_rc1 {σ R : Type*} [CommSemiring R] [DecidableEq σ] (m : σ →₀ ℕ) (a : R) :
++    (MvPolynomial.C a).coeff m = if 0 = m then a else 0 := by
++  simp only [MvPolynomial.coeff_C, eq_comm]
++
++theorem MvPolynomial.coeff_X_rc1 {σ R : Type*} [CommSemiring R] [DecidableEq σ] (i : σ) (m : σ →₀ ℕ) :
++    (MvPolynomial.X i : MvPolynomial σ R).coeff m = if Finsupp.single i 1 = m then 1 else 0 := by
++  simp only [MvPolynomial.coeff_X, eq_comm]
++
++theorem Polynomial.coeff_X_rc1 {R : Type*} [Semiring R] {n : ℕ} :
++    (Polynomial.X : Polynomial R).coeff n = if 1 = n then 1 else 0 := by
++  simp only [Polynomial.coeff_X, eq_comm]
+diff --git a/Nc/Tow/FromPrice.lean b/Nc/Tow/FromPrice.lean
+--- a/Nc/Tow/FromPrice.lean
++++ b/Nc/Tow/FromPrice.lean
+@@ -114,7 +114,7 @@
+     ← Finset.sum_fiberwise (s := Finset.univ) (g := fun x : Fl × Fl => s(x.1, x.2)), Finset.mul_sum]
+   refine Finset.sum_congr rfl fun q _ => ?_
+   induction q with
+-  | h a b =>
++  | mk a b =>
+     by_cases hab : a = b
+     · subst hab
+       rw [if_pos (Sym2.mk_isDiag_iff.2 rfl), mul_zero]
+diff --git a/Paper/ApproxRound.lean b/Paper/ApproxRound.lean
+--- a/Paper/ApproxRound.lean
++++ b/Paper/ApproxRound.lean
+@@ -3,6 +3,7 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ SPDX-License-Identifier: Apache-2.0
+ -/
++import Nc.Rc1
+ import NS1.ApproxScale
+ import NS1.ApproxBack
+ 
+@@ -559,7 +560,7 @@
+           ih fun x hx => hL x (List.mem_cons_of_mem _ hx)]
+         congr 1
+         rw [mark, AddMonoidAlgebra.coe_algebraMap, Function.comp_apply, AddMonoidAlgebra.single_mul_single, zero_add,
+-          AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
++          AddMonoidAlgebra.coeff_single, Finsupp.single_apply_rc1]
+         by_cases h : KT.val q.2.2 = 0
+         · rw [if_pos (h0.2 h), if_pos h, one_mul, mul_comm]
+         · rw [if_neg (mt h0.1 h), if_neg h, zero_mul, mul_zero]
+diff --git a/Paper/Approximate.lean b/Paper/Approximate.lean
+--- a/Paper/Approximate.lean
++++ b/Paper/Approximate.lean
+@@ -3,6 +3,7 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ SPDX-License-Identifier: Apache-2.0
+ -/
++import Nc.Rc1
+ import Paper.Fields
+ import Paper.ApproxScales
+ import Nc.Rate.Circuit
+@@ -45,7 +46,7 @@
+     rw [add_mul, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq]
+   | C_mul_T n a =>
+     rw [LaurentPolynomial.mul_T_assoc, ← LaurentPolynomial.single_eq_C_mul_T, ← LaurentPolynomial.single_eq_C_mul_T,
+-      AddMonoidAlgebra.coeff_single, AddMonoidAlgebra.coeff_single, Finsupp.single_apply, Finsupp.single_apply]
++      AddMonoidAlgebra.coeff_single, AddMonoidAlgebra.coeff_single, Finsupp.single_apply_rc1, Finsupp.single_apply_rc1]
+     congr 1
+     exact propext ⟨fun h => by omega, fun h => by omega⟩
+ 
+@@ -208,7 +209,7 @@
+     have eC : laurentToSeries K (LaurentPolynomial.C ((T j).val y)) = HahnSeries.C ((T j).val y) := by
+       ext n
+       rw [coeff_laurentToSeries, ← LaurentPolynomial.single_eq_C, AddMonoidAlgebra.coeff_single, HahnSeries.C_apply,
+-        HahnSeries.coeff_single, Finsupp.single_apply]
++        HahnSeries.coeff_single, Finsupp.single_apply_rc1]
+       simp only [eq_comm]
+       congr
+     rw [map_mul, map_prod, eC, mul_comm _ (HahnSeries.C _), mul_comm _ (HahnSeries.C _),
+diff --git a/Paper/Flat.lean b/Paper/Flat.lean
+--- a/Paper/Flat.lean
++++ b/Paper/Flat.lean
+@@ -3,6 +3,7 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ SPDX-License-Identifier: Apache-2.0
+ -/
++import Nc.Rc1
+ import Paper.Alternative
+ import Paper.Grids
+ import Nc.CaseI.Lower
+@@ -194,9 +195,9 @@
+     rw [mono, monomial_sum_one]
+     rfl
+   rw [cf, coeff_sum, Finset.sum_eq_single y]
+-  · rw [e, coeff_C_mul, coeff_monomial, if_pos rfl, mul_one]
++  · rw [e, coeff_C_mul, coeff_monomial_rc1, if_pos rfl, mul_one]
+   · intro x _ hx
+-    rw [e, coeff_C_mul, coeff_monomial, if_neg, mul_zero]
++    rw [e, coeff_C_mul, coeff_monomial_rc1, if_neg, mul_zero]
+     intro h
+     refine hx (funext fun a => ?_)
+     have h1 := DFunLike.congr_fun h (a, x a)
+diff --git a/Paper/LowDegChains.lean b/Paper/LowDegChains.lean
+--- a/Paper/LowDegChains.lean
++++ b/Paper/LowDegChains.lean
+@@ -3,6 +3,7 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ SPDX-License-Identifier: Apache-2.0
+ -/
++import Nc.Rc1
+ import Nc.Acc.Line
+ 
+ /-!
+@@ -72,7 +73,7 @@
+         rcases hs with ⟨i, e⟩ | ⟨c, e⟩ | ⟨i, hi, j, hj, e⟩ | h
+         · refine ⟨0, fun i' => if i' = i then 1 else 0, fun u m => ?_⟩
+           rw [e]
+-          simp only [line, MvPolynomial.aeval_X, Polynomial.coeff_C_mul, Polynomial.coeff_X]
++          simp only [line, MvPolynomial.aeval_X, Polynomial.coeff_C_mul, Polynomial.coeff_X_rc1]
+           by_cases hm : m = 0
+           · subst hm; simp
+           · simp [hm]

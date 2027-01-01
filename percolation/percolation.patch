@@ -1,0 +1,667 @@
+diff --git a/percolation/Percolation/Compat.lean b/percolation/Percolation/Compat.lean
+new file mode 100644
+--- /dev/null
++++ b/percolation/Percolation/Compat.lean
+@@ -0,0 +1,23 @@
++import Mathlib.Probability.Distributions.SetBernoulli
++import Mathlib.Order.PropInstances
++
++/-! Added for Lean and Mathlib 4.35.0 (the project uses 4.32.0): two lemmas in the form Mathlib 4.32.0 gave them, and one instance that Mathlib 4.35.0 no longer declares. -/
++
++open MeasureTheory unitInterval
++
++noncomputable instance : LinearOrder Prop := Prop.linearOrder
++
++namespace ProbabilityTheory
++
++theorem setBernoulli_apply'_old {ι : Type*} {u : Set ι} {p : unitInterval} (S : Set (Set ι)) :
++    setBernoulli u p S = (Measure.infinitePi fun i : ι =>
++      toNNReal p • Measure.dirac (i ∈ u) + toNNReal (σ p) • Measure.dirac False)
++      ((fun q : ι → Prop => {i | q i}) ⁻¹' S) :=
++  setBernoulli_apply' S
++
++theorem setBernoulli_eq_map_old {ι : Type*} (u : Set ι) (p : unitInterval) :
++    setBernoulli u p = Measure.map (fun q : ι → Prop => {i | q i}) (Measure.infinitePi fun i : ι =>
++      toNNReal p • Measure.dirac (i ∈ u) + toNNReal (σ p) • Measure.dirac False) :=
++  setBernoulli_eq_map u p
++
++end ProbabilityTheory
+diff --git a/percolation/Percolation/Continuity/CovTau/StarBridgeS.lean b/percolation/Percolation/Continuity/CovTau/StarBridgeS.lean
+--- a/percolation/Percolation/Continuity/CovTau/StarBridgeS.lean
++++ b/percolation/Percolation/Continuity/CovTau/StarBridgeS.lean
+@@ -190,7 +190,9 @@
+     Yw w U x (fun U' => BfS w U' x S v g) N = yH (pairsIn U) w g x (srcF S) v (srcF N) := by
+   unfold Yw yH
+   rw [sum_weight_restrict w U _ (fun ω => by
+-    have h1 : rest U N (ω ∩ edgesIn U) = rest U N ω := by simp only [rest, sC, Set.inter_assoc, Set.inter_self]
++    have h1 : rest U N (ω ∩ edgesIn U) = rest U N ω := by
++      have hs : sC U N (ω ∩ edgesIn U) = sC U N ω := by simp only [sC, Set.inter_assoc, Set.inter_self]
++      ext a; rw [mem_rest, mem_rest, hs]
+     have h2 : ind (rD U x N) (ω ∩ edgesIn U) = ind (rD U x N) ω :=
+       BystanderBHK.ind_congr (by simp only [rD, Set.mem_setOf_eq, Set.inter_assoc, Set.inter_self])
+     rw [h1, h2])]
+diff --git a/percolation/Percolation/Literature/BernoulliPercolation.lean b/percolation/Percolation/Literature/BernoulliPercolation.lean
+--- a/percolation/Percolation/Literature/BernoulliPercolation.lean
++++ b/percolation/Percolation/Literature/BernoulliPercolation.lean
+@@ -60,7 +60,7 @@
+       = Set.pi (F : Set (Sym2 V)) (fun _ => {True}) := by
+     ext q
+     simp [Set.subset_def, Set.mem_pi]
+-  rw [measureReal_def, bondPercolation, setBernoulli_apply', hpre,
++  rw [measureReal_def, bondPercolation, setBernoulli_apply'_old, hpre,
+     Measure.infinitePi_pi _ (fun _ _ => MeasurableSet.of_discrete)]
+   have h1 : ∀ e ∈ F, (unitInterval.toNNReal p • Measure.dirac (e ∈ G.edgeSet) +
+       unitInterval.toNNReal (unitInterval.symm p) • Measure.dirac False : Measure Prop) {True}
+@@ -150,12 +150,12 @@
+   -- joint law of the indicators: `setOf⁻¹ ∘ setOf = id`
+   have h1 : (bondPercolation G p).map (fun (ω : BondConfig V) (e : Sym2 V) => e ∈ ω) =
+       Measure.infinitePi μ := by
+-    rw [bondPercolation, setBernoulli_eq_map, Measure.map_map (by fun_prop) hS]
++    rw [bondPercolation, setBernoulli_eq_map_old, Measure.map_map (by fun_prop) hS]
+     exact Measure.map_id
+   rw [h1]
+   congrm Measure.infinitePi fun e => ?_
+   -- marginal at `e`: `eval e ∘ setOf`, whose law is `μ e`
+-  rw [bondPercolation, setBernoulli_eq_map, Measure.map_map (measurable_set_mem e) hS]
++  rw [bondPercolation, setBernoulli_eq_map_old, Measure.map_map (measurable_set_mem e) hS]
+   exact (Measure.infinitePi_map_eval μ e).symm
+ 
+ /-- Proof of the statement `bondPercolation_indep`: the events
+diff --git a/percolation/Percolation/Literature/BlockKit.lean b/percolation/Percolation/Literature/BlockKit.lean
+--- a/percolation/Percolation/Literature/BlockKit.lean
++++ b/percolation/Percolation/Literature/BlockKit.lean
+@@ -525,7 +525,7 @@
+       conn_result := by
+         intro a e τ f ω hadm hpre hf e' he'
+         change K.result m L H a e τ (obs ω (K.reveal m L H a e τ ω)) = some f at hf
+-        rw [K.result_obs_reveal] at hf
++        erw [K.result_obs_reveal] at hf
+         exact hK.connect ω hadm hpre hf e' he'
+       cell_result := by
+         intro a e τ o f _ hf e' he'
+@@ -537,7 +537,7 @@
+     change (bondPercolation (zdGraph d) p).real {ω | K.result m L H a e τ (obs ω (K.reveal m L H a e τ ω)) = none} ≤ _
+     refine le_trans (measureReal_mono fun ω hω => ?_) (K.prob_not_allGood_le m L H p hH hmL)
+     simp only [Set.mem_setOf_eq] at hω ⊢
+-    rw [K.result_obs_reveal] at hω
++    erw [K.result_obs_reveal] at hω
+     intro hgood
+     exact hK.complete ω hadm hgood hω
+ 
+diff --git a/percolation/Percolation/Literature/BondPercolationSymmetry.lean b/percolation/Percolation/Literature/BondPercolationSymmetry.lean
+--- a/percolation/Percolation/Literature/BondPercolationSymmetry.lean
++++ b/percolation/Percolation/Literature/BondPercolationSymmetry.lean
+@@ -115,7 +115,7 @@
+     funext χ
+     ext w
+     simp
+-  rw [setBernoulli_eq_map, setBernoulli_eq_map,
++  rw [setBernoulli_eq_map_old, setBernoulli_eq_map_old,
+     Measure.map_map (BondConfig.relabel e2).measurable measurable_setOf, hcomm,
+     ← Measure.map_map measurable_setOf (by fun_prop), ← hν, ← hcoe, hpi]
+ 
+diff --git a/percolation/Percolation/Literature/ConditionalPositiveAssociationProofs.lean b/percolation/Percolation/Literature/ConditionalPositiveAssociationProofs.lean
+--- a/percolation/Percolation/Literature/ConditionalPositiveAssociationProofs.lean
++++ b/percolation/Percolation/Literature/ConditionalPositiveAssociationProofs.lean
+@@ -250,11 +250,12 @@
+     rw [measureReal_def, Measure.infinitePi_singleton_of_fintype, ENNReal.toReal_prod]
+     unfold weight
+     refine Finset.prod_congr rfl fun i _ => ?_
++    have hm : (i ∈ setOf q) = q i := rfl
+     by_cases hqi : q i
+     · have : q i = True := by simp [hqi]
+-      simp [hκ, this]
++      simp [hκ, hm, this]
+     · have : q i = False := by simp [hqi]
+-      simp [hκ, this]
++      simp [hκ, hm, this]
+   rw [hq]
+   rfl
+ 
+diff --git a/percolation/Percolation/Literature/CriticalContinuityProofs.lean b/percolation/Percolation/Literature/CriticalContinuityProofs.lean
+--- a/percolation/Percolation/Literature/CriticalContinuityProofs.lean
++++ b/percolation/Percolation/Literature/CriticalContinuityProofs.lean
+@@ -236,7 +236,7 @@
+     ext q
+     simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.disjoint_left, Finset.mem_coe, Set.mem_pi,
+       Set.mem_singleton_iff, eq_iff_iff, iff_false]
+-  rw [measureReal_def, bondPercolation, setBernoulli_apply', hpre,
++  rw [measureReal_def, bondPercolation, setBernoulli_apply'_old, hpre,
+     Measure.infinitePi_pi _ (fun _ _ => MeasurableSet.of_discrete)]
+   have h1 : ∀ e ∈ F, (unitInterval.toNNReal p • Measure.dirac (e ∈ G.edgeSet) +
+       unitInterval.toNNReal (unitInterval.symm p) • Measure.dirac False : Measure Prop) {False}
+diff --git a/percolation/Percolation/Literature/Crossings.lean b/percolation/Percolation/Literature/Crossings.lean
+--- a/percolation/Percolation/Literature/Crossings.lean
++++ b/percolation/Percolation/Literature/Crossings.lean
+@@ -444,6 +444,7 @@
+     congr 3
+     · exact propext ⟨fun h => h.1, fun h => ⟨h, not_false⟩⟩
+     · exact propext ⟨fun h => h.2 h.1, fun h => h.elim⟩
++    all_goals exact Measurable.of_discrete.aemeasurable
+   have hcomm : dualConfig ∘ (fun q : Sym2 (LatticeModels.Site 2) → Prop => {i | q i}) =
+       (fun q : Sym2 (LatticeModels.Site 2) → Prop => {i | q i}) ∘ (fun x i => f i (x i)) ∘
+         (MeasurableEquiv.piCongrLeft (fun _ => Prop) ψ) := by
+@@ -458,9 +459,9 @@
+     simp only [dualConfig_eq, Set.mem_setOf_eq]
+     exact Measurable.and measurable_const (measurable_set_notMem _)
+   have hmf : Measurable (fun (x : Sym2 (LatticeModels.Site 2) → Prop) i => f i (x i)) :=
+-    measurable_pi_lambda _ fun i => (Measurable.of_discrete : Measurable (f i)).comp
++    Measurable.of_eval fun i => (Measurable.of_discrete : Measurable (f i)).comp
+       (measurable_pi_apply i)
+-  rw [bondPercolation, bondPercolation, setBernoulli_eq_map, setBernoulli_eq_map,
++  rw [bondPercolation, bondPercolation, setBernoulli_eq_map_old, setBernoulli_eq_map_old,
+     Measure.map_map hmeas measurable_setOf, hcomm, ← Measure.map_map, ← Measure.map_map,
+     show (fun i => toNNReal p • Measure.dirac (i ∈ (LatticeModels.zdGraph 2).edgeSet) +
+       toNNReal (σ p) • Measure.dirac False) = fun a => ν (ψ a) from hν.symm,
+diff --git a/percolation/Percolation/Literature/FiniteEnergy.lean b/percolation/Percolation/Literature/FiniteEnergy.lean
+--- a/percolation/Percolation/Literature/FiniteEnergy.lean
++++ b/percolation/Percolation/Literature/FiniteEnergy.lean
+@@ -180,10 +180,10 @@
+     ext q
+     simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.mem_pi, Finset.mem_coe,
+       Set.mem_singleton_iff, eq_iff_iff, iff_false]
+-  rw [measureReal_def, bondPercolation, setBernoulli_apply', hpre,
++  rw [measureReal_def, bondPercolation, setBernoulli_apply'_old, hpre,
+     Measure.infinitePi_pi _ (fun _ _ => MeasurableSet.of_discrete), ENNReal.toReal_prod,
+     ← Finset.prod_const]
+-  refine Finset.prod_le_prod (fun _ _ => sub_nonneg.2 p.2.2) fun e _ => ?_
++  refine Finset.prod_le_prod₀ (fun _ _ => sub_nonneg.2 p.2.2) fun e _ => ?_
+   have h1 : ((toNNReal (σ p) : ℝ≥0∞)) ≤ (toNNReal p • Measure.dirac (e ∈ G.edgeSet) +
+       toNNReal (σ p) • Measure.dirac False : Measure Prop) {False} := by
+     rw [Measure.coe_add, Pi.add_apply, Measure.coe_nnreal_smul_apply,
+diff --git a/percolation/Percolation/Literature/FlatKit.lean b/percolation/Percolation/Literature/FlatKit.lean
+--- a/percolation/Percolation/Literature/FlatKit.lean
++++ b/percolation/Percolation/Literature/FlatKit.lean
+@@ -1186,7 +1186,7 @@
+ theorem flatKit_good : (flatKit Y hd hY).Good Y.m Y.L Y.H 0 where
+   adm_init e := ⟨ftAdm_init Y hd hY e, fun _ => ⟨rfl, rfl⟩⟩
+   src_init e := by
+-    rw [flatKit_srcDir, flatKit_init]
++    change srcDirF Y hd (initTokF Y hd e) = none
+     exact srcDirF_init Y hd hY e
+   disjoint_zone hτ hτ' h1 h2 h3 := flat_disjoint_zone Y hd hY hτ hτ' h1 h2 h3
+   disjoint_U₀ hτ h0 := flat_disjoint_U₀ Y hd hY hτ h0
+@@ -1196,12 +1196,12 @@
+     obtain ⟨hseed, hreach⟩ := init_connF Y hd hω e
+     exact ⟨hseed, hreach⟩
+   complete ω hτ hgood := by
+-    rw [flatKit_Adm] at hτ
++    replace hτ := (flatKit_Adm Y hd hY _ _ _).1 hτ
+     obtain ⟨f, hf, -⟩ := flat_complete Y hd _ _ _ hY hτ.1 ω hgood
+     change (flatKit Y hd hY).gfinish Y.m Y.L Y.H _ _ _ ((flatKit Y hd hY).run Y.m Y.L Y.H _ _ _ FlatLayout.Rmax ω) ≠ none
+     rw [hf]; simp
+   connect ω f hτ hpre hf e' he' := by
+-    rw [flatKit_Adm] at hτ
++    replace hτ := (flatKit_Adm Y hd hY _ _ _).1 hτ
+     exact flat_connect Y hd _ _ _ hY hτ.1 ω hpre hf he'
+ 
+ include hd hY in
+diff --git a/percolation/Percolation/Literature/FlatRun5.lean b/percolation/Percolation/Literature/FlatRun5.lean
+--- a/percolation/Percolation/Literature/FlatRun5.lean
++++ b/percolation/Percolation/Literature/FlatRun5.lean
+@@ -167,12 +167,12 @@
+       | some β => rw [(flatKit Y hd hY).run_succ_of_some Y.m Y.L Y.H hg, allGood_cons] at hgood; exact hgood.2
+     rcases ih hgood_n with hnone | hlen
+     · have hg : (flatKit Y hd hY).gnext Y.m Y.L Y.H a e τ h = none := by
+-        unfold Kit.gnext; rw [flatKit_next, flatNext', hnone]; simp
++        unfold Kit.gnext; rw [flatKit_next, flatNext', hnone]; simp; exact ite_self _
+       rw [(flatKit Y hd hY).run_succ_of_none Y.m Y.L Y.H hg]; left; exact hnone
+     · cases hs : fstep' hd Y a e τ (ffold' hd Y a e τ h) with
+       | none =>
+         have hg : (flatKit Y hd hY).gnext Y.m Y.L Y.H a e τ h = none := by
+-          unfold Kit.gnext; rw [flatKit_next, flatNext', hs]; simp
++          unfold Kit.gnext; rw [flatKit_next, flatNext', hs]; simp; exact ite_self _
+         rw [(flatKit Y hd hY).run_succ_of_none Y.m Y.L Y.H hg]; left; exact hs
+       | some x =>
+         obtain ⟨act, i⟩ := x
+diff --git a/percolation/Percolation/Literature/HalfSpaceBGN.lean b/percolation/Percolation/Literature/HalfSpaceBGN.lean
+--- a/percolation/Percolation/Literature/HalfSpaceBGN.lean
++++ b/percolation/Percolation/Literature/HalfSpaceBGN.lean
+@@ -65,7 +65,7 @@
+         ∏ e ∈ F, ((toNNReal p • Measure.dirac (e ∈ G.edgeSet) +
+           toNNReal (σ p) • Measure.dirac False : Measure Prop) {r : Prop | r ↔ e ∈ T}).toReal := by
+     intro p
+-    rw [measureReal_def, bondPercolation, setBernoulli_apply', hpre,
++    rw [measureReal_def, bondPercolation, setBernoulli_apply'_old, hpre,
+       Measure.infinitePi_pi _ (fun _ _ => MeasurableSet.of_discrete), ENNReal.toReal_prod]
+   simp_rw [key]
+   refine continuous_finsetProd _ fun e _ => ?_
+diff --git a/percolation/Percolation/Literature/HalfSpaceBrickUp.lean b/percolation/Percolation/Literature/HalfSpaceBrickUp.lean
+--- a/percolation/Percolation/Literature/HalfSpaceBrickUp.lean
++++ b/percolation/Percolation/Literature/HalfSpaceBrickUp.lean
+@@ -87,7 +87,7 @@
+     ext q
+     simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.mem_pi, Finset.mem_coe,
+       Set.mem_singleton_iff, eq_iff_iff, iff_false]
+-  rw [measureReal_def, bondPercolation, setBernoulli_apply', hpre,
++  rw [measureReal_def, bondPercolation, setBernoulli_apply'_old, hpre,
+     Measure.infinitePi_pi _ (fun _ _ => MeasurableSet.of_discrete)]
+   have h1 : ∀ e ∈ F, (toNNReal p • Measure.dirac (e ∈ G.edgeSet) +
+       toNNReal (σ p) • Measure.dirac False : Measure Prop) {False} = toNNReal (σ p) := by
+diff --git a/percolation/Percolation/Literature/HalfSpaceHighDimClean.lean b/percolation/Percolation/Literature/HalfSpaceHighDimClean.lean
+--- a/percolation/Percolation/Literature/HalfSpaceHighDimClean.lean
++++ b/percolation/Percolation/Literature/HalfSpaceHighDimClean.lean
+@@ -369,7 +369,7 @@
+     (hy : y ∈ top d L H ∪ sides d L H) :
+     cleanConn d L H x ∉ sqEdges (cleanSquare d m L H y) (square_finite _ _ _) := by
+   intro hmem
+-  rw [mem_sqEdges_iff] at hmem
++  replace hmem := mem_sqEdges_iff.1 hmem
+   obtain ⟨u, hu, v, hv, -, he⟩ := hmem
+   rw [cleanConn, Sym2.eq_iff] at he
+   have hxb := mem_brick_of_mem_top_union_sides hx
+@@ -423,7 +423,7 @@
+     exact ⟨h.2.1, h.2.2.1⟩
+   rcases he with rfl | he
+   · exact add_cleanNormal_notMem_brick hL hx (hboth _ _ heK).2
+-  · rw [mem_sqEdges_iff] at he
++  · replace he := mem_sqEdges_iff.1 he
+     obtain ⟨u, hu, v, hv, -, rfl⟩ := he
+     exact cleanSquare_disjoint_brick hL hx hu (hboth _ _ heK).1
+ 
+diff --git a/percolation/Percolation/Literature/HalfSpaceHighDimPlaced.lean b/percolation/Percolation/Literature/HalfSpaceHighDimPlaced.lean
+--- a/percolation/Percolation/Literature/HalfSpaceHighDimPlaced.lean
++++ b/percolation/Percolation/Literature/HalfSpaceHighDimPlaced.lean
+@@ -267,7 +267,7 @@
+       · rcases hs with h | h <;> rw [h] <;> constructor <;> omega
+       · constructor <;> omega
+   · -- an edge of the clean square: both endpoints within `m` of the centre
+-    rw [mem_sqEdges_iff] at he
++    replace he := mem_sqEdges_iff.1 he
+     obtain ⟨u, hu, v, hv, -, rfl⟩ := he
+     have hu' := fun i => abs_le.1 (abs_sub_le_of_mem_square hu i)
+     have hv' := fun i => abs_le.1 (abs_sub_le_of_mem_square hv i)
+diff --git a/percolation/Percolation/Literature/HalfSpaceHighDimSeeds.lean b/percolation/Percolation/Literature/HalfSpaceHighDimSeeds.lean
+--- a/percolation/Percolation/Literature/HalfSpaceHighDimSeeds.lean
++++ b/percolation/Percolation/Literature/HalfSpaceHighDimSeeds.lean
+@@ -264,7 +264,7 @@
+     (fun x hx y hy hxy => Finset.disjoint_coe.2
+       (hV.disjoint_of_far x (hW (hsel.1 hx)) y (hW (hsel.1 hy)) hxy (hsel.2.1 x hx y hy hxy))),
+     ← Finset.prod_const]
+-  refine Finset.prod_le_prod (fun _ _ => measureReal_nonneg) fun x hx => ?_
++  refine Finset.prod_le_prod₀ (fun _ _ => measureReal_nonneg) fun x hx => ?_
+   rw [probReal_compl_eq_one_sub (measurableSet_ruleOpen E x)]
+   linarith [pow_le_prob_ruleOpen hV (hW (hsel.1 hx)) p]
+ 
+diff --git a/percolation/Percolation/Literature/HarrisLocal.lean b/percolation/Percolation/Literature/HarrisLocal.lean
+--- a/percolation/Percolation/Literature/HarrisLocal.lean
++++ b/percolation/Percolation/Literature/HarrisLocal.lean
+@@ -57,7 +57,7 @@
+ theorem bondPercolation_apply' (S : Set (BondConfig V)) :
+     bondPercolation G p S =
+       Measure.infinitePi (coordMeasure G p) ((fun q : Sym2 V → Prop => {i | q i}) ⁻¹' S) :=
+-  setBernoulli_apply' S
++  setBernoulli_apply'_old S
+ 
+ /-- The configuration `{e ∈ F | a e}` on `F` encoded by `a : F → Bool`, as a set of edges (all
+ coordinates outside `F` closed). [folklore] -/
+diff --git a/percolation/Percolation/Literature/HarrisTheorem.lean b/percolation/Percolation/Literature/HarrisTheorem.lean
+--- a/percolation/Percolation/Literature/HarrisTheorem.lean
++++ b/percolation/Percolation/Literature/HarrisTheorem.lean
+@@ -662,7 +662,7 @@
+       _ = ∏ k ∈ Finset.range K, (1 - μ.real (annulusBlocked (4 ^ (k + 1)))) :=
+           real_iInter_compl_annulusBlocked half K
+       _ ≤ ∏ _k ∈ Finset.range K, (1 - c ^ 4) :=
+-          Finset.prod_le_prod (fun k _ => sub_nonneg.2 measureReal_le_one)
++          Finset.prod_le_prod₀ (fun k _ => sub_nonneg.2 measureReal_le_one)
+             (fun k _ => by linarith [hε (4 ^ (k + 1)) (Nat.one_le_pow _ _ (by norm_num))])
+       _ = (1 - c ^ 4) ^ K := by rw [Finset.prod_const, Finset.card_range]
+   have hlim : Tendsto (fun K : ℕ => (1 - c ^ 4) ^ K) atTop (𝓝 0) :=
+diff --git a/percolation/Percolation/Literature/InequalitiesProofs.lean b/percolation/Percolation/Literature/InequalitiesProofs.lean
+--- a/percolation/Percolation/Literature/InequalitiesProofs.lean
++++ b/percolation/Percolation/Literature/InequalitiesProofs.lean
+@@ -53,7 +53,7 @@
+       (Measure.infinitePi fun i : Sym2 V =>
+         toNNReal p • Measure.dirac (i ∈ G.edgeSet) + toNNReal (σ p) • Measure.dirac False).real
+         ((fun q : Sym2 V → Prop => {i | q i}) ⁻¹' S) := fun S => by
+-    simp only [measureReal_def, bondPercolation, setBernoulli_apply']
++    simp only [measureReal_def, bondPercolation, setBernoulli_apply'_old]
+   rw [key, key, key, Set.preimage_inter]
+   exact infinitePi_harris _ (hA.preimage hφ) (hB.preimage hφ) (hφm hAm) (hφm hBm)
+ 
+@@ -110,7 +110,7 @@
+       simp
+     have h2 : (1 - m) ^ Fintype.card ι ≤ ∏ j ∈ (Finset.univ : Finset ι), μ.real (A j)ᶜ := by
+       rw [← Finset.card_univ, ← Finset.prod_const]
+-      refine Finset.prod_le_prod (fun j _ => sub_nonneg.2 hm1) fun j _ => ?_
++      refine Finset.prod_le_prod₀ (fun j _ => sub_nonneg.2 hm1) fun j _ => ?_
+       rw [probReal_compl_eq_one_sub (hAm j)]
+       linarith [hi j]
+     exact h1 ▸ h2.trans (hprod _)
+diff --git a/percolation/Percolation/Literature/KozmaNitzanBoxes.lean b/percolation/Percolation/Literature/KozmaNitzanBoxes.lean
+--- a/percolation/Percolation/Literature/KozmaNitzanBoxes.lean
++++ b/percolation/Percolation/Literature/KozmaNitzanBoxes.lean
+@@ -746,7 +746,7 @@
+     (Finset.Icc lo hi).card ≤ n ^ d := by
+   rw [Pi.card_Icc]
+   calc ∏ k, (Finset.Icc (lo k) (hi k)).card ≤ ∏ _k : Fin d, n :=
+-        Finset.prod_le_prod' fun k _ => by rw [Int.card_Icc]; have := hn k; omega
++        Finset.prod_le_prod fun k _ => by rw [Int.card_Icc]; have := hn k; omega
+     _ = n ^ d := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+ 
+ /-- An explicit bound for the number of seed edges, depending only on `d` and `M`.
+diff --git a/percolation/Percolation/Literature/KozmaNitzanTargetLemma.lean b/percolation/Percolation/Literature/KozmaNitzanTargetLemma.lean
+--- a/percolation/Percolation/Literature/KozmaNitzanTargetLemma.lean
++++ b/percolation/Percolation/Literature/KozmaNitzanTargetLemma.lean
+@@ -1451,7 +1451,7 @@
+       (fun x _ => hCdet x) (fun x _ => hCm x) hA (hBm κ), mul_comm]
+     refine mul_le_mul_of_nonneg_right ?_ measureReal_nonneg
+     calc ∏ x ∈ LData.selOf M k κ, (prodBernoulli W).real (Cx x) ≤ ∏ _x ∈ LData.selOf M k κ, q :=
+-          Finset.prod_le_prod (fun x _ => measureReal_nonneg) fun x hx => hCle x (hselOB hx)
++          Finset.prod_le_prod₀ (fun x _ => measureReal_nonneg) fun x hx => hCle x (hselOB hx)
+       _ = q ^ k := by rw [Finset.prod_const, hcard]
+   -- sum up
+   have hdisjB : (↑(OB.powerset.filter (fun κ => N ≤ κ.card)) : Set (Finset (Site d))).PairwiseDisjoint Bκ := by
+diff --git a/percolation/Percolation/Literature/LatticeModels/ProdBernoulliCoupling.lean b/percolation/Percolation/Literature/LatticeModels/ProdBernoulliCoupling.lean
+--- a/percolation/Percolation/Literature/LatticeModels/ProdBernoulliCoupling.lean
++++ b/percolation/Percolation/Literature/LatticeModels/ProdBernoulliCoupling.lean
+@@ -96,7 +96,7 @@
+   rw [prodBernoulli_eq_map, hf,
+     ← Measure.map_map (g := fun q : ι → Prop => {i | q i})
+       (f := fun (U : ι → ℝ) (i : ι) => (U i ≤ (p i : ℝ)))
+-      measurable_setOf (measurable_pi_lambda _ fun i => (hmeas i).comp (measurable_pi_apply i)),
++      measurable_setOf (Measurable.of_eval fun i => (hmeas i).comp (measurable_pi_apply i)),
+     Measure.infinitePi_map_pi _ hmeas]
+   congrm Measure.map _ (Measure.infinitePi fun i => ?_)
+   exact (map_threshold_volume_restrict_Icc (p i)).symm
+diff --git a/percolation/Percolation/Literature/LatticeModels/ProdBernoulliProofs.lean b/percolation/Percolation/Literature/LatticeModels/ProdBernoulliProofs.lean
+--- a/percolation/Percolation/Literature/LatticeModels/ProdBernoulliProofs.lean
++++ b/percolation/Percolation/Literature/LatticeModels/ProdBernoulliProofs.lean
+@@ -25,9 +25,9 @@
+   congr 1
+   funext i
+   by_cases hi : i ∈ u
+-  · simp [hi]
++  · simp [hi, bernoulliMeasure_def]
+   · simp only [hi, if_false, toNNReal_zero, zero_smul, zero_add, unitInterval.symm_zero,
+-      toNNReal_one, one_smul]
++      toNNReal_one, one_smul, bernoulliMeasure_def]
+     rw [← add_smul, toNNReal_add_toNNReal_symm, one_smul]
+ 
+ end Percolation.Literature.LatticeModels
+diff --git a/percolation/Percolation/Literature/PercolationProofs.lean b/percolation/Percolation/Literature/PercolationProofs.lean
+--- a/percolation/Percolation/Literature/PercolationProofs.lean
++++ b/percolation/Percolation/Literature/PercolationProofs.lean
+@@ -251,10 +251,10 @@
+   have hf : (fun U : Sym2 V → ℝ => configOfLabels (p : ℝ) U G) =
+       (fun q : Sym2 V → Prop => {e | q e}) ∘
+         fun (U : Sym2 V → ℝ) (e : Sym2 V) => (e ∈ G.edgeSet ∧ U e ≤ (p : ℝ)) := rfl
+-  rw [bondPercolation, setBernoulli_eq_map, hf,
++  rw [bondPercolation, setBernoulli_eq_map_old, hf,
+     ← Measure.map_map (g := fun q : Sym2 V → Prop => {e | q e})
+       (f := fun (U : Sym2 V → ℝ) (e : Sym2 V) => (e ∈ G.edgeSet ∧ U e ≤ (p : ℝ)))
+-      measurable_setOf (measurable_pi_lambda _ fun e =>
++      measurable_setOf (Measurable.of_eval fun e =>
+         (measurable_edgeThreshold G p e).comp (measurable_pi_apply e)),
+     labelMeasure, Measure.infinitePi_map_pi _ (measurable_edgeThreshold G (p : ℝ))]
+   congrm Measure.map _ (Measure.infinitePi fun e => ?_)
+diff --git a/percolation/Percolation/Literature/PlanarDuality.lean b/percolation/Percolation/Literature/PlanarDuality.lean
+--- a/percolation/Percolation/Literature/PlanarDuality.lean
++++ b/percolation/Percolation/Literature/PlanarDuality.lean
+@@ -164,7 +164,9 @@
+     fun e he => hω (edgeSet_openGraph_subset ω (Walk.edges_subset_edgeSet _ he))
+   refine ⟨P₁.transfer G hq', ?_, ?_⟩
+   · intro z hz
+-    rw [Walk.support_transfer, hP₁, Walk.support_copy, Walk.support_map] at hz
++    have hs : P₁.support = q.support.map (SimpleGraph.Embedding.induce S).toHom :=
++      (Walk.support_copy _ _ _).trans (Walk.support_map _ _)
++    rw [Walk.support_transfer, hs] at hz
+     obtain ⟨w, -, rfl⟩ := List.mem_map.1 hz
+     exact w.2
+   · intro e he
+diff --git a/percolation/Percolation/Literature/RussoFormula.lean b/percolation/Percolation/Literature/RussoFormula.lean
+--- a/percolation/Percolation/Literature/RussoFormula.lean
++++ b/percolation/Percolation/Literature/RussoFormula.lean
+@@ -180,7 +180,7 @@
+     (S : Set ι) :
+     (setBer(u, p)).real (localCylinder (↑K) S) = ∏ i ∈ K, weight u S i p := by
+   classical
+-  rw [measureReal_def, setBernoulli_apply']
++  rw [measureReal_def, setBernoulli_apply'_old]
+   have hpre : (fun χ : ι → Prop => {i | χ i}) ⁻¹' localCylinder (↑K : Set ι) S
+       = Set.pi (↑K) (fun i => {x : Prop | x ↔ i ∈ S}) := by
+     ext χ; simp [localCylinder, Set.mem_pi]
+diff --git a/percolation/Percolation/Literature/SitePercolationMeasure.lean b/percolation/Percolation/Literature/SitePercolationMeasure.lean
+--- a/percolation/Percolation/Literature/SitePercolationMeasure.lean
++++ b/percolation/Percolation/Literature/SitePercolationMeasure.lean
+@@ -59,7 +59,7 @@
+ transported along `setOf : (V → Prop) ≃ Set V` (Mathlib's `setBernoulli_apply'`). [cite: GrimmettPercolation1999, §1.6] -/
+ theorem sitePercolation_apply' (p : unitInterval) (S : Set (SiteConfig V)) :
+     sitePercolation V p S = sitePi V p ((fun χ : V → Prop => {v | χ v}) ⁻¹' S) := by
+-  rw [sitePercolation, setBernoulli_apply']
++  rw [sitePercolation, setBernoulli_apply'_old]
+   simp only [Set.mem_univ, sitePi, bernoulliProp, bernoulliMeasure_def]
+ 
+ /-! ### Lattice symmetries: relabelling sites along a bijection -/
+@@ -72,17 +72,17 @@
+ measurable equivalence (each coordinate `w ∈ e '' ω ↔ e⁻¹ w ∈ ω` is measurable). Used for
+ the translation and reflection invariance of site percolation on `ℤ^d`. [cite: GrimmettPercolation1999, §1.6] -/
+ def SiteConfig.relabel (e : V ≃ W) : SiteConfig V ≃ᵐ SiteConfig W where
+-  toEquiv := Equiv.Set.congr e
++  toEquiv := Equiv.setCongr e
+   measurable_toFun := by
+     refine measurable_set_iff.2 fun w => ?_
+-    have : (fun ω : Set V => w ∈ Equiv.Set.congr e ω) = fun ω => e.symm w ∈ ω := by
++    have : (fun ω : Set V => w ∈ Equiv.setCongr e ω) = fun ω => e.symm w ∈ ω := by
+       ext ω
+       change w ∈ e '' ω ↔ _
+       rw [Equiv.image_eq_preimage_symm]; rfl
+     rw [this]; exact measurable_set_mem _
+   measurable_invFun := by
+     refine measurable_set_iff.2 fun v => ?_
+-    have : (fun ω : Set W => v ∈ (Equiv.Set.congr e).symm ω) = fun ω => e v ∈ ω := by
++    have : (fun ω : Set W => v ∈ (Equiv.setCongr e).symm ω) = fun ω => e v ∈ ω := by
+       ext ω
+       change v ∈ e.symm '' ω ↔ _
+       rw [Equiv.image_eq_preimage_symm]; rfl
+diff --git a/percolation/Percolation/Literature/SlabCriticalityInputs.lean b/percolation/Percolation/Literature/SlabCriticalityInputs.lean
+--- a/percolation/Percolation/Literature/SlabCriticalityInputs.lean
++++ b/percolation/Percolation/Literature/SlabCriticalityInputs.lean
+@@ -671,7 +671,7 @@
+   -- the good-edge configuration as a dependent bond percolation on `ℤ²`
+   set μ := P.map (coarseConfig k n u) with hμ
+   haveI : IsProbabilityMeasure μ :=
+-    Measure.isProbabilityMeasure_map (measurable_coarseConfig k n u).aemeasurable
++    (Measure.isProbabilityMeasure_map_iff (measurable_coarseConfig k n u).aemeasurable).2 inferInstance
+   have hdep : ∀ (F₁ F₂ : Finset (Sym2 (Site 2))),
+       (∀ e₁ ∈ F₁, ∀ e₂ ∈ F₂, ∀ a ∈ e₁, ∀ b ∈ e₂, ((5 : ℕ) : ℤ) ≤ max |a 0 - b 0| |a 1 - b 1|) →
+       ∀ (A B : Set (BondConfig (Site 2))), DeterminedBy A (↑F₁ : Set (Sym2 (Site 2))) →
+@@ -788,7 +788,7 @@
+       (Measure.infinitePi fun e : Sym2 V =>
+         toNNReal p • Measure.dirac (e ∈ G.edgeSet) + toNNReal (σ p) • Measure.dirac False)
+       (bondPercolation G p) :=
+-  ⟨measurable_setOf, by rw [bondPercolation, ProbabilityTheory.setBernoulli_eq_map]⟩
++  ⟨measurable_setOf, by rw [bondPercolation, ProbabilityTheory.setBernoulli_eq_map_old]⟩
+ 
+ /-- A map with an additive integer "drift" `c ≠ 0` along a functional eventually moves every
+ finite set off itself (the mechanism of `exists_iterate_sym2Map_add_notMem` of
+@@ -933,8 +933,8 @@
+     (hθ : 0 < theta (slabGraph 3 k) (slabOrigin 3 k) p) :
+     bondPercolation (slabGraph 3 k) p (existsInfiniteCluster k) = 1 := by
+   have h01 := (ergodic_slabRelabel_shift k p (v := (1, 0)) (by simp)).toPreErgodic.prob_eq_zero_or_one
+-    (measurableSet_existsInfiniteCluster k)
+-    (preimage_slabRelabel_existsInfiniteCluster k (planarShift (1, 0)))
++    (measurableSet_existsInfiniteCluster k).nullMeasurableSet
++    (.of_eq (preimage_slabRelabel_existsInfiniteCluster k (planarShift (1, 0))))
+   rcases h01 with h0 | h1
+   · exfalso
+     have hle : theta (slabGraph 3 k) (slabOrigin 3 k) p ≤
+@@ -1381,7 +1381,7 @@
+         simp only [Set.mem_iInter, Set.mem_setOf_eq]
+         exact fun e he => Set.disjoint_left.1 hω (Finset.mem_coe.2 (hD'sub he))
+     _ = ∏ e ∈ D', μ {ω | e ∉ ω} := hprod
+-    _ ≤ ∏ _e ∈ D', ENNReal.ofReal η := Finset.prod_le_prod' hedge
++    _ ≤ ∏ _e ∈ D', ENNReal.ofReal η := Finset.prod_le_prod hedge
+     _ = ENNReal.ofReal (η ^ D'.card) := by
+         rw [Finset.prod_const]
+         exact (ENNReal.ofReal_pow (by positivity) _).symm
+diff --git a/percolation/Percolation/Literature/SlabGluingFact1.lean b/percolation/Percolation/Literature/SlabGluingFact1.lean
+--- a/percolation/Percolation/Literature/SlabGluingFact1.lean
++++ b/percolation/Percolation/Literature/SlabGluingFact1.lean
+@@ -103,13 +103,13 @@
+     have hi' : i ∉ T := (mem_filter.1 hi).2
+     simp only [hf, h i hi']
+   have hS_le : (∏ i ∈ K.filter (· ∈ T), f S i) ≤ 1 :=
+-    prod_le_one (fun i _ => hnn S i) fun i _ => hle1 S i
++    prod_le_one₀ (fun i _ => hnn S i) fun i _ => hle1 S i
+   have hcard : (K.filter (· ∈ T)).card ≤ T.card :=
+     card_le_card fun i hi => (mem_filter.1 hi).2
+   have hS_ge : m ^ T.card ≤ ∏ i ∈ K.filter (· ∈ T), f S' i := by
+     calc m ^ T.card ≤ m ^ (K.filter (· ∈ T)).card := pow_le_pow_of_le_one hm0.le hm1 hcard
+       _ = ∏ _i ∈ K.filter (· ∈ T), m := by rw [prod_const]
+-      _ ≤ ∏ i ∈ K.filter (· ∈ T), f S' i := prod_le_prod (fun _ _ => hm0.le) fun i _ => hge S' i
++      _ ≤ ∏ i ∈ K.filter (· ∈ T), f S' i := prod_le_prod₀ (fun _ _ => hm0.le) fun i _ => hge S' i
+   have hC : 0 ≤ ∏ i ∈ K.filter (· ∉ T), f S' i := prod_nonneg fun i _ => hnn S' i
+   rw [hsplit S, hsplit S', hoff, le_div_iff₀ (pow_pos hm0 _)]
+   calc (∏ i ∈ K.filter (· ∈ T), f S i) * (∏ i ∈ K.filter (· ∉ T), f S' i) * m ^ T.card
+diff --git a/percolation/Percolation/Literature/SlabUniqueness.lean b/percolation/Percolation/Literature/SlabUniqueness.lean
+--- a/percolation/Percolation/Literature/SlabUniqueness.lean
++++ b/percolation/Percolation/Literature/SlabUniqueness.lean
+@@ -285,7 +285,7 @@
+   set P := bondPercolation (slabGraph 3 k) p with hP
+   have hmeas : MeasurableSet (exactlyTwoInfClusters (slab 3 k)) := measurableSet_exactlyTwoInfClusters
+   rcases (ergodic_slabRelabel_shift k p (v := (1, 0)) (by simp)).toPreErgodic.prob_eq_zero_or_one
+-      hmeas (preimage_relabel_exactlyTwoInfClusters (slabEquiv k (planarShift (1, 0)))) with h0 | h1
++      hmeas.nullMeasurableSet (.of_eq (preimage_relabel_exactlyTwoInfClusters (slabEquiv k (planarShift (1, 0))))) with h0 | h1
+   · exact h0
+   exfalso
+   have hU : P (⋃ m, twoInfNear k m ∩ exactlyTwoInfClusters (slab 3 k)) ≠ 0 := by
+diff --git a/percolation/Percolation/Literature/SubgraphMonotonicity.lean b/percolation/Percolation/Literature/SubgraphMonotonicity.lean
+--- a/percolation/Percolation/Literature/SubgraphMonotonicity.lean
++++ b/percolation/Percolation/Literature/SubgraphMonotonicity.lean
+@@ -98,7 +98,7 @@
+     (bondPercolation G p).map (restrictConfig f) = bondPercolation (G.comap f) p := by
+   have hSV : Measurable fun q : Sym2 V → Prop => {i | q i} := measurable_setOf
+   have hSW : Measurable fun q : Sym2 W → Prop => {i | q i} := measurable_setOf
+-  rw [bondPercolation, bondPercolation, setBernoulli_eq_map, setBernoulli_eq_map,
++  rw [bondPercolation, bondPercolation, setBernoulli_eq_map_old, setBernoulli_eq_map_old,
+     Measure.map_map (measurable_restrictConfig f) hSV]
+   have hcomp : (restrictConfig f ∘ fun q : Sym2 V → Prop => {i | q i}) =
+       (fun q : Sym2 W → Prop => {i | q i}) ∘
+diff --git a/percolation/Percolation/Literature/TallKit.lean b/percolation/Percolation/Literature/TallKit.lean
+--- a/percolation/Percolation/Literature/TallKit.lean
++++ b/percolation/Percolation/Literature/TallKit.lean
+@@ -163,7 +163,7 @@
+ theorem tallKit_good : (tallKit Y hd hY).Good Y.m Y.L Y.H 0 where
+   adm_init e := ⟨tAdm_initTok Y hd hY e, by simp [tallKit_init, initTok]⟩
+   src_init e := by
+-    rw [tallKit_srcDir, tallKit_init]
++    change srcDirK Y hd (initTok Y hd e) = none
+     exact srcDirK_of_adm_rev Y hd hY (tAdm_initTok Y hd hY e) rfl
+   disjoint_zone hτ hτ' h1 h2 h3 := tall_disjoint_zone Y hd hY hτ hτ' h1 h2 h3
+   disjoint_U₀ hτ h0 := tall_disjoint_U₀ Y hd hY hτ h0
+@@ -173,12 +173,12 @@
+     obtain ⟨hseed, hreach⟩ := init_conn Y hd hY hω e
+     exact ⟨hseed, hreach⟩
+   complete ω hτ hgood := by
+-    rw [tallKit_Adm] at hτ
++    replace hτ := (tallKit_Adm Y hd hY _ _ _).1 hτ
+     obtain ⟨f, hf, -⟩ := tall_complete Y hd _ _ _ hY hτ.1 ω hgood
+     change (tallKit Y hd hY).gfinish Y.m Y.L Y.H _ _ _ ((tallKit Y hd hY).run Y.m Y.L Y.H _ _ _ Y.Rmax ω) ≠ none
+     rw [hf]; simp
+   connect ω f hτ hpre hf e' he' := by
+-    rw [tallKit_Adm] at hτ
++    replace hτ := (tallKit_Adm Y hd hY _ _ _).1 hτ
+     exact tall_connect Y hd _ _ _ hY hτ.1 ω hpre hf he'
+ 
+ include hd hY in
+diff --git a/percolation/Percolation/Literature/TallRun.lean b/percolation/Percolation/Literature/TallRun.lean
+--- a/percolation/Percolation/Literature/TallRun.lean
++++ b/percolation/Percolation/Literature/TallRun.lean
+@@ -235,12 +235,12 @@
+     rcases ih hgood_n with hnone | hlen
+     · -- no act: nothing changes
+       have hg : (tallKit Y hd hY).gnext Y.m Y.L Y.H a e τ h = none := by
+-        unfold Kit.gnext; rw [tallKit_next, tallNext, hnone]; simp
++        unfold Kit.gnext; rw [tallKit_next, tallNext, hnone]; simp; first | exact ite_self _ | exact (ite_eq_right_iff.2 fun _ => rfl) | (by_cases hc : h.length < Y.Rmax ∧ AllGood Y.m Y.L Y.H h <;> simp [hc])
+       rw [(tallKit Y hd hY).run_succ_of_none Y.m Y.L Y.H hg]; left; exact hnone
+     · cases hs : step hd Y a e τ (foldState hd Y a e τ h) with
+       | none =>
+         have hg : (tallKit Y hd hY).gnext Y.m Y.L Y.H a e τ h = none := by
+-          unfold Kit.gnext; rw [tallKit_next, tallNext, hs]; simp
++          unfold Kit.gnext; rw [tallKit_next, tallNext, hs]; simp; first | exact ite_self _ | exact (ite_eq_right_iff.2 fun _ => rfl) | (by_cases hc : h.length < Y.Rmax ∧ AllGood Y.m Y.L Y.H h <;> simp [hc])
+         rw [(tallKit Y hd hY).run_succ_of_none Y.m Y.L Y.H hg]; left; exact hs
+       | some x =>
+         obtain ⟨act, slot, ph'⟩ := x
+diff --git a/percolation/Percolation/Literature/TwoClusterGibbsCovariance.lean b/percolation/Percolation/Literature/TwoClusterGibbsCovariance.lean
+--- a/percolation/Percolation/Literature/TwoClusterGibbsCovariance.lean
++++ b/percolation/Percolation/Literature/TwoClusterGibbsCovariance.lean
+@@ -395,7 +395,7 @@
+     ext i
+     simp
+   have hg : Measurable (fun (q : ι → Prop) (i : ι) => q i ∧ i ∉ A) :=
+-    measurable_pi_lambda _ fun i => (hf i).comp (measurable_pi_apply i)
++    Measurable.of_eval fun i => (hf i).comp (measurable_pi_apply i)
+   rw [h1, h1, Measure.map_map (measurable_sdiff_const' _) measurable_setOf, hcomp,
+     ← Measure.map_map measurable_setOf hg, Measure.infinitePi_map_pi _ hf]
+   have hfun : (fun i => Measure.map (fun x : Prop => x ∧ i ∉ A) (μ p i)) =
+diff --git a/percolation/Percolation/Literature/ZeroOneLaw.lean b/percolation/Percolation/Literature/ZeroOneLaw.lean
+--- a/percolation/Percolation/Literature/ZeroOneLaw.lean
++++ b/percolation/Percolation/Literature/ZeroOneLaw.lean
+@@ -134,10 +134,10 @@
+     exact (ENNReal.toReal_eq_one_iff _).1 h
+ 
+ /-- From the zero–one property to Mathlib's `PreErgodic`. [folklore] -/
+-theorem preErgodic_of_prob_eq_zero_or_one [IsProbabilityMeasure μ] {T : Ω → Ω}
++theorem preErgodic_of_prob_eq_zero_or_one [IsProbabilityMeasure μ] {T : Ω → Ω} (hT : MeasurePreserving T μ μ)
+     (h : ∀ ⦃A : Set Ω⦄, MeasurableSet A → T ⁻¹' A = A → μ A = 0 ∨ μ A = 1) : PreErgodic T μ := by
+-  refine ⟨fun A hA hinv => ?_⟩
+-  rw [Filter.eventuallyConst_set']
++  refine .of_preimage_eq hT.quasiMeasurePreserving fun A hA hinv => ?_
++  rw [Filter.eventuallyEmptyOrUniv_iff']
+   rcases h hA hinv with h0 | h1
+   · exact Or.inl (ae_eq_empty.2 h0)
+   · exact Or.inr (ae_eq_univ.2 ((prob_compl_eq_zero_iff hA).2 h1))
+@@ -149,7 +149,7 @@
+     (hC : IsSetRing C) (hcov : ∃ D : Set (Set Ω), D.Countable ∧ D ⊆ C ∧ μ (⋃₀ D)ᶜ = 0)
+     (hgen : mΩ = MeasurableSpace.generateFrom C) {T : Ω → Ω} (hT : MeasurePreserving T μ μ)
+     (hmix : ∀ B ∈ C, ∃ n : ℕ, μ (B ∩ T^[n] ⁻¹' B) = μ B * μ B) : Ergodic T μ :=
+-  ⟨hT, preErgodic_of_prob_eq_zero_or_one fun _ hA hinv =>
++  ⟨hT, preErgodic_of_prob_eq_zero_or_one hT fun _ hA hinv =>
+     measure_eq_zero_or_one_of_preimage_eq hC hcov hgen hT hmix hA hinv⟩
+ 
+ end Abstract
+@@ -182,7 +182,7 @@
+ 
+ /-- `coordShift g` is measurable for the product σ-algebra. [folklore] -/
+ theorem measurable_coordShift (g : ι → ι) : Measurable (coordShift (X := X) g) :=
+-  measurable_pi_lambda _ fun i => measurable_pi_apply (g i)
++  Measurable.of_eval fun i => measurable_pi_apply (g i)
+ 
+ /-- The shift along an injective, law-preserving reindexing preserves the product measure
+ (Mathlib's `Measure.map_infinitePi_infinitePi_of_inj`). [folklore] -/
+@@ -216,7 +216,7 @@
+   -- express both events through the restrictions to `s` and to `g(s)`
+   let ρ : (↥(s.image g) → X) → (↥s → X) :=
+     fun v i => v ⟨g i, Finset.mem_image_of_mem g i.2⟩
+-  have hρ : Measurable ρ := measurable_pi_lambda _ fun i => measurable_pi_apply _
++  have hρ : Measurable ρ := Measurable.of_eval fun i => measurable_pi_apply _
+   have hB : cylinder s S = (fun (ω : ι → X) (i : ↥s) => ω i) ⁻¹' S := rfl
+   have hB' : coordShift g ⁻¹' cylinder s S =
+       (fun (ω : ι → X) (i : ↥(s.image g)) => ω i) ⁻¹' (ρ ⁻¹' S) := by
+@@ -346,7 +346,7 @@
+       (Measure.infinitePi fun e : Sym2 (LatticeModels.Site d) =>
+         toNNReal p • Measure.dirac (e ∈ G.edgeSet) + toNNReal (σ p) • Measure.dirac False)
+       (bondPercolation G p) :=
+-  ⟨measurable_setOf, by rw [bondPercolation, setBernoulli_eq_map]⟩
++  ⟨measurable_setOf, by rw [bondPercolation, setBernoulli_eq_map_old]⟩
+ 
+ /-- **Translations of `ℤ^d` act ergodically on bond percolation** (Grimmett 1999, §7.3, p. 165:
+ an event "invariant under shifts of the form `x ↦ x + (i, j, 0)` … has probability either `0` or
+@@ -389,7 +389,7 @@
+     {A : Set (BondConfig (LatticeModels.Site d))} (hA : MeasurableSet A)
+     (hinv : BondConfig.relabel (sym2Equiv (LatticeModels.Site.shift v)) ⁻¹' A = A) :
+     bondPercolation (LatticeModels.zdGraph d) p A = 0 ∨ bondPercolation (LatticeModels.zdGraph d) p A = 1 :=
+-  (ergodic_relabel_shift_bondPercolation p hv).toPreErgodic.prob_eq_zero_or_one hA hinv
++  (ergodic_relabel_shift_bondPercolation p hv).toPreErgodic.prob_eq_zero_or_one hA.nullMeasurableSet (.of_eq hinv)
+ 
+ end Percolation
+ 
+diff --git a/percolation/Percolation/Util/Linter.lean b/percolation/Percolation/Util/Linter.lean
+--- a/percolation/Percolation/Util/Linter.lean
++++ b/percolation/Percolation/Util/Linter.lean
+@@ -1,3 +1,4 @@
++import Percolation.Compat
+ import Lean
+ 
+ /-!

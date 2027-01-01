@@ -49,7 +49,7 @@ theorem separation : Separation
 ## Check 2, the proof proves that statement with no extra assumption: PASS
 
 - **2.1** [One export was published](https://proofsandreasons.io/vp-vnp-oleans.html), but its server didn't answer.
-- **2.2** We copied the 323 `.lean` files of Kim Morrison's copy, which works with a newer Lean than Anthropic's. In 13 of them, we changed 37 lines, and we added five short lemmas, so that they work with the final Mathlib of that version. The statement didn't change.
+- **2.2** We copied the 323 `.lean` files of Kim Morrison's copy, which works with a newer Lean than Anthropic's. In 13 of them, we changed 37 lines, and we added five short lemmas, so that they work with the final Mathlib of that version. Every change is in [the patch](vp-vnp.patch). The statement didn't change.
 - **2.3, 2.4** Our copy of the statement uses only official Lean and Mathlib. Only Lean's three standard axioms were allowed. We used Lean 4.37.0 with [Mathlib `b19a33d`](https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a).
 - **2.5** Not needed: there is no older export.
 - **2.6** Lean's comparator tool built the proof in its sandbox, and found that it proves exactly this statement and uses no other axiom.
@@ -63,6 +63,6 @@ theorem separation : Separation
 ## Check 4, independent humans confirm the statement and the proof: PASS
 
 - **4.1** Sébastien Tavenas, who [does research on exactly this subject](https://tavenas.pages.math.cnrs.fr/home.html) at France's national research center, [wrote on Lean's forum](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/VNP.20.21.3D.20VP.20in.20Lean/near/643186920) that "the statements are exactly the same as the standard definitions" and "look completely fine to me".
-- **4.2** Kim Morrison, who works on Lean and Mathlib, [ran comparator on this proof](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/VNP.20.21.3D.20VP.20in.20Lean/near/643096698) and reported that con-leche, con-ron and lean4lean accepted it. Morrison also [published a run](https://github.com/kim-em/vp-vnp/actions/runs/45307912211) in which con-leche, con-ron and nanoda accepted.
+- **4.2** Kim Morrison, who works on Lean and Mathlib, [ran comparator on this proof](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/VNP.20.21.3D.20VP.20in.20Lean/near/643096698) and reported that con-leche, con-ron and lean4lean accepted it. Morrison also [published a run](https://github.com/kim-em/vp-vnp/actions/runs/45307912211) in which con-leche, con-ron and nanoda accepted. Both runs were on Morrison's copy, without our small changes.
 - **4.3** The forum account under Tavenas's name uses the university email address on Tavenas's home page. Morrison's run is on the GitHub account that carries Morrison's name.
 - **4.4** We found no objection to the proof.

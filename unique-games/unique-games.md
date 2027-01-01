@@ -52,7 +52,7 @@ It says that a fast program, `construct`, turns every 3SAT problem into such a p
 ## Check 2, the proof proves that statement with no extra assumption: PASS
 
 - **2.1** We found no published export.
-- **2.2** We copied the 478 `.lean` files that the proof needs, about 186,800 lines. In three files, we changed 80 lines, only to rename a variable called `given`, because newer versions of Lean reserve that word. In a fourth file, we removed two lines that the newer Mathlib no longer needs. The statement didn't change.
+- **2.2** We copied the 478 `.lean` files that the proof needs, about 186,800 lines. In three files, we changed 80 lines, only to rename a variable called `given`, because newer versions of Lean reserve that word. In a fourth file, we removed two lines that the newer Mathlib no longer needs. Every change is in [the patch](unique-games.patch). The statement didn't change.
 - **2.3, 2.4** Our copy of the statement uses only official Lean and Mathlib. Only Lean's three standard axioms were allowed. The proof was written for Lean 4.34.1. We used 4.35.0 with [Mathlib `56a0058`](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679), the first that has comparator.
 - **2.5** Not needed: there is no older export.
 - **2.6** Lean's comparator tool built the proof in its sandbox, and found that it proves exactly this statement and uses no other axiom.

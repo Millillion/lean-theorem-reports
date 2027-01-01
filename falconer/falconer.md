@@ -39,7 +39,7 @@ theorem mainTarget_proved : MainTarget
 ## Check 2, the proof proves that statement with no extra assumption: PASS
 
 - **2.1** We found no published export.
-- **2.2** We copied the 719 `.lean` files that the proof needs, about 53,300 lines. In four files, we changed ten lines so that they work with the newer Mathlib. The statement didn't change.
+- **2.2** We copied the 719 `.lean` files that the proof needs, about 53,300 lines. In four files, we changed ten lines so that they work with the newer Mathlib. Every change is in [the patch](falconer.patch). The statement didn't change.
 - **2.3, 2.4** Our copy of the statement uses only official Lean and Mathlib. Only Lean's three standard axioms were allowed. The proof was written for Lean 4.34.1. We used 4.35.0 with [Mathlib `56a0058`](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679), the first that has comparator.
 - **2.5** Not needed: there is no older export.
 - **2.6** Lean's comparator tool built the proof in its sandbox, and found that it proves exactly this statement and uses no other axiom.

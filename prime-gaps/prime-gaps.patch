@@ -1,0 +1,26 @@
+diff --git a/lean/OAI/NumberTheory/PrimeGaps/MarkedMoments.lean b/lean/OAI/NumberTheory/PrimeGaps/MarkedMoments.lean
+--- a/lean/OAI/NumberTheory/PrimeGaps/MarkedMoments.lean
++++ b/lean/OAI/NumberTheory/PrimeGaps/MarkedMoments.lean
+@@ -79,7 +79,7 @@
+     intro i
+     cases i using Fin.lastCases with
+     | last => simpa using contDiff_snd.neg
+-    | cast i => simpa [Function.comp_def] using (contDiff_apply ℝ ℝ i).comp contDiff_fst
++    | cast i => simpa [Function.comp_def] using (contDiff_apply ℝ (fun _ => ℝ) i).comp contDiff_fst
+   have hh := MeasureTheory.contDiffOn_convolution_right_with_param
+     (μ:=volume) (ContinuousLinearMap.mul ℝ ℝ) isOpen_univ hK hgs
+     (f:=fun _ : ℝ => (1:ℝ)) (continuous_const.locallyIntegrable) (hfs.comp hsm).contDiffOn
+diff --git a/lean/OAI/NumberTheory/PrimeGaps/TensorProfiles.lean b/lean/OAI/NumberTheory/PrimeGaps/TensorProfiles.lean
+--- a/lean/OAI/NumberTheory/PrimeGaps/TensorProfiles.lean
++++ b/lean/OAI/NumberTheory/PrimeGaps/TensorProfiles.lean
+@@ -108,8 +108,8 @@
+     (g : (Fin m → ℝ) → ℝ) (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) :
+     ContDiff ℝ ∞ (tensorProfile f g) := by
+   unfold tensorProfile
+-  exact (hf.comp (contDiff_pi.mpr (fun i => contDiff_apply ℝ ℝ (i.castAdd m)))).mul
+-    (hg.comp (contDiff_pi.mpr (fun i => contDiff_apply ℝ ℝ (i.natAdd n))))
++  exact (hf.comp (contDiff_pi.mpr (fun i => contDiff_apply ℝ (fun _ => ℝ) (i.castAdd m)))).mul
++    (hg.comp (contDiff_pi.mpr (fun i => contDiff_apply ℝ (fun _ => ℝ) (i.natAdd n))))
+ 
+ theorem tensorProfile_tsupport {n m : ℕ} {a b : ℝ}
+     (f : (Fin n → ℝ) → ℝ) (g : (Fin m → ℝ) → ℝ)

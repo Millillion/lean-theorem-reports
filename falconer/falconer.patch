@@ -1,0 +1,72 @@
+diff --git a/lean/OAI/MeasureTheory/Falconer/Graphs/GraphChartRegularity.lean b/lean/OAI/MeasureTheory/Falconer/Graphs/GraphChartRegularity.lean
+--- a/lean/OAI/MeasureTheory/Falconer/Graphs/GraphChartRegularity.lean
++++ b/lean/OAI/MeasureTheory/Falconer/Graphs/GraphChartRegularity.lean
+@@ -10,14 +10,14 @@
+   apply (contDiff_piLp 2).mpr
+   intro i
+   fin_cases i
+-  · exact contDiff_apply ℝ ℝ 0
+-  · exact contDiff_apply ℝ ℝ 1
++  · exact contDiff_apply ℝ (fun _ => ℝ) 0
++  · exact contDiff_apply ℝ (fun _ => ℝ) 1
+ 
+ theorem graphJacobianWeight_contDiffAt (x : GraphLiftSpace)
+     (hx : graphCartesianFrequency x ≠ 0) : ContDiffAt ℝ ∞ graphJacobianWeight x := by
+   have hr := graphCartesianFrequency_contDiff.contDiffAt.norm ℝ hx
+   have hs : ContDiffAt ℝ ∞ (fun y : GraphLiftSpace => Real.sqrt (1+(y 2)^2)) x :=
+-    (contDiffAt_const.add ((contDiff_apply ℝ ℝ 2).contDiffAt.pow 2)).sqrt (by positivity)
++    (contDiffAt_const.add ((contDiff_apply ℝ (fun _ => ℝ) 2).contDiffAt.pow 2)).sqrt (by positivity)
+   exact (hr.mul hs).inv (mul_ne_zero (norm_ne_zero_iff.mpr hx) (by positivity))
+ 
+ theorem graphLiftInverse_contDiffAt (q : GraphLiftSpace) (hq : q ∈ graphLiftStrip) :
+@@ -29,7 +29,7 @@
+   apply contDiffAt_pi.mpr
+   intro i
+   fin_cases i <;> dsimp [graphLiftInverse]
+-  · exact ((contDiffAt_const.mul (contDiff_apply ℝ ℝ 0).contDiffAt).mul
++  · exact ((contDiffAt_const.mul (contDiff_apply ℝ (fun _ => ℝ) 0).contDiffAt).mul
+       (Real.contDiff_cos.contDiffAt.comp q hd))
+   · fun_prop
+   · change ContDiffAt ℝ ∞ (fun y : GraphLiftSpace => Real.tan ((y 1-y 2)/2)) q
+diff --git a/lean/OAI/MeasureTheory/Falconer/Graphs/GraphLiftInverse.lean b/lean/OAI/MeasureTheory/Falconer/Graphs/GraphLiftInverse.lean
+--- a/lean/OAI/MeasureTheory/Falconer/Graphs/GraphLiftInverse.lean
++++ b/lean/OAI/MeasureTheory/Falconer/Graphs/GraphLiftInverse.lean
+@@ -51,10 +51,10 @@
+   apply contDiff_pi.mpr
+   intro i
+   fin_cases i <;> dsimp [graphLiftMap]
+-  · exact ((contDiff_apply ℝ ℝ 0).mul
+-      ((contDiff_const.add ((contDiff_apply ℝ ℝ 2).pow 2)).sqrt (fun p => by positivity))).div_const 2
+-  · exact (contDiff_apply ℝ ℝ 1).add (Real.contDiff_arctan.comp (contDiff_apply ℝ ℝ 2))
+-  · exact (contDiff_apply ℝ ℝ 1).sub (Real.contDiff_arctan.comp (contDiff_apply ℝ ℝ 2))
++  · exact ((contDiff_apply ℝ (fun _ => ℝ) 0).mul
++      ((contDiff_const.add ((contDiff_apply ℝ (fun _ => ℝ) 2).pow 2)).sqrt (fun p => by positivity))).div_const 2
++  · exact (contDiff_apply ℝ (fun _ => ℝ) 1).add (Real.contDiff_arctan.comp (contDiff_apply ℝ (fun _ => ℝ) 2))
++  · exact (contDiff_apply ℝ (fun _ => ℝ) 1).sub (Real.contDiff_arctan.comp (contDiff_apply ℝ (fun _ => ℝ) 2))
+ 
+ theorem graphLiftMap_strip_lintegral (f : GraphLiftSpace → ℝ≥0∞) :
+     (∫⁻ q in graphLiftStrip, f q) =
+diff --git a/lean/OAI/MeasureTheory/Falconer/Measures/TestNormMeasurable.lean b/lean/OAI/MeasureTheory/Falconer/Measures/TestNormMeasurable.lean
+--- a/lean/OAI/MeasureTheory/Falconer/Measures/TestNormMeasurable.lean
++++ b/lean/OAI/MeasureTheory/Falconer/Measures/TestNormMeasurable.lean
+@@ -52,7 +52,7 @@
+   intro s hs hνs
+   let f : UnitCircle → ℝ := s.indicator (fun _ => 1)
+   have hf : MemLp f (ENNReal.ofReal q) (γ + sourceArcLength) :=
+-    memLp_indicator_const _ hs _ (Or.inr (measure_ne_top _ _))
++    memLp_indicator_const _ hs.nullMeasurableSet _ (Or.inr (measure_ne_top _ _))
+   have hb := sourceTestNorm_measurable_test_bound γ hq hN f hf
+   have he : f =ᵐ[sourceArcLength] 0 := by
+     filter_upwards [measure_eq_zero_iff_ae_notMem.mp hνs] with x hx
+diff --git a/lean/OAI/MeasureTheory/Falconer/Radial/RadialCapMass.lean b/lean/OAI/MeasureTheory/Falconer/Radial/RadialCapMass.lean
+--- a/lean/OAI/MeasureTheory/Falconer/Radial/RadialCapMass.lean
++++ b/lean/OAI/MeasureTheory/Falconer/Radial/RadialCapMass.lean
+@@ -13,7 +13,7 @@
+   have hT : sourceTestNorm q γ ≠ ∞ := by rwa [sourceTestNorm_eq_densityNorm γ hpq]
+   let f : UnitCircle → ℝ := S.indicator (fun _ => 1)
+   have hf : MemLp f (ENNReal.ofReal q) (γ + sourceArcLength) :=
+-    memLp_indicator_const _ hS _ (Or.inr (measure_ne_top _ _))
++    memLp_indicator_const _ hS.nullMeasurableSet _ (Or.inr (measure_ne_top _ _))
+   have hb := sourceTestNorm_measurable_test_bound γ
+     (Real.holderConjugate_iff.mp hpq.symm).1.le hT f hf
+   have hi : ‖∫ x, f x ∂γ‖ = (γ S).toReal := by
