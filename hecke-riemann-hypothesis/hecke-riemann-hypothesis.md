@@ -10,7 +10,7 @@ This covers several famous versions at once: the original Riemann hypothesis, th
 
 **What doubt remains:**
 
-- The proof was published on 31 December 2026, and we found no other person who has checked it yet. Everything else passed.
+- We found no outside human expert who has publicly explained that the Lean statement says what is claimed. Everything else passed.
 - AI is on every side. OpenAI's models wrote the proof, and Claude ran this check. But the result rests on the checkers, which are ordinary programs that anyone can run.
 - We checked only the Lean proof, not OpenAI's papers. We found no sign that they have been peer reviewed.
 
@@ -61,6 +61,6 @@ theorem heckeRiemannHypothesis :
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 
 - **4.1** Not found yet.
-- **4.2** Not found yet.
-- **4.3** Not needed yet: there are no sources to confirm.
+- **4.2** Andrew Sutherland, a number theorist at MIT, [ran eight checks](https://math.mit.edu/~drew/arithmetic-tensor-curve/) on this commit, comparator and Lean's stricter checker included, and all passed.
+- **4.3** Sutherland's page is on MIT's site, and Sutherland linked to it on the Lean community's forum.
 - **4.4** We found no objection to this proof.
