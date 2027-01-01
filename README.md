@@ -54,6 +54,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 | [Matching spaces that don't match linearly](lipschitz-banach-spaces/lipschitz-banach-spaces.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Fixed points in reflexive spaces](fixed-points/fixed-points.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Mahler's conjecture for symmetric shapes](mahler/mahler.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
+| [Mahler's conjecture for all shapes](general-mahler/general-mahler.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Dixmier's problem on unitarizable groups](unitarizable-groups/unitarizable-groups.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Kadison's similarity problem](kadison-similarity/kadison-similarity.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Naimark's problem: the answer is no](naimark/naimark.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |

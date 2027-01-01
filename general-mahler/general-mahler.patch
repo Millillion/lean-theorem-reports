@@ -1,0 +1,11 @@
+diff --git a/lean/OAI/Geometry/Convex/GeneralMahler/Scalar/Tail/PassTail.lean b/lean/OAI/Geometry/Convex/GeneralMahler/Scalar/Tail/PassTail.lean
+--- a/lean/OAI/Geometry/Convex/GeneralMahler/Scalar/Tail/PassTail.lean
++++ b/lean/OAI/Geometry/Convex/GeneralMahler/Scalar/Tail/PassTail.lean
+@@ -10,6 +10,7 @@
+     SubB (bKR 1) (band (-5000) 5000) &&
+     SubB (bKR 2) (band (-15000) 15000) := by decide +kernel
+ 
++set_option maxRecDepth 10000 in
+ lemma kTail {y:ℝ} (h:y0≤ y) :
+     Kp (XX y) ∈ band 0 8 ∧ Kp (XX y) ≤ ev y*y ∧ 0≤ kF y 2-kF y 1 := by
+   have hk:Kp (XX y)=ev y*(Lv y+KR y 0-3/2) := by

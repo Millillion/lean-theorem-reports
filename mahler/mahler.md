@@ -27,7 +27,7 @@ theorem symmetric_mahler {n : ℕ} (hn : 1 ≤ n)
       (volume K).toReal*(volume (coordinatePolar K)).toReal
 ```
 
-Here 4ⁿ/n! is the answer for the cube. A similar conjecture for shapes that aren't symmetric is a different theorem, and we didn't check it.
+Here 4ⁿ/n! is the answer for the cube. [The conjecture for shapes that aren't symmetric](../general-mahler/general-mahler.md) is a different theorem. We checked it separately.
 
 ## Check 1, the statement says what is claimed: PASS
 
