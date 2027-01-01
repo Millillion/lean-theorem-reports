@@ -15,7 +15,7 @@ This is stronger than [the version with an outside force](../navier-stokes/navie
 
 **What doubt remains:**
 
-- The proof was published on 31 December 2026, and we found no other person who has checked it yet. Everything else passed.
+- We still need a named person outside OpenAI who has run several checkers on this proof. We found one such run, but haven't confirmed whose it is. Everything else passed.
 - AI is on every side. OpenAI's models wrote the proof, and Claude ran this check. But the result rests on the checkers, which are ordinary programs that anyone can run.
 - We checked only the Lean proof, not OpenAI's five papers. We found no sign that they have been peer reviewed.
 
@@ -51,7 +51,11 @@ theorem not_navier_stokes_existence_and_smoothness_R3 (nu : ℝ) (hnu : nu > 0) 
 
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 
-- **4.1** Not found yet.
-- **4.2** Not found yet.
-- **4.3** Not needed yet: there are no sources to confirm.
-- **4.4** We found no objection to this proof.
+- **4.1** Tomáš Bárta, who [studies equations of fluids](https://www.karlin.mff.cuni.cz/~barta/research.html) at Charles University, reviewed Clay's statements in Lean in January 2026, long before this proof, and said that the formulation ["seems correct to me"](https://github.com/google-deepmind/formal-conjectures/pull/1457#issuecomment-3729948737). Mirek Olšák, also a mathematician, [reviewed them too](https://github.com/google-deepmind/formal-conjectures/pull/1457#issuecomment-3725213104), and posted Bárta's words. That was a review, not a full explanation. The wording has changed a little since. We proved in Lean, without using this proof, that OpenAI's (A) and (B) are equivalent to the reviewed ones.
+
+  Tristan Buckmaster of New York University, who has a separate proof with Levent Alpöge, [explains in words](https://github.com/tristanbuckmaster/navier-stokes/blob/main/lean/README.md) what their own Lean statements say. We proved in Lean that, in all of space, "a smooth solution that lasts for all time" means the same in theirs as in OpenAI's.
+- **4.2** Not confirmed yet. We found [one published run](https://github.com/ZimnyCreative/openai-math-dec31-verification) of comparator on this commit, where Lean's own checker and nanoda both accepted. We don't count it until we have confirmed whose it is.
+- **4.3** Olšák's review is on Google DeepMind's GitHub, and Olšák's account also holds [a comparison of these statements](https://github.com/mirefek/navier-stokes-challenge-progression). Bárta's words are only there, as Olšák posted them. [Buckmaster's university page](https://cims.nyu.edu/~tristanb/) links to the repository. The run in 4.2 is not confirmed.
+- **4.4** We found no objection to this proof. Two objections to OpenAI's earlier proof, the one with an outside force, could be raised here too:
+  - *[The Lean proof differs from OpenAI's papers](https://arxiv.org/abs/2610.08144).* That may be true here as well, because we didn't check the papers. It doesn't affect the Lean theorem.
+  - *An outside force makes the problem easier.* There is none here.
