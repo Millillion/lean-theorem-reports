@@ -6,6 +6,7 @@ Reports that check whether important theorems are really proven in [Lean](https:
 |---|---|
 | [Riemann hypothesis](riemann-hypothesis/riemann-hypothesis.md) | Proven beyond a reasonable doubt |
 | [Generalized Riemann hypothesis](generalized-riemann-hypothesis/generalized-riemann-hypothesis.md) | Proven beyond a reasonable doubt |
+| [The Riemann hypothesis for Hecke *L*-functions](hecke-riemann-hypothesis/hecke-riemann-hypothesis.md) | Clear and convincing evidence, but not yet proven beyond a reasonable doubt |
 | [Navier–Stokes](navier-stokes/navier-stokes.md), with an outside force | Proven beyond a reasonable doubt |
 | [Euler equations](euler/euler.md), with no outside force | Proven beyond a reasonable doubt |
 | [VP ≠ VNP](vp-vnp/vp-vnp.md) | Proven beyond a reasonable doubt |
