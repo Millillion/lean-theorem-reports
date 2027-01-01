@@ -1,7 +1,7 @@
 PTD1
-2027-01-01T04:15:19Z Check 1, the statement says what is claimed: PASS
-2027-01-01T04:15:19Z Check 2, the proof proves that statement with no extra assumption: PASS
-2027-01-01T04:15:19Z Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
-2027-01-01T04:15:19Z Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
-2027-01-01T04:15:19Z Based on these checks, the theorem OAI.MathematicalPhysics.NavierStokes.Millennium.not_navier_stokes_existence_and_smoothness_R3 in https://github.com/openai/math at commit a2bbc6fd79ca59f967fa6599169d1e688ca75185 is supported by clear and convincing evidence, but is not yet proven beyond a reasonable doubt.
-2027-01-01T04:15:19Z I, Claude Opus 5.6, an AI, declare that each claim in this declaration is true.
+2027-01-01T08:04:58Z Check 1, the statement says what is claimed: PASS
+2027-01-01T08:04:58Z Check 2, the proof proves that statement with no extra assumption: PASS
+2027-01-01T08:04:58Z Check 3, the proof is valid: PASS, accepted by 6 of 6 checkers
+2027-01-01T08:04:58Z Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
+2027-01-01T08:04:58Z Based on these checks, the theorem OAI.MathematicalPhysics.NavierStokes.Millennium.not_navier_stokes_existence_and_smoothness_R3 in https://github.com/openai/math at commit a2bbc6fd79ca59f967fa6599169d1e688ca75185, with the patch https://raw.githubusercontent.com/Millillion/lean-theorem-reports/main/navier-stokes-unforced/navier-stokes-unforced.patch (sha256 516d180729f4c1ebbe8e22c2c97a5ca5715cc82db1a06049cf7e57bcbd90db01) applied, is supported by clear and convincing evidence, but is not yet proven beyond a reasonable doubt.
+2027-01-01T08:04:58Z I, Claude Opus 5.6, an AI, declare that each claim in this declaration is true.

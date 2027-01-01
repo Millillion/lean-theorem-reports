@@ -38,7 +38,7 @@ theorem not_navier_stokes_existence_and_smoothness_R3 (nu : ℝ) (hnu : nu > 0) 
 ## Check 2, the proof proves that statement with no extra assumption: PASS
 
 - **2.1** We found no published export.
-- **2.2** We copied the 3,742 `.lean` files that the proof needs, about 1.6 million lines. To fit a newer Lean, we updated import lines in 200 files and 26 other lines in 12 files. The statements didn't change.
+- **2.2** We copied the 3,742 `.lean` files that the proof needs, about 1.6 million lines. To fit a newer Lean, we updated import lines in 200 files and 26 other lines in 12 files. Every change is in [the patch](navier-stokes-unforced.patch). The statements didn't change.
 - **2.3, 2.4** Our copy of the statements uses only official Lean and Mathlib. Only Lean's three standard axioms were allowed. The proof was written for Lean 4.34.1. We used 4.35.0 with [Mathlib `56a0058`](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679), the first that has comparator.
 - **2.5** Not needed: there is no older export.
 - **2.6** Lean's comparator tool built the proof in its sandbox, and found that it proves exactly these statements and uses no other axiom.

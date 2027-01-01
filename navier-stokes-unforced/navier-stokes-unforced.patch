@@ -1,0 +1,3226 @@
+--- a/lean/OAI/Algebra/BigOperators/SumPair.lean
++++ b/lean/OAI/Algebra/BigOperators/SumPair.lean
+@@ -1,5 +1,10 @@
+ module
+ 
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
+ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+ 
+ /-! # Induction for summing a pair -/
+--- a/lean/OAI/Analysis/Analytic/BanachSpace/Holo/HolomorphicFamilies.lean
++++ b/lean/OAI/Analysis/Analytic/BanachSpace/Holo/HolomorphicFamilies.lean
+@@ -1,5 +1,34 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
++public import Mathlib.Analysis.Complex.RemovableSingularity
++public import Mathlib.Analysis.Normed.Module.HahnBanach
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.Choose.Cast
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
++public import Mathlib.Topology.Algebra.Module.Equiv
++public import Mathlib.Topology.Order.ExtrClosure
+ public import Mathlib.Analysis.Complex.Schwarz
+ public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+ import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
+--- a/lean/OAI/Analysis/AsymptoticField/AnalyticDisc/Basic.lean
++++ b/lean/OAI/Analysis/AsymptoticField/AnalyticDisc/Basic.lean
+@@ -1,5 +1,9 @@
+ module
+ 
++public import Mathlib.Algebra.Polynomial.Monomial
++public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
++public import Mathlib.RingTheory.Localization.FractionRing
++public import Mathlib.Tactic.NoncommRing
+ public import OAI.Analysis.AsymptoticField.Ultrametric
+ public import Mathlib.LinearAlgebra.Vandermonde
+ public import Mathlib.Analysis.Normed.Field.Ultra
+--- a/lean/OAI/Analysis/AsymptoticField/AnalyticDisc/DiscBasic.lean
++++ b/lean/OAI/Analysis/AsymptoticField/AnalyticDisc/DiscBasic.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Analysis.Analytic.Within
++public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.NormEstimates.ScopedInstances
+ public import Mathlib.Analysis.Calculus.Deriv.Mul
+ public import Mathlib.Analysis.Calculus.Deriv.Comp
+--- a/lean/OAI/Analysis/AsymptoticField/AnalyticDisc/DiscMap.lean
++++ b/lean/OAI/Analysis/AsymptoticField/AnalyticDisc/DiscMap.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
++public import Mathlib.Analysis.Calculus.Deriv.AffineMap
++public import Mathlib.Analysis.Calculus.Deriv.Pow
+ public import OAI.Analysis.AsymptoticField.AnalyticDisc.DCoeffBasic
+ public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+ public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+--- a/lean/OAI/Analysis/AsymptoticField/ConormalBounds/Algebra.lean
++++ b/lean/OAI/Analysis/AsymptoticField/ConormalBounds/Algebra.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Analysis.Analytic.Within
++public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.Regular
+ public import Mathlib.Analysis.Calculus.FDeriv.Mul
+ import OAI.Analysis.AsymptoticField.Derivative
+--- a/lean/OAI/Analysis/AsymptoticField/Derivative.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Derivative.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.Deriv.Pow
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.Regular
+ import Mathlib.Analysis.Calculus.Deriv.Comp
+ import Mathlib.Analysis.Calculus.Deriv.Prod
+--- a/lean/OAI/Analysis/AsymptoticField/DifferentiatedBounds.lean
++++ b/lean/OAI/Analysis/AsymptoticField/DifferentiatedBounds.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Analysis.Analytic.Within
++public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.MovingDomain.ArcContinuation
+ public import OAI.Analysis.AsymptoticField.DirectionalJets
+ public import Mathlib.Analysis.Calculus.Deriv.Comp
+--- a/lean/OAI/Analysis/AsymptoticField/ElemReg.lean
++++ b/lean/OAI/Analysis/AsymptoticField/ElemReg.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++public import Mathlib.Analysis.Analytic.Within
++public import Mathlib.Analysis.Calculus.Deriv.Mul
++public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.ElemBasic
+ public import OAI.Analysis.AsymptoticField.Regular
+ public import OAI.Analysis.AsymptoticField.Point
+--- a/lean/OAI/Analysis/AsymptoticField/Flow/Linear.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Flow/Linear.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Analysis.Analytic.Within
++public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.Flow.Peano
+ public import OAI.Analysis.AsymptoticField.Representatives
+ public import OAI.Analysis.AsymptoticField.MVT
+--- a/lean/OAI/Analysis/AsymptoticField/Flow/Peano.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Flow/Peano.lean
+@@ -1,5 +1,9 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.Deriv.AffineMap
++import Mathlib.Analysis.Calculus.Deriv.Comp
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.Flow.Definition
+ public import OAI.Analysis.AsymptoticField.MVT
+ import OAI.Analysis.AsymptoticField.Representatives
+--- a/lean/OAI/Analysis/AsymptoticField/FourierTransform/Inversion.lean
++++ b/lean/OAI/Analysis/AsymptoticField/FourierTransform/Inversion.lean
+@@ -1,5 +1,18 @@
+ module
+ 
++import Mathlib.Algebra.Algebra.TransferInstance
++import Mathlib.Analysis.Calculus.Deriv.Prod
++import Mathlib.Analysis.Calculus.FDeriv.Extend
++import Mathlib.Analysis.Complex.CauchyIntegral
++import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++import Mathlib.Analysis.SpecialFunctions.PolarCoord
++import Mathlib.Analysis.SpecialFunctions.Sqrt
++import Mathlib.Data.Nat.Choose.Cast
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
++import Mathlib.MeasureTheory.Integral.Asymptotics
++import Mathlib.MeasureTheory.Integral.Pi
+ public import OAI.Analysis.AsymptoticField.FourierTransform.Whole
+ public import OAI.Analysis.AsymptoticField.Representatives
+ public import OAI.Analysis.AsymptoticField.Point
+--- a/lean/OAI/Analysis/AsymptoticField/GaugeSpace/Basic.lean
++++ b/lean/OAI/Analysis/AsymptoticField/GaugeSpace/Basic.lean
+@@ -1,5 +1,26 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.Module.Equiv
++import Mathlib.Topology.Algebra.InfiniteSum.GroupCompletion
+ public import Mathlib.Analysis.Normed.Group.Ultra
+ public import Mathlib.Analysis.SpecialFunctions.Exp
+ import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
+--- a/lean/OAI/Analysis/AsymptoticField/GaugeSpace/FirstVariation.lean
++++ b/lean/OAI/Analysis/AsymptoticField/GaugeSpace/FirstVariation.lean
+@@ -1,5 +1,25 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Algebra.DualNumber
+ public import Mathlib.Analysis.Normed.Ring.Ultra
+ public import Mathlib.LinearAlgebra.Matrix.Notation
+--- a/lean/OAI/Analysis/AsymptoticField/GaugeSpace/ScalarActionAndClosedBalls.lean
++++ b/lean/OAI/Analysis/AsymptoticField/GaugeSpace/ScalarActionAndClosedBalls.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.Deriv.Pow
+ public import OAI.Analysis.AsymptoticField.Representatives
+ public import OAI.Analysis.AsymptoticField.GaugeSpace.Basic
+ public import OAI.Analysis.AsymptoticField.AnalyticDisc.Solve
+--- a/lean/OAI/Analysis/AsymptoticField/Hyperfinite/ExcursionAddresses.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Hyperfinite/ExcursionAddresses.lean
+@@ -1,5 +1,20 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
+ public import Mathlib.Topology.Instances.AddCircle.Defs
+ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+ 
+--- a/lean/OAI/Analysis/AsymptoticField/Integer.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Integer.lean
+@@ -1,5 +1,11 @@
+ module
+ 
++import Mathlib.Algebra.Algebra.TransferInstance
++import Mathlib.Analysis.Convex.Deriv
++import Mathlib.Analysis.Convex.Slope
++import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++import Mathlib.Analysis.SpecialFunctions.Sqrt
++import Mathlib.Data.Nat.Choose.Cast
+ public import OAI.Analysis.AsymptoticField.Scalar
+ public import OAI.Analysis.AsymptoticField.Point
+ import OAI.Analysis.AsymptoticField.Sequence
+--- a/lean/OAI/Analysis/AsymptoticField/Integral.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Integral.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.MVT
+ public import OAI.Analysis.AsymptoticField.NI
+ import OAI.Analysis.AsymptoticField.Growth
+--- a/lean/OAI/Analysis/AsymptoticField/MatrixCD.lean
++++ b/lean/OAI/Analysis/AsymptoticField/MatrixCD.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ import Mathlib.Analysis.Calculus.Deriv.Prod
+ import Mathlib.Analysis.Calculus.FDeriv.Analytic
+ import OAI.Analysis.AsymptoticField.Derivative
+--- a/lean/OAI/Analysis/AsymptoticField/MatrixNorm.lean
++++ b/lean/OAI/Analysis/AsymptoticField/MatrixNorm.lean
+@@ -1,5 +1,27 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
++public import Mathlib.Topology.Algebra.Module.Equiv
+ import Mathlib.Analysis.Normed.Ring.Ultra
+ public import Mathlib.Analysis.Normed.Group.Ultra
+ public import Mathlib.Analysis.Matrix.Normed
+--- a/lean/OAI/Analysis/AsymptoticField/MovingDomain/HolomorphicCalculus.lean
++++ b/lean/OAI/Analysis/AsymptoticField/MovingDomain/HolomorphicCalculus.lean
+@@ -1,5 +1,9 @@
+ module
+ 
++import Mathlib.Algebra.Algebra.TransferInstance
++import Mathlib.Analysis.Calculus.Deriv.Pow
++import Mathlib.Data.Nat.Choose.Cast
++import Mathlib.Order.Monotone.Odd
+ public import OAI.Analysis.AsymptoticField.MovingDomain.MatrixBoundsOnArcs
+ public import OAI.Analysis.AsymptoticField.Param
+ public import OAI.Analysis.AsymptoticField.Integer
+--- a/lean/OAI/Analysis/AsymptoticField/NI.lean
++++ b/lean/OAI/Analysis/AsymptoticField/NI.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Convex.Cone.Extension
++import Mathlib.Topology.ShrinkingLemma
+ public import OAI.Analysis.AsymptoticField.Scalar
+ import OAI.Analysis.AsymptoticField.Saturation
+ import OAI.Combinatorics.Fin.SmallCardinal
+--- a/lean/OAI/Analysis/AsymptoticField/OpenImage.lean
++++ b/lean/OAI/Analysis/AsymptoticField/OpenImage.lean
+@@ -1,5 +1,9 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.Deriv.Comp
++import Mathlib.Analysis.Calculus.Deriv.Pow
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.Glue
+ public import Mathlib.Analysis.Normed.Operator.Banach
+ public import OAI.Analysis.AsymptoticField.Magnitude
+--- a/lean/OAI/Analysis/AsymptoticField/Periodic.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Periodic.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.Param
+ public import OAI.Analysis.AsymptoticField.DirectionalDerivative
+ public import OAI.Analysis.AsymptoticField.JetTactic
+--- a/lean/OAI/Analysis/AsymptoticField/Proper.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Proper.lean
+@@ -1,5 +1,9 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.Deriv.Comp
++import Mathlib.Analysis.Calculus.Deriv.Pow
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.OpenImage
+ import OAI.Analysis.AsymptoticField.Integral
+ import OAI.Analysis.AsymptoticField.RegularOn.KLinear
+--- a/lean/OAI/Analysis/AsymptoticField/RadialBesov/HalfOrderNorm.lean
++++ b/lean/OAI/Analysis/AsymptoticField/RadialBesov/HalfOrderNorm.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Analysis.Analytic.Within
++public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.NearlyInternalMeasure.L2
+ public import OAI.Analysis.AsymptoticField.CIWidth
+ public import Mathlib.Analysis.Calculus.Deriv.Mul
+--- a/lean/OAI/Analysis/AsymptoticField/Ratio.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Ratio.lean
+@@ -1,5 +1,11 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.SProd
++public import Mathlib.Data.Setoid.Basic
+ public import Mathlib.Basic.Real.Basic
+ public import Mathlib.Order.Interval.Set.UnorderedInterval
+ 
+--- a/lean/OAI/Analysis/AsymptoticField/RawContraction.lean
++++ b/lean/OAI/Analysis/AsymptoticField/RawContraction.lean
+@@ -1,5 +1,24 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
+ import OAI.Analysis.AsymptoticField.Ultrametric
+ 
+ public import Mathlib.Analysis.SpecificLimits.Basic
+--- a/lean/OAI/Analysis/AsymptoticField/Regular.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Regular.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.NI
+ import OAI.Combinatorics.Fin.SmallCardinal
+ public import Mathlib.Analysis.Calculus.Deriv.Basic
+--- a/lean/OAI/Analysis/AsymptoticField/RepOn/IntegralRep.lean
++++ b/lean/OAI/Analysis/AsymptoticField/RepOn/IntegralRep.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.LinearAlgebra.Dual.Lemmas
+ public import OAI.Analysis.AsymptoticField.Integral
+ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+ 
+--- a/lean/OAI/Analysis/AsymptoticField/Scalar.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Scalar.lean
+@@ -1,5 +1,11 @@
+ module
+ 
++import Mathlib.Algebra.Algebra.TransferInstance
++import Mathlib.Analysis.Convex.Deriv
++import Mathlib.Analysis.Convex.Slope
++import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++import Mathlib.Analysis.SpecialFunctions.Sqrt
++import Mathlib.Data.Nat.Choose.Cast
+ public import OAI.Analysis.AsymptoticField.Magnitude
+ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+ 
+--- a/lean/OAI/Analysis/AsymptoticField/SeparatedParameters/Definition.lean
++++ b/lean/OAI/Analysis/AsymptoticField/SeparatedParameters/Definition.lean
+@@ -1,5 +1,12 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
+ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+ public import Mathlib.Data.Finset.Max
+ public import Mathlib.Order.Filter.Basic
+--- a/lean/OAI/Analysis/AsymptoticField/Sequence.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Sequence.lean
+@@ -1,5 +1,26 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Order.Filter.Ultrafilter.Basic
+ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+ 
+--- a/lean/OAI/Analysis/AsymptoticField/SmoothRepresentative/Definition.lean
++++ b/lean/OAI/Analysis/AsymptoticField/SmoothRepresentative/Definition.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.NearlyInternalFunctions
+ public import Mathlib.Analysis.Calculus.ContDiff.Defs
+ 
+--- a/lean/OAI/Analysis/AsymptoticField/SmoothRepresentative/Lift.lean
++++ b/lean/OAI/Analysis/AsymptoticField/SmoothRepresentative/Lift.lean
+@@ -1,5 +1,20 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.LinearAlgebra.Dual.Lemmas
++import Mathlib.Algebra.Algebra.TransferInstance
++import Mathlib.Analysis.Calculus.ContDiff.WithLp
++import Mathlib.Analysis.Calculus.Deriv.Inv
++import Mathlib.Analysis.Calculus.FDeriv.WithLp
++import Mathlib.Analysis.Calculus.SmoothSeries
++import Mathlib.Analysis.InnerProductSpace.EuclideanDist
++import Mathlib.Analysis.SpecialFunctions.PolynomialExp
++import Mathlib.Data.Set.Pointwise.Support
++import Mathlib.Geometry.Manifold.Algebra.Structures
++import Mathlib.MeasureTheory.Function.Holder
++import Mathlib.Topology.EMetricSpace.Paracompact
++import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
++import Mathlib.Topology.ShrinkingLemma
+ public import OAI.Analysis.AsymptoticField.SmoothRepresentative.Open
+ public import OAI.Analysis.AsymptoticField.MVT
+ public import OAI.Analysis.AsymptoticField.SmoothRepresentative.Descent
+--- a/lean/OAI/Analysis/AsymptoticField/SpatialIntegral/Change.lean
++++ b/lean/OAI/Analysis/AsymptoticField/SpatialIntegral/Change.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+ public import OAI.Analysis.AsymptoticField.SpatialIntegral.Embedding
+ import OAI.Analysis.AsymptoticField.SpatialIntegral.SpaceIntegralRepresentatives
+ import OAI.Analysis.AsymptoticField.SmoothRepresentative.Lift
+--- a/lean/OAI/Analysis/AsymptoticField/StandardScale/Basic.lean
++++ b/lean/OAI/Analysis/AsymptoticField/StandardScale/Basic.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.FDeriv.Comp
+ public import OAI.Analysis.AsymptoticField.StandardScale.Definition
+ public import OAI.Analysis.AsymptoticField.SmoothRepresentative.Open
+ public import OAI.Analysis.AsymptoticField.StandardScale.Cmag
+--- a/lean/OAI/Analysis/AsymptoticField/StandardScale/Cmag.lean
++++ b/lean/OAI/Analysis/AsymptoticField/StandardScale/Cmag.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.FDeriv.Comp
+ public import OAI.Analysis.AsymptoticField.Glue
+ public import OAI.Analysis.AsymptoticField.Magnitude
+ public import OAI.Analysis.AsymptoticField.Integral
+--- a/lean/OAI/Analysis/AsymptoticField/Step.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Step.lean
+@@ -1,5 +1,10 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Analysis.Calculus.Deriv.AffineMap
++public import Mathlib.Analysis.Calculus.Deriv.Inv
++public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
++public import Mathlib.Data.Nat.Choose.Cast
+ import OAI.Analysis.NormEstimates.ProductBound.FiniteProduct
+ public import OAI.Analysis.AsymptoticField.Regular
+ public import OAI.Analysis.AsymptoticField.SmoothRepresentative.Definition
+--- a/lean/OAI/Analysis/AsymptoticField/Symbol/Basic.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Symbol/Basic.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.LinearAlgebra.Dual.Lemmas
+ public import OAI.Analysis.AsymptoticField.SlackFactors
+ public import OAI.Analysis.Calculus.JetBounds.Derivative
+ public import Mathlib.Analysis.Normed.Lp.PiLp
+--- a/lean/OAI/Analysis/AsymptoticField/Symbol/GBlur.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Symbol/GBlur.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
+ public import OAI.Analysis.AsymptoticField.SmoothRepresentative.Descent
+ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+ import OAI.Analysis.Calculus.JetBounds.Mollify
+--- a/lean/OAI/Analysis/AsymptoticField/TaylorChangeOfVariables.lean
++++ b/lean/OAI/Analysis/AsymptoticField/TaylorChangeOfVariables.lean
+@@ -1,5 +1,27 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.LinearAlgebra.Dual.Lemmas
++public import Mathlib.Topology.Algebra.Module.Equiv
++import Mathlib.Topology.Algebra.InfiniteSum.GroupCompletion
+ public import Mathlib.Analysis.Normed.Operator.Mul
+ public import Mathlib.Analysis.Normed.Operator.CompleteCodomain
+ public import Mathlib.Analysis.Normed.Algebra.Ultra
+--- a/lean/OAI/Analysis/AsymptoticField/Taylor.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Taylor.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.MVT
+ public import OAI.Analysis.AsymptoticField.Derivative
+ public import OAI.Analysis.AsymptoticField.Representatives
+--- a/lean/OAI/Analysis/AsymptoticField/Trajectory/Stability.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Trajectory/Stability.lean
+@@ -1,5 +1,12 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.ContDiff.WithLp
++import Mathlib.Analysis.Calculus.FDeriv.WithLp
++import Mathlib.Analysis.Calculus.SmoothSeries
++import Mathlib.Analysis.InnerProductSpace.EuclideanDist
++import Mathlib.Data.Set.Pointwise.Support
++import Mathlib.MeasureTheory.Function.Holder
++import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+ public import OAI.Analysis.AsymptoticField.Trajectory.Basic
+ public import OAI.Analysis.AsymptoticField.Flow.Peano
+ import OAI.Analysis.AsymptoticField.Flow.Linear
+--- a/lean/OAI/Analysis/AsymptoticField/Transport.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Transport.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.Point
+ public import OAI.Analysis.AsymptoticField.KSet
+ public import OAI.Analysis.AsymptoticField.MVT
+--- a/lean/OAI/Analysis/AsymptoticField/Tropical/Trop/Attr.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Tropical/Trop/Attr.lean
+@@ -1,5 +1,11 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.SProd
++public import Mathlib.Data.Setoid.Basic
+ public import Mathlib.Basic.Real.Basic
+ public meta import Lean.Meta
+ public meta import Lean.Elab.Tactic
+--- a/lean/OAI/Analysis/AsymptoticField/Tropical/Trop/Internal/Cert.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Tropical/Trop/Internal/Cert.lean
+@@ -1,5 +1,19 @@
+ module
+ 
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import OAI.Analysis.AsymptoticField.SeparatedParameters.Separated
+ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+ public import OAI.Analysis.AsymptoticField.Tropical.Trop.Attr
+--- a/lean/OAI/Analysis/AsymptoticField/UltrametricContinuousFunctions.lean
++++ b/lean/OAI/Analysis/AsymptoticField/UltrametricContinuousFunctions.lean
+@@ -1,5 +1,26 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Tactic.NoncommRing
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+ public import Mathlib.Topology.MetricSpace.Ultra.Pi
+ 
+--- a/lean/OAI/Analysis/AsymptoticField/Ultrametric.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Ultrametric.lean
+@@ -1,5 +1,26 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.Module.Equiv
++import Mathlib.Analysis.SpecificLimits.Basic
+ public import Mathlib.Analysis.Normed.Group.Ultra
+ public import Mathlib.Analysis.Normed.Order.Lattice
+ public import Mathlib.Analysis.Normed.MulAction
+--- a/lean/OAI/Analysis/AsymptoticField/Vector.lean
++++ b/lean/OAI/Analysis/AsymptoticField/Vector.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
+ public import OAI.Analysis.AsymptoticField.Representatives
+ public import OAI.Combinatorics.Fin.SmallCardinal
+ public import Mathlib.LinearAlgebra.CrossProduct
+--- a/lean/OAI/Analysis/BoundedVariation/OperatorPairing.lean
++++ b/lean/OAI/Analysis/BoundedVariation/OperatorPairing.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.LinearAlgebra.Dual.Lemmas
+ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+ public import OAI.Analysis.NormEstimates.ScopedInstances
+ import Mathlib.MeasureTheory.Integral.DominatedConvergence
+--- a/lean/OAI/Analysis/Calculus/Gevrey/Calculus.lean
++++ b/lean/OAI/Analysis/Calculus/Gevrey/Calculus.lean
+@@ -1,5 +1,13 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Analysis.Calculus.ContDiff.WithLp
++public import Mathlib.Analysis.Calculus.Deriv.Prod
++public import Mathlib.Analysis.Calculus.FDeriv.Extend
++public import Mathlib.Analysis.Calculus.FDeriv.WithLp
++public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
++public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
++public import Mathlib.LinearAlgebra.Dual.Lemmas
+ public import OAI.Analysis.IncompressibleFlow.VolumePreserving.Definition
+ public import OAI.Analysis.Calculus.Gevrey.Definition
+ public import OAI.Analysis.Calculus.JetBounds.Basic
+--- a/lean/OAI/Analysis/Calculus/InverseFunction/CompactPerturbation.lean
++++ b/lean/OAI/Analysis/Calculus/InverseFunction/CompactPerturbation.lean
+@@ -1,5 +1,26 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.Deriv.AffineMap
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Analysis.Calculus.ImplicitContDiff
+ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+ public import Mathlib.Topology.IsLocalHomeomorph
+--- a/lean/OAI/Analysis/Calculus/JetBounds/Basic.lean
++++ b/lean/OAI/Analysis/Calculus/JetBounds/Basic.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.Deriv.AffineMap
+ public import OAI.Analysis.Calculus.JetBounds.Definition
+ public import OAI.Analysis.NormEstimates.ScopedInstances
+ public import Mathlib.Analysis.Calculus.MeanValue
+--- a/lean/OAI/Analysis/Calculus/JetBounds/Definition.lean
++++ b/lean/OAI/Analysis/Calculus/JetBounds/Definition.lean
+@@ -1,5 +1,27 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.Choose.Cast
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+ 
+--- a/lean/OAI/Analysis/Calculus/JetBounds/Interpolation.lean
++++ b/lean/OAI/Analysis/Calculus/JetBounds/Interpolation.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.Algebra.Algebra.TransferInstance
+ public import OAI.Analysis.NormEstimates.ScopedInstances
+ public import OAI.Analysis.Calculus.JetBounds.Basic
+ import Mathlib.Analysis.Calculus.MeanValue
+--- a/lean/OAI/Analysis/Calculus/JetBounds/Limit.lean
++++ b/lean/OAI/Analysis/Calculus/JetBounds/Limit.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.Analysis.Normed.Module.RCLike.Basic
+ public import OAI.Analysis.Calculus.JetBounds.Basic
+ public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+ 
+--- a/lean/OAI/Analysis/Calculus/JetBounds/Special.lean
++++ b/lean/OAI/Analysis/Calculus/JetBounds/Special.lean
+@@ -1,5 +1,10 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Analysis.Calculus.ContDiff.WithLp
++public import Mathlib.Analysis.Calculus.FDeriv.WithLp
++public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
++public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
+ public import OAI.Analysis.Calculus.JetBounds.Derivative
+ public import Mathlib.Analysis.Complex.OperatorNorm
+ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+--- a/lean/OAI/Analysis/Calculus/JetBounds/Taylor.lean
++++ b/lean/OAI/Analysis/Calculus/JetBounds/Taylor.lean
+@@ -1,5 +1,16 @@
+ module
+ 
++import Mathlib.Algebra.Algebra.TransferInstance
++import Mathlib.Algebra.Group.Pointwise.Set.Card
++import Mathlib.Analysis.Calculus.Deriv.Prod
++import Mathlib.Analysis.Calculus.FDeriv.Extend
++import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
++import Mathlib.Analysis.SpecialFunctions.Sqrt
++import Mathlib.LinearAlgebra.Dual.Lemmas
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+ public import OAI.Analysis.Calculus.JetBounds.Basic
+ import Mathlib.Analysis.Calculus.TaylorIntegral
+ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+--- a/lean/OAI/Analysis/Calculus/JointSpatial/Calculus.lean
++++ b/lean/OAI/Analysis/Calculus/JointSpatial/Calculus.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.Deriv.AffineMap
+ public import Mathlib.Analysis.Calculus.MeanValue
+ public import OAI.Analysis.NormEstimates.ScopedInstances
+ public import OAI.Analysis.Calculus.JetBounds.Definition
+--- a/lean/OAI/Analysis/Calculus/JointSpatial/DifferentiationUnderIntegral.lean
++++ b/lean/OAI/Analysis/Calculus/JointSpatial/DifferentiationUnderIntegral.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.LinearAlgebra.Dual.Lemmas
+ public import OAI.Analysis.Calculus.JointSpatial.Calculus
+ public import OAI.Analysis.NormEstimates.ScopedInstances
+ public import Mathlib.Analysis.Calculus.ParametricIntegral
+--- a/lean/OAI/Analysis/Calculus/RightDerivative/Calculus.lean
++++ b/lean/OAI/Analysis/Calculus/RightDerivative/Calculus.lean
+@@ -1,5 +1,12 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.Analysis.Calculus.FDeriv.Prod
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.LinearAlgebra.Dual.Lemmas
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.Deriv.AffineMap
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.Calculus.RightDerivative.Definition
+ public import Mathlib.Analysis.Calculus.Deriv.Prod
+ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+--- a/lean/OAI/Analysis/Calculus/RightDerivative/Definition.lean
++++ b/lean/OAI/Analysis/Calculus/RightDerivative/Definition.lean
+@@ -1,5 +1,27 @@
+ module
+ 
++public import Mathlib.Analysis.Normed.Operator.Bilinear
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Tactic.NoncommRing
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Analysis.Calculus.Deriv.Basic
+ 
+ /-! # Time regularity
+--- a/lean/OAI/Analysis/DifferentialForms/SolenoidalCutoff/RadialHomotopy.lean
++++ b/lean/OAI/Analysis/DifferentialForms/SolenoidalCutoff/RadialHomotopy.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.LinearAlgebra.Dual.Lemmas
+ public import OAI.Analysis.VectorCalculus.Linear
+ public import OAI.Analysis.Calculus.JetBounds.Special
+ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+--- a/lean/OAI/Analysis/Fourier/Quadrature/TrapezoidalRule.lean
++++ b/lean/OAI/Analysis/Fourier/Quadrature/TrapezoidalRule.lean
+@@ -1,5 +1,36 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.Algebra.MvPolynomial.PDeriv
++public import Mathlib.Algebra.Order.Module.Basic
++public import Mathlib.Analysis.LocallyConvex.Barrelled
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
++public import Mathlib.Topology.Algebra.Module.Equiv
++public import Mathlib.Topology.Algebra.Star.Real
++public import Mathlib.Topology.UrysohnsLemma
++import Mathlib.Analysis.Calculus.Deriv.Pow
+ public import Mathlib.Analysis.Fourier.AddCircle
+ import Mathlib.Analysis.Normed.Module.HahnBanach
+ import Mathlib.Analysis.PSeries
+--- a/lean/OAI/Analysis/Fourier/RectangularTorus/Char.lean
++++ b/lean/OAI/Analysis/Fourier/RectangularTorus/Char.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Data.Nat.Choose.Cast
+ public import OAI.Analysis.Fourier.RectangularTorus.Lattice
+ public import OAI.Analysis.VectorCalculus.PartialDerivatives
+ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+--- a/lean/OAI/Analysis/Fourier/RectangularTorus/Definition.lean
++++ b/lean/OAI/Analysis/Fourier/RectangularTorus/Definition.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
+ public import OAI.Analysis.VectorCalculus.Definition
+ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+--- a/lean/OAI/Analysis/Fourier/RectangularTorus/Hartley.lean
++++ b/lean/OAI/Analysis/Fourier/RectangularTorus/Hartley.lean
+@@ -1,5 +1,10 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.Deriv.Prod
++import Mathlib.Analysis.Calculus.FDeriv.Extend
++import Mathlib.Analysis.SpecialFunctions.Log.Deriv
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+ public import OAI.Analysis.Fourier.RectangularTorus.Char
+ public import OAI.Analysis.Fourier.RectangularTorus.Integral
+ import Mathlib.MeasureTheory.Integral.PeakFunction
+--- a/lean/OAI/Analysis/Fourier/RectangularTorus/Integral.lean
++++ b/lean/OAI/Analysis/Fourier/RectangularTorus/Integral.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.LinearAlgebra.Dual.Lemmas
+ public import OAI.Analysis.Fourier.RectangularTorus.Lattice
+ public import OAI.Analysis.VectorCalculus.DifferentialForms
+ public import OAI.Analysis.VectorCalculus.Identities
+--- a/lean/OAI/Analysis/Fourier/WeightedSobolev/Affine.lean
++++ b/lean/OAI/Analysis/Fourier/WeightedSobolev/Affine.lean
+@@ -280,7 +280,7 @@
+   exact h x
+ 
+ theorem hartleyTransform_pull {g : R3 → R3} {P : SpatialL2 E →L[ℝ] SpatialL2 E} {C : ℝ}
+-    (hg : Measure.QuasiMeasurePreserving g volume volume)
++    (hg : MeasureTheory.QuasiMeasurePreserving g volume volume)
+     (hb : CBound (fun x => w x / w (g x)) C)
+     (hP : ∀ u, (P u : R3 → E) =ᵐ[volume] fun x => u (g x)) (f : HartleySpace w E) :
+     (pull w g P f).hartleyTransform = P f.hartleyTransform := by
+@@ -375,7 +375,7 @@
+ variable {s : ℝ}
+ 
+ theorem qmp (hs : 0 < s) :
+-    Measure.QuasiMeasurePreserving (fun x : R3 => s • x) volume volume :=
++    MeasureTheory.QuasiMeasurePreserving (fun x : R3 => s • x) volume volume :=
+   Measure.quasiMeasurePreserving_smul volume hs.ne'
+ 
+ theorem integral_scale (hs : 0 < s) (f : R3 → E) :
+@@ -433,7 +433,7 @@
+   let K := (fun p => p.1 • p.2) '' (I ×ˢ tsupport g)
+   have hK : IsCompact K := (hI.prod hk.isCompact).image (continuous_fst.smul continuous_snd)
+   refine tendsto_L2 (fun i x => g (t i • x)) _ (hp.mono fun i => ha (t i))
+-    (memLp_indicator_const 2 hK.measurableSet C (.inr hK.measure_lt_top.ne)) ?_ ?_
++    (memLp_indicator_const 2 hK.measurableSet.nullMeasurableSet C (.inr hK.measure_lt_top.ne)) ?_ ?_
+   · filter_upwards [hp, (ht.inv₀ hs.ne') hi] with i hp hi
+     refine Eventually.of_forall fun x => ?_
+     by_cases hx : x ∈ K
+--- a/lean/OAI/Analysis/Fourier/WeightedSobolev/Density.lean
++++ b/lean/OAI/Analysis/Fourier/WeightedSobolev/Density.lean
+@@ -203,7 +203,7 @@
+     obtain ⟨C, hC⟩ := ((isCompact_closedBall t 1).prod h.compact).exists_bound_of_continuousOn
+       h.smooth.continuous.continuousOn
+     refine ⟨K.indicator (fun _ => C),
+-      memLp_indicator_const _ h.compact.measurableSet _ (.inr h.compact.measure_lt_top.ne), ?_⟩
++      memLp_indicator_const _ h.compact.measurableSet.nullMeasurableSet _ (.inr h.compact.measure_lt_top.ne), ?_⟩
+     filter_upwards [Metric.closedBall_mem_nhds t one_pos] with s hs x
+     by_cases hx : x ∈ K
+     · rw [Set.indicator_of_mem hx]
+--- a/lean/OAI/Analysis/Fourier/WeightedSobolev/HartleySpace/Signature.lean
++++ b/lean/OAI/Analysis/Fourier/WeightedSobolev/HartleySpace/Signature.lean
+@@ -1,5 +1,32 @@
+ module
+ 
++public import Mathlib.Algebra.MvPolynomial.PDeriv
++public import Mathlib.Algebra.Order.Module.Basic
++public import Mathlib.Analysis.Calculus.ContDiff.WithLp
++public import Mathlib.Analysis.Calculus.Deriv.Prod
++public import Mathlib.Analysis.Calculus.FDeriv.Extend
++public import Mathlib.Analysis.Calculus.FDeriv.WithLp
++public import Mathlib.Analysis.Calculus.SmoothSeries
++public import Mathlib.Analysis.Complex.CauchyIntegral
++public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
++public import Mathlib.Analysis.LocallyConvex.Barrelled
++public import Mathlib.Analysis.Real.Cardinality
++public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++public import Mathlib.Analysis.SpecialFunctions.PolarCoord
++public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
++public import Mathlib.Data.Set.Pointwise.Support
++public import Mathlib.Geometry.Manifold.Algebra.Structures
++public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
++public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
++public import Mathlib.MeasureTheory.Integral.Asymptotics
++public import Mathlib.MeasureTheory.Integral.PeakFunction
++public import Mathlib.MeasureTheory.Integral.Pi
++public import Mathlib.Topology.Algebra.Star.Real
++public import Mathlib.Topology.EMetricSpace.Paracompact
++public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
++public import Mathlib.Topology.ShrinkingLemma
+ public import OAI.Analysis.Fourier.WeightedSobolev.Definition
+ public import OAI.Analysis.VectorCalculus.DistributionalDivergence
+ public import Mathlib.Analysis.Fourier.LpSpace
+--- a/lean/OAI/Analysis/Fourier/WeightedSobolev/HartleyTransform.lean
++++ b/lean/OAI/Analysis/Fourier/WeightedSobolev/HartleyTransform.lean
+@@ -1,5 +1,32 @@
+ module
+ 
++public import Mathlib.Algebra.MvPolynomial.PDeriv
++public import Mathlib.Algebra.Order.Module.Basic
++public import Mathlib.Analysis.Calculus.ContDiff.WithLp
++public import Mathlib.Analysis.Calculus.Deriv.Prod
++public import Mathlib.Analysis.Calculus.FDeriv.Extend
++public import Mathlib.Analysis.Calculus.FDeriv.WithLp
++public import Mathlib.Analysis.Calculus.SmoothSeries
++public import Mathlib.Analysis.Complex.CauchyIntegral
++public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
++public import Mathlib.Analysis.LocallyConvex.Barrelled
++public import Mathlib.Analysis.Real.Cardinality
++public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++public import Mathlib.Analysis.SpecialFunctions.PolarCoord
++public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
++public import Mathlib.Data.Set.Pointwise.Support
++public import Mathlib.Geometry.Manifold.Algebra.Structures
++public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
++public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
++public import Mathlib.MeasureTheory.Integral.Asymptotics
++public import Mathlib.MeasureTheory.Integral.PeakFunction
++public import Mathlib.MeasureTheory.Integral.Pi
++public import Mathlib.Topology.Algebra.Star.Real
++public import Mathlib.Topology.EMetricSpace.Paracompact
++public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
++public import Mathlib.Topology.ShrinkingLemma
+ public import OAI.Analysis.Fourier.WeightedSobolev.FourierCoefficients
+ public import OAI.Analysis.VectorCalculus.Basic
+ public import Mathlib.Analysis.Fourier.LpSpace
+--- a/lean/OAI/Analysis/Harmonic/SolidHarmonic/FiniteTests.lean
++++ b/lean/OAI/Analysis/Harmonic/SolidHarmonic/FiniteTests.lean
+@@ -1,5 +1,27 @@
+ module
+ 
++public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.InfiniteSum.Module
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Analysis.Normed.Module.FiniteDimension
+ 
+ /-!
+--- a/lean/OAI/Analysis/Harmonic/SolidHarmonic/HarmonicJets.lean
++++ b/lean/OAI/Analysis/Harmonic/SolidHarmonic/HarmonicJets.lean
+@@ -1,5 +1,10 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Analysis.Calculus.Deriv.AffineMap
++public import Mathlib.Analysis.Calculus.Deriv.Inv
++public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
++public import Mathlib.Data.Nat.Choose.Cast
+ public import OAI.Analysis.VectorCalculus.Linear
+ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+--- a/lean/OAI/Analysis/Harmonic/SolidHarmonic/HarmProof/Bounds.lean
++++ b/lean/OAI/Analysis/Harmonic/SolidHarmonic/HarmProof/Bounds.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.ContDiff.WithLp
++import Mathlib.Analysis.Calculus.FDeriv.WithLp
+ public import OAI.Analysis.Harmonic.SolidHarmonic.Theory
+ public import OAI.Analysis.Calculus.JetBounds.Taylor
+ public import OAI.Analysis.PotentialTheory.BiotSavart.Newton
+--- a/lean/OAI/Analysis/Harmonic/SolidHarmonic/HarmProof/Interior.lean
++++ b/lean/OAI/Analysis/Harmonic/SolidHarmonic/HarmProof/Interior.lean
+@@ -1,5 +1,10 @@
+ module
+ 
++import Mathlib.Algebra.Order.Field.Pointwise
++import Mathlib.Analysis.Calculus.Deriv.Prod
++import Mathlib.Analysis.Calculus.TangentCone.Prod
++import Mathlib.LinearAlgebra.Dual.Lemmas
++import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+ public import OAI.Analysis.Harmonic.SolidHarmonic.Theory
+ public import OAI.Analysis.PotentialTheory.BiotSavart.Newton
+ import OAI.Analysis.Calculus.JetBounds.Taylor
+--- a/lean/OAI/Analysis/Harmonic/SolidHarmonic/Kelvin.lean
++++ b/lean/OAI/Analysis/Harmonic/SolidHarmonic/Kelvin.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.ContDiff.WithLp
++import Mathlib.Analysis.Calculus.FDeriv.WithLp
+ public import OAI.Analysis.Harmonic.SolidHarmonic.Theory
+ public import OAI.Analysis.PotentialTheory.BiotSavart.Newton
+ import OAI.Analysis.VectorCalculus.Identities
+--- a/lean/OAI/Analysis/Harmonic/SolidHarmonic/Moments.lean
++++ b/lean/OAI/Analysis/Harmonic/SolidHarmonic/Moments.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.LinearAlgebra.Dual.Lemmas
+ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+ public import OAI.Analysis.Harmonic.SolidHarmonic.VJet.NearlyInternalJet
+ public import OAI.Analysis.PotentialTheory.BiotSavart.NearlyInternal.NearlyInternalPotential
+--- a/lean/OAI/Analysis/HeatKernel/Definition.lean
++++ b/lean/OAI/Analysis/HeatKernel/Definition.lean
+@@ -1,5 +1,11 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Data.Nat.Choose.Cast
++public import Mathlib.LinearAlgebra.Dual.Lemmas
++public import Mathlib.MeasureTheory.Function.Holder
++public import Mathlib.MeasureTheory.Group.Integral
++public import Mathlib.MeasureTheory.Integral.Prod
+ public import OAI.Analysis.VectorCalculus.ScopedInstances
+ public import Mathlib.Analysis.Convolution
+ public import Mathlib.Analysis.RCLike.Sqrt
+--- a/lean/OAI/Analysis/HeatKernel/Gaussian.lean
++++ b/lean/OAI/Analysis/HeatKernel/Gaussian.lean
+@@ -1,5 +1,18 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.ContDiff.WithLp
++public import Mathlib.Analysis.Calculus.Deriv.Prod
++public import Mathlib.Analysis.Calculus.FDeriv.Extend
++public import Mathlib.Analysis.Calculus.FDeriv.WithLp
++public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++public import Mathlib.Analysis.Real.Cardinality
++public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
++public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++public import Mathlib.Analysis.SpecialFunctions.PolarCoord
++public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
++public import Mathlib.MeasureTheory.Integral.Asymptotics
++public import Mathlib.MeasureTheory.Integral.Pi
+ public import OAI.Analysis.Calculus.JetBounds.Definition
+ public import OAI.Analysis.HeatKernel.Definition
+ public import OAI.Analysis.VectorCalculus.PartialDerivatives
+--- a/lean/OAI/Analysis/HeatKernel/KernelOperators/Interpolation.lean
++++ b/lean/OAI/Analysis/HeatKernel/KernelOperators/Interpolation.lean
+@@ -1,5 +1,38 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.Analysis.Calculus.Deriv.Prod
++public import Mathlib.Analysis.Calculus.FDeriv.Extend
++public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
++public import Mathlib.Analysis.SpecialFunctions.Sqrt
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.Choose.Cast
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.LinearAlgebra.Dual.Lemmas
++public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.MeasureTheory.Integral.Prod
+ public import Mathlib.MeasureTheory.Covering.Vitali
+ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+@@ -325,8 +358,8 @@
+   let v := s.indicator u
+   let w := sᶜ.indicator u
+   have hs : MeasurableSet s := measurableSet_ball
+-  have hv : MemLp v 2 μ := hu.indicator hs
+-  have hw : MemLp w 2 μ := hu.indicator hs.compl
++  have hv : MemLp v 2 μ := hu.indicator hs.nullMeasurableSet
++  have hw : MemLp w 2 μ := hu.indicator hs.compl.nullMeasurableSet
+   have he : T v + T w = T u := (h.add hv hw).symm.trans (congrArg T (indicator_self_add_compl s u))
+   have ho := h.off hr ((norm_nonneg _).trans (hm x)) hw
+     (fun y => (norm_indicator_le_norm_self ..).trans (hm y)) x
+--- a/lean/OAI/Analysis/HeatKernel/Positive.lean
++++ b/lean/OAI/Analysis/HeatKernel/Positive.lean
+@@ -1,5 +1,16 @@
+ module
+ 
++public import Mathlib.Algebra.MvPolynomial.PDeriv
++public import Mathlib.Algebra.Order.Group.DenselyOrdered
++public import Mathlib.Algebra.Order.Module.Basic
++public import Mathlib.Analysis.Matrix.Hermitian
++public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
++public import Mathlib.Analysis.RCLike.BoundedContinuous
++public import Mathlib.Analysis.SpecificLimits.RCLike
++public import Mathlib.LinearAlgebra.Charpoly.BaseChange
++public import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
++public import Mathlib.Topology.Algebra.Star.Real
++public import Mathlib.Topology.Semicontinuity.Hemicontinuity
+ public import Mathlib.Analysis.InnerProductSpace.Positive
+ public import OAI.Analysis.VectorCalculus.MatrixIdentities
+ public import OAI.Analysis.HeatKernel.Gaussian
+--- a/lean/OAI/Analysis/HeatKernel/Vector.lean
++++ b/lean/OAI/Analysis/HeatKernel/Vector.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
++public import Mathlib.MeasureTheory.Measure.ContinuousPreimage
++import Mathlib.Analysis.SpecialFunctions.PolynomialExp
+ public import OAI.Analysis.HeatKernel.Kernel
+ public import OAI.Analysis.VectorCalculus.Solenoidal
+ public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
+@@ -168,7 +171,7 @@
+     ∃ L : Lp E p ν →L[ℝ] Lp E 1 ν, ∀ v, L v =ᵐ[ν] s.indicator v := by
+   have : Fact (1 ≤ p.conjExponent) := ⟨ENNReal.HolderConjugate.one_le _ p⟩
+   let B := ContinuousLinearMap.lsmul (E := E) ℝ ℝ
+-  have hw := memLp_indicator_const p.conjExponent hs (1 : ℝ) (.inr hs'.ne)
++  have hw := memLp_indicator_const p.conjExponent hs.nullMeasurableSet (1 : ℝ) (.inr hs'.ne)
+   refine ⟨B.holderL ν _ p 1 (hw.toLp _), fun v =>
+     (B.coeFn_holder (hw.toLp _) v).trans ?_⟩
+   filter_upwards [hw.coeFn_toLp] with x hx
+--- a/lean/OAI/Analysis/HeatKernel/YoungInequality.lean
++++ b/lean/OAI/Analysis/HeatKernel/YoungInequality.lean
+@@ -1,5 +1,11 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.LinearAlgebra.Dual.Lemmas
++public import Mathlib.MeasureTheory.Function.Holder
++public import Mathlib.MeasureTheory.Group.Integral
++public import Mathlib.MeasureTheory.Integral.Prod
+ import OAI.MeasureTheory.Integral.IntegralLpNorm
+ 
+ public import OAI.Analysis.NormEstimates.ScopedInstances
+--- a/lean/OAI/Analysis/IncompressibleFlow/AmbientExtension/Ambient/Extend.lean
++++ b/lean/OAI/Analysis/IncompressibleFlow/AmbientExtension/Ambient/Extend.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+ public import OAI.Analysis.IncompressibleFlow.AmbientExtension.Ambient.Moser
+ public import OAI.Analysis.IncompressibleFlow.VolumePreserving.Gevrey
+ import OAI.Analysis.IncompressibleFlow.VolumePreserving.Bounds
+--- a/lean/OAI/Analysis/IncompressibleFlow/AmbientExtension/Shape.lean
++++ b/lean/OAI/Analysis/IncompressibleFlow/AmbientExtension/Shape.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Algebra.Module.Card
++import Mathlib.SetTheory.Cardinal.CountableCover
+ import OAI.Analysis.NormEstimates.ProductBound.FiniteProduct
+ public import OAI.Analysis.Calculus.Gevrey.Calculus
+ public import OAI.Analysis.Calculus.Gevrey.Definition
+--- a/lean/OAI/Analysis/IncompressibleFlow/Cubature/Stopped.lean
++++ b/lean/OAI/Analysis/IncompressibleFlow/Cubature/Stopped.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.Algebra.Algebra.TransferInstance
+ public import OAI.Analysis.IncompressibleFlow.Cubature.DiffusionStretching
+ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+ 
+--- a/lean/OAI/Analysis/IncompressibleFlow/VolumePreserving/Pull.lean
++++ b/lean/OAI/Analysis/IncompressibleFlow/VolumePreserving/Pull.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+ public import OAI.Analysis.IncompressibleFlow.VolumePreserving.Torus
+ public import OAI.Analysis.Fourier.RectangularTorus.Integral
+ public import OAI.Analysis.VectorCalculus.Complex
+--- a/lean/OAI/Analysis/IncompressibleFlow/Vorticity/Chamber/Energy/RealBudget.lean
++++ b/lean/OAI/Analysis/IncompressibleFlow/Vorticity/Chamber/Energy/RealBudget.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.FDeriv.Extend
++import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+ public import OAI.Analysis.IncompressibleFlow.Vorticity.Chamber.Energy.RealEngine
+ public import OAI.Analysis.IncompressibleFlow.Vorticity.Equations
+ public import OAI.Analysis.PotentialTheory.BiotSavart.Periodic
+--- a/lean/OAI/Analysis/IncompressibleFlow/Vorticity/History.lean
++++ b/lean/OAI/Analysis/IncompressibleFlow/Vorticity/History.lean
+@@ -1,5 +1,10 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.Analysis.MeanInequalitiesPow
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
++public import Mathlib.MeasureTheory.Group.LIntegral
+ public import Mathlib.Analysis.Normed.Lp.lpSpace
+ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
+ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+--- a/lean/OAI/Analysis/MaximumPrinciple/Scalar.lean
++++ b/lean/OAI/Analysis/MaximumPrinciple/Scalar.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Analysis.Calculus.ContDiff.WithLp
++public import Mathlib.Analysis.Calculus.FDeriv.WithLp
+ public import OAI.Analysis.Calculus.JointSpatial.Calculus
+ public import OAI.Analysis.VectorCalculus.Identities
+ public import Mathlib.Analysis.InnerProductSpace.Calculus
+--- a/lean/OAI/Analysis/MetricEntropy/Volumetric.lean
++++ b/lean/OAI/Analysis/MetricEntropy/Volumetric.lean
+@@ -1,5 +1,31 @@
+ module
+ 
++public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.InfiniteSum.Module
++public import Mathlib.Topology.Algebra.Module.Equiv
++import Mathlib.Algebra.Group.Pointwise.Set.Card
++import Mathlib.Data.Int.SuccPred
++import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
++import Mathlib.MeasureTheory.Group.LIntegral
+ public import Mathlib.Analysis.Normed.Module.FiniteDimension
+ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+ 
+--- a/lean/OAI/Analysis/MomentProblem/WeightedInterval.lean
++++ b/lean/OAI/Analysis/MomentProblem/WeightedInterval.lean
+@@ -1,5 +1,33 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.Analysis.Calculus.Deriv.AffineMap
++public import Mathlib.Analysis.Calculus.Deriv.Inv
++public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.Choose.Cast
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.LinearAlgebra.Dual.Lemmas
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+ 
+--- a/lean/OAI/Analysis/NormEstimates/Absorption.lean
++++ b/lean/OAI/Analysis/NormEstimates/Absorption.lean
+@@ -1,5 +1,12 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
+ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+ 
+ /-!
+--- a/lean/OAI/Analysis/NormEstimates/ProductBound/FiniteProduct.lean
++++ b/lean/OAI/Analysis/NormEstimates/ProductBound/FiniteProduct.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.Data.SProd
+ public import Mathlib.Algebra.Order.GroupWithZero.Basic
+ 
+ /-! # Products bounded by one -/
+--- a/lean/OAI/Analysis/NormEstimates/ScopedInstances.lean
++++ b/lean/OAI/Analysis/NormEstimates/ScopedInstances.lean
+@@ -1,5 +1,25 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Analysis.Complex.Basic
+ public import Mathlib.Analysis.Normed.Operator.NormedSpace
+ 
+--- a/lean/OAI/Analysis/NormEstimates/Triangle.lean
++++ b/lean/OAI/Analysis/NormEstimates/Triangle.lean
+@@ -1,5 +1,26 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Tactic.NoncommRing
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Analysis.Normed.Operator.Bilinear
+ 
+ /-! # Norm bound helpers
+--- a/lean/OAI/Analysis/ODE/CompleteFlow/Basic.lean
++++ b/lean/OAI/Analysis/ODE/CompleteFlow/Basic.lean
+@@ -1,5 +1,15 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Analysis.Calculus.FDeriv.Extend
++public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++public import Mathlib.Analysis.ODE.Gronwall
++public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
++public import Mathlib.Analysis.SpecialFunctions.Sqrt
++public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
++public import Mathlib.Topology.Algebra.Order.Floor
+ public import OAI.Analysis.ODE.CompleteFlow.Definition
+ public import OAI.Analysis.Calculus.JointSpatial.TimeDependence
+ public import Mathlib.Analysis.ODE.ExistUnique
+--- a/lean/OAI/Analysis/PotentialTheory/BiotSavart/KernelProof/ProofBase.lean
++++ b/lean/OAI/Analysis/PotentialTheory/BiotSavart/KernelProof/ProofBase.lean
+@@ -1,5 +1,14 @@
+ module
+ 
++public import Mathlib.Algebra.Order.Field.Pointwise
++public import Mathlib.Analysis.Calculus.Deriv.Prod
++public import Mathlib.Analysis.Calculus.FDeriv.Extend
++public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++public import Mathlib.Analysis.SpecialFunctions.Sqrt
++public import Mathlib.LinearAlgebra.Dual.Lemmas
++public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+ public import OAI.Analysis.PotentialTheory.BiotSavart.Riesz
+ public import OAI.Analysis.Calculus.JetBounds.Derivative
+ public import Mathlib.MeasureTheory.Constructions.HaarToSphere
+--- a/lean/OAI/Analysis/PotentialTheory/BiotSavart/KernelProof/ProofNewtonJets.lean
++++ b/lean/OAI/Analysis/PotentialTheory/BiotSavart/KernelProof/ProofNewtonJets.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.SpecialFunctions.PolarCoord
++import Mathlib.MeasureTheory.Integral.Asymptotics
+ import OAI.Analysis.NormEstimates.ProductBound.FiniteProduct
+ public import OAI.Analysis.PotentialTheory.BiotSavart.Newton
+ public import OAI.Analysis.PotentialTheory.BiotSavart.KernelProof.ProofBase
+--- a/lean/OAI/Analysis/PotentialTheory/BiotSavart/NewtonianKernel.lean
++++ b/lean/OAI/Analysis/PotentialTheory/BiotSavart/NewtonianKernel.lean
+@@ -1,5 +1,11 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.Analysis.Calculus.Deriv.AffineMap
++public import Mathlib.Analysis.Calculus.Deriv.Inv
++public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
++public import Mathlib.Data.Nat.Choose.Cast
+ public import OAI.Analysis.VectorCalculus.Definition
+ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+--- a/lean/OAI/Analysis/PotentialTheory/BiotSavart/Newton.lean
++++ b/lean/OAI/Analysis/PotentialTheory/BiotSavart/Newton.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.LinearAlgebra.Dual.Lemmas
+ public import OAI.Analysis.PotentialTheory.BiotSavart.Riesz
+ public import OAI.Analysis.VectorCalculus.DifferentialOperators
+ import OAI.Analysis.VectorCalculus.Identities
+--- a/lean/OAI/Analysis/PotentialTheory/BiotSavart/ProofBiot.lean
++++ b/lean/OAI/Analysis/PotentialTheory/BiotSavart/ProofBiot.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.MeasureTheory.Function.Holder
+ public import OAI.Analysis.PotentialTheory.BiotSavart.KernelProof.ProofConv
+ public import OAI.Analysis.PotentialTheory.BiotSavart.KernelProof.ProofNewtonJets
+ public import OAI.Analysis.VectorCalculus.Identities
+--- a/lean/OAI/Analysis/VectorCalculus/Adjugate.lean
++++ b/lean/OAI/Analysis/VectorCalculus/Adjugate.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.Deriv.Pow
+ public import OAI.Analysis.VectorCalculus.MatrixIdentities
+ public import Mathlib.Analysis.Calculus.ContDiff.Operations
+ public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+--- a/lean/OAI/Analysis/VectorCalculus/CoordinateDirections.lean
++++ b/lean/OAI/Analysis/VectorCalculus/CoordinateDirections.lean
+@@ -1,5 +1,27 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Analysis.Calculus.FDeriv.Basic
+ public import Mathlib.Analysis.InnerProductSpace.PiL2
+ 
+--- a/lean/OAI/Analysis/VectorCalculus/DifferentialOperators.lean
++++ b/lean/OAI/Analysis/VectorCalculus/DifferentialOperators.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.ContDiff.WithLp
++import Mathlib.Analysis.Calculus.FDeriv.WithLp
+ public import OAI.Analysis.VectorCalculus.PartialDerivatives
+ public import OAI.Analysis.VectorCalculus.MatrixIdentities
+ import OAI.Analysis.NormEstimates.Triangle
+--- a/lean/OAI/Analysis/VectorCalculus/DistributionalDivergence.lean
++++ b/lean/OAI/Analysis/VectorCalculus/DistributionalDivergence.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.VectorCalculus.Definition
+ public import Mathlib.Analysis.Calculus.ContDiff.Defs
+ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+--- a/lean/OAI/Analysis/VectorCalculus/Energy.lean
++++ b/lean/OAI/Analysis/VectorCalculus/Energy.lean
+@@ -1,5 +1,18 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.ContDiff.WithLp
++import Mathlib.Analysis.Calculus.Deriv.Pi
++import Mathlib.Analysis.Calculus.Deriv.Prod
++import Mathlib.Analysis.Calculus.FDeriv.Extend
++import Mathlib.Analysis.Calculus.FDeriv.Pi
++import Mathlib.Analysis.Calculus.FDeriv.WithLp
++import Mathlib.Analysis.InnerProductSpace.NormPow
++import Mathlib.Analysis.SpecialFunctions.Log.Deriv
++import Mathlib.Data.Finset.Grade
++import Mathlib.Data.Finset.Interval
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
++import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+ public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+ public import OAI.Analysis.VectorCalculus.IntegrationByParts
+ public import OAI.Analysis.VectorCalculus.Identities
+--- a/lean/OAI/Analysis/VectorCalculus/FrechetDerivative.lean
++++ b/lean/OAI/Analysis/VectorCalculus/FrechetDerivative.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
++public import Mathlib.Analysis.Calculus.Deriv.AffineMap
++public import Mathlib.Analysis.Calculus.Deriv.Pow
+ public import Mathlib.Analysis.Calculus.ContDiff.Operations
+ public import OAI.Analysis.NormEstimates.ScopedInstances
+ public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+--- a/lean/OAI/Analysis/VectorCalculus/IntegrationByParts.lean
++++ b/lean/OAI/Analysis/VectorCalculus/IntegrationByParts.lean
+@@ -1,5 +1,13 @@
+ module
+ 
++import Mathlib.Algebra.Algebra.TransferInstance
++import Mathlib.Analysis.Calculus.Deriv.Prod
++import Mathlib.Analysis.Calculus.FDeriv.Extend
++import Mathlib.Analysis.SpecialFunctions.Log.Deriv
++import Mathlib.Data.Nat.Choose.Cast
++import Mathlib.LinearAlgebra.Dual.Lemmas
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+ public import OAI.Analysis.VectorCalculus.DifferentialOperators
+ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+--- a/lean/OAI/Analysis/VectorCalculus/Intrinsic.lean
++++ b/lean/OAI/Analysis/VectorCalculus/Intrinsic.lean
+@@ -1,5 +1,14 @@
+ module
+ 
++public import Mathlib.Algebra.Order.Ring.Star
++public import Mathlib.Analysis.Calculus.ContDiff.WithLp
++public import Mathlib.Analysis.Calculus.FDeriv.WithLp
++public import Mathlib.Analysis.InnerProductSpace.Calculus
++public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
++public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
++public import Mathlib.LinearAlgebra.Charpoly.BaseChange
++public import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
++public import Mathlib.Topology.Semicontinuity.Hemicontinuity
+ public import OAI.Analysis.VectorCalculus.Identities
+ public import Mathlib.Analysis.InnerProductSpace.Laplacian
+ public import Mathlib.Analysis.Calculus.Gradient.Basic
+--- a/lean/OAI/Analysis/VectorCalculus/PlanarTurns.lean
++++ b/lean/OAI/Analysis/VectorCalculus/PlanarTurns.lean
+@@ -1,5 +1,9 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Analysis.Calculus.Deriv.AffineMap
++public import Mathlib.Analysis.Calculus.Deriv.Pow
++public import Mathlib.Data.Nat.Choose.Cast
+ public import OAI.Analysis.VectorCalculus.Basic
+ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+ public import OAI.Analysis.VectorCalculus.CyclicSums
+--- a/lean/OAI/Analysis/VectorCalculus/RayIntegrals.lean
++++ b/lean/OAI/Analysis/VectorCalculus/RayIntegrals.lean
+@@ -1,5 +1,27 @@
+ module
+ 
++public import Mathlib.Analysis.Analytic.Within
++public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Analysis.Calculus.Deriv.Mul
+ 
+ /-! # Derivative of a line -/
+--- a/lean/OAI/Analysis/VectorCalculus/ScopedInstances.lean
++++ b/lean/OAI/Analysis/VectorCalculus/ScopedInstances.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
+ public import OAI.Analysis.VectorCalculus.Definition
+ public import OAI.Analysis.NormEstimates.ScopedInstances
+ public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+--- a/lean/OAI/Analysis/VectorCalculus/Solenoidal.lean
++++ b/lean/OAI/Analysis/VectorCalculus/Solenoidal.lean
+@@ -1,5 +1,26 @@
+ module
+ 
++public import Mathlib.LinearAlgebra.Dual.Lemmas
++public import Mathlib.MeasureTheory.Function.Holder
++public import Mathlib.MeasureTheory.Group.Integral
++public import Mathlib.MeasureTheory.Integral.Prod
++import Mathlib.Algebra.Algebra.TransferInstance
++import Mathlib.Analysis.Calculus.ContDiff.WithLp
++import Mathlib.Analysis.Calculus.Deriv.Inv
++import Mathlib.Analysis.Calculus.FDeriv.WithLp
++import Mathlib.Analysis.Calculus.ParametricIntegral
++import Mathlib.Analysis.Calculus.SmoothSeries
++import Mathlib.Analysis.InnerProductSpace.EuclideanDist
++import Mathlib.Analysis.SpecialFunctions.PolynomialExp
++import Mathlib.Data.Nat.Choose.Cast
++import Mathlib.Data.Set.Pointwise.Support
++import Mathlib.Geometry.Manifold.Algebra.Structures
++import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
++import Mathlib.Topology.EMetricSpace.Paracompact
++import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
++import Mathlib.Topology.ShrinkingLemma
+ public import OAI.Analysis.VectorCalculus.DistributionalDivergence
+ public import OAI.Analysis.VectorCalculus.PartialDerivatives
+ public import Mathlib.Analysis.Convolution
+--- a/lean/OAI/Analysis/VectorCalculus/Volume.lean
++++ b/lean/OAI/Analysis/VectorCalculus/Volume.lean
+@@ -1,5 +1,20 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.Algebra.Order.Field.Pointwise
++public import Mathlib.Analysis.Calculus.Deriv.Prod
++public import Mathlib.Analysis.Calculus.FDeriv.Extend
++public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++public import Mathlib.Analysis.SpecialFunctions.PolarCoord
++public import Mathlib.Analysis.SpecialFunctions.Sqrt
++public import Mathlib.Data.Nat.Choose.Cast
++public import Mathlib.LinearAlgebra.Dual.Lemmas
++public import Mathlib.MeasureTheory.Constructions.HaarToSphere
++public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
++public import Mathlib.MeasureTheory.Integral.Asymptotics
+ public import OAI.Analysis.VectorCalculus.Definition
+ public import Mathlib.MeasureTheory.Integral.Bochner.Set
+ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+--- a/lean/OAI/Analysis/Volterra/Duhamel.lean
++++ b/lean/OAI/Analysis/Volterra/Duhamel.lean
+@@ -1,4 +1,14 @@
+ module
++import Mathlib.Algebra.Algebra.TransferInstance
++import Mathlib.Analysis.Calculus.Deriv.Prod
++import Mathlib.Analysis.Calculus.FDeriv.Extend
++import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
++import Mathlib.Analysis.SpecialFunctions.Sqrt
++import Mathlib.Data.Nat.Choose.Cast
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+ public import OAI.Analysis.Volterra.Equation
+ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+ 
+--- a/lean/OAI/Analysis/Volterra/Equation.lean
++++ b/lean/OAI/Analysis/Volterra/Equation.lean
+@@ -1,4 +1,7 @@
+ module
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.LinearAlgebra.Dual.Lemmas
+ public import OAI.Analysis.NormEstimates.ScopedInstances
+ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+--- a/lean/OAI/Analysis/Volterra/Picard.lean
++++ b/lean/OAI/Analysis/Volterra/Picard.lean
+@@ -1,4 +1,14 @@
+ module
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Analysis.Calculus.Deriv.Prod
++public import Mathlib.Analysis.Calculus.FDeriv.Extend
++public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++public import Mathlib.Analysis.SpecialFunctions.Sqrt
++public import Mathlib.Data.Nat.Choose.Cast
++public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
++public import Mathlib.MeasureTheory.Integral.Asymptotics
+ public import OAI.Analysis.Volterra.Duhamel
+ public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+ import OAI.Analysis.Analytic.BanachSpace.Holo.HolomorphicFamilies
+--- a/lean/OAI/Analysis/Volterra/PowerWeights.lean
++++ b/lean/OAI/Analysis/Volterra/PowerWeights.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++import Mathlib.Algebra.Algebra.TransferInstance
++import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++import Mathlib.Data.Nat.Choose.Cast
+ public import OAI.Analysis.Volterra.Equation
+ public import Mathlib.Topology.ContinuousMap.Compact
+ import OAI.Analysis.Volterra.Duhamel
+--- a/lean/OAI/LinearAlgebra/CrossProduct/Adjugate.lean
++++ b/lean/OAI/LinearAlgebra/CrossProduct/Adjugate.lean
+@@ -1,5 +1,22 @@
+ module
+ 
++public import Mathlib.Algebra.Polynomial.Monomial
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
+ public import Mathlib.LinearAlgebra.CrossProduct
+ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+ public import Mathlib.LinearAlgebra.Matrix.Trace
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/BoundedMild/HeatTesting.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/BoundedMild/HeatTesting.lean
+@@ -37,7 +37,7 @@
+     (Lp.coeFn_zero ..).symm
+   let y := ∫ x in s, f x
+   have mem : MemLp (s.indicator (fun _ => y)) 1 volume :=
+-    memLp_indicator_const _ hs y (Or.inr fin.ne)
++    memLp_indicator_const _ hs.nullMeasurableSet y (Or.inr fin.ne)
+   apply inner_self_eq_zero (𝕜 := ℝ) |>.mp
+   change innerSL ℝ y (∫ x in s, f x) = 0
+   rw [← (innerSL ℝ y).integral_comp_comm (hi s hs fin), ← integral_indicator hs,
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/ClassicalBreakdown/Equation.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/ClassicalBreakdown/Equation.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.VectorCalculus.ScopedInstances
+ public import Mathlib.Analysis.Calculus.ContDiff.Defs
+ public import Mathlib.Analysis.Calculus.Deriv.Basic
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/BufferedCylinder/Seam/Rectangle/SeamPrimitive.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/BufferedCylinder/Seam/Rectangle/SeamPrimitive.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.FDeriv.Pi
+ public import OAI.Analysis.AsymptoticField.VectorIdentities
+ public import OAI.Analysis.AsymptoticField.Param
+ public import OAI.Analysis.AsymptoticField.Step
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/ConvergentFamilies.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/ConvergentFamilies.lean
+@@ -1,5 +1,27 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Subgroup.Finite
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.InfiniteSum.GroupCompletion
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Analysis.CStarAlgebra.Basic
+ public import Mathlib.Analysis.Normed.Group.Ultra
+ public import Mathlib.Analysis.Normed.Operator.Basic
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/FldBasic.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/FldBasic.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.FDeriv.Comp
+ public import OAI.MathematicalPhysics.NavierStokes.HarmonicTransfer.TrigonometricField
+ public import OAI.Analysis.AsymptoticField.DirectionalJets
+ import Mathlib.Analysis.Calculus.FDeriv.Prod
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/FldIntegral.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/FldIntegral.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.MathematicalPhysics.NavierStokes.HarmonicTransfer.FldBasic
+ public import OAI.Analysis.AsymptoticField.Integral
+ import Mathlib.Analysis.Calculus.Deriv.Add
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/FoldingLayer/Wave/Axial/Climb.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/FoldingLayer/Wave/Axial/Climb.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.LinearAlgebra.TensorProduct.Prod
+ import OAI.Analysis.NormEstimates.ProductBound.FiniteProduct
+ public import OAI.Analysis.Calculus.Gevrey.Calculus
+ public import OAI.Analysis.Calculus.JetBounds.Special
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/GratingSpectrum/ChangingFourierFrequencyToSpeed.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/GratingSpectrum/ChangingFourierFrequencyToSpeed.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.Deriv.Mul
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.FourierTransform.Inversion
+ import OAI.Analysis.AsymptoticField.Offset
+ import OAI.Analysis.AsymptoticField.Integral
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/HamiltonJacobi/Factory/Service.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/HamiltonJacobi/Factory/Service.lean
+@@ -273,7 +273,7 @@
+ /-- Recall is exact: for these velocities, the shift is pinned by
+ comparison to the bed. This point is important because we need
+ analytic dependence in terms of the velocity, not just the post! -/
+-theorem recall {δ} (hc : Charted v) (h : Material v δ)
++theorem «recall» {δ} (hc : Charted v) (h : Material v δ)
+     (hs : VSilent (δ - axial (AxisymmetricTransport.shift b i)))
+     (hg : Material (axial (AxisymmetricTransport.u b i)) (axial (AxisymmetricTransport.shift b i))) :
+     shift b i v = δ := by
+@@ -289,7 +289,7 @@
+     (d : Targets p b i) (hC : C ≤ loud) :
+     Mounted b i (actual b i o p w).v w.width := by
+   have n := h.bump.toNice
+-  have e := recall n.charted n.material h.early.shift (AxisymmetricTransport.shift_material b i)
++  have e := «recall» n.charted n.material h.early.shift (AxisymmetricTransport.shift_material b i)
+   have g := (n.vm.sub bed_vel_macro).good h.early.vel
+   exact
+     { vm := n.vm
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Leibniz.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Leibniz.lean
+@@ -1,5 +1,18 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
+ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+ public import Mathlib.Algebra.Algebra.Defs
+ public import Mathlib.Algebra.CharZero.Defs
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Meridian/Avg/MomentsForOscillatoryStrain.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Meridian/Avg/MomentsForOscillatoryStrain.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.LinearAlgebra.Dual.Lemmas
+ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+ public import OAI.MathematicalPhysics.NavierStokes.HarmonicTransfer.Meridian.Avg.FilteredAlgebraForAveraging
+ public import OAI.Analysis.AsymptoticField.StandardScale.Elem
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Meridian/Disk/Escape.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Meridian/Disk/Escape.lean
+@@ -1,5 +1,29 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.Module.Equiv
++import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
++import Mathlib.AlgebraicTopology.FundamentalGroupoid.PUnit
++import Mathlib.Analysis.Convex.PathConnected
++import Mathlib.Data.Opposite
+ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+ import Mathlib.Analysis.Convex.Contractible
+ import Mathlib.Analysis.LocallyConvex.WithSeminorms
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Meridian/PlaneCoordinatesAndAreaCalculus.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Meridian/PlaneCoordinatesAndAreaCalculus.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Analysis.Analytic.Within
++public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.Representatives
+ public import OAI.Analysis.AsymptoticField.Integer
+ public import OAI.Analysis.AsymptoticField.Point
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Meridian/WeightedPolynomials.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Meridian/WeightedPolynomials.lean
+@@ -1,5 +1,28 @@
+ module
+ 
++public import Mathlib.Algebra.Polynomial.Monomial
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
++public import Mathlib.RingTheory.Localization.FractionRing
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Analysis.Calculus.Deriv.Mul
+ public import Mathlib.Analysis.Calculus.Deriv.Add
+ public import Mathlib.LinearAlgebra.Vandermonde
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Meridian/ZonalPotentialAndStream.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Meridian/ZonalPotentialAndStream.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Analysis.Calculus.Deriv.AffineMap
++public import Mathlib.Data.Nat.Choose.Cast
+ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+ import Mathlib.Analysis.Calculus.Deriv.MeanValue
+ public import Mathlib.Algebra.BigOperators.Field
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Side.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Side.lean
+@@ -1,5 +1,10 @@
+ module
+ 
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
+ public import Mathlib.Tactic.DeriveFintype
+ 
+ /-!
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Symbols.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Symbols.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.Deriv.Pow
+ public import OAI.MathematicalPhysics.NavierStokes.HarmonicTransfer.MovingLoop.Sheet
+ import OAI.Analysis.AsymptoticField.ElemJet
+ import Mathlib.Analysis.Calculus.LineDeriv.Basic
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/TrigonometricField.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/TrigonometricField.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.Topology.Algebra.InfiniteSum.GroupCompletion
+ public import OAI.MathematicalPhysics.NavierStokes.HarmonicTransfer.Cache
+ public import OAI.Analysis.AsymptoticField.Taylor
+ import OAI.Analysis.AsymptoticField.Representatives
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Wall/Inertia/Column.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/HarmonicTransfer/Wall/Inertia/Column.lean
+@@ -1,5 +1,10 @@
+ module
+ 
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++import Mathlib.Data.Bracket
++import Mathlib.Data.SProd
+ public import Mathlib.Algebra.Ring.Hom.Defs
+ import Mathlib.Tactic.LinearCombination
+ 
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/Millennium/Formulation.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/Millennium/Formulation.lean
+@@ -15,6 +15,29 @@
+ -/
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.RingTheory.TensorProduct.Finite
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Analysis.Calculus.Gradient.Basic
+ public import Mathlib.Analysis.InnerProductSpace.Laplacian
+ public import Mathlib.Analysis.InnerProductSpace.PiL2
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/ChamberPackets/BasicCalculusOfQCBounds.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/ChamberPackets/BasicCalculusOfQCBounds.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
+ public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.ChamberPackets.Definition
+ public import OAI.Analysis.Calculus.JetBounds.HolderComposition
+ public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/ChamberPackets/Entry/EntrySpectrum.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/ChamberPackets/Entry/EntrySpectrum.lean
+@@ -1,5 +1,13 @@
+ module
+ 
++import Mathlib.Algebra.BigOperators.Group.Finset.Gaps
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
++import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
++import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
++import Mathlib.MeasureTheory.Integral.IntervalIntegral.Slope
++import Mathlib.Order.Monotone.Extension
++import Mathlib.Order.SuccPred.IntervalSucc
+ import OAI.Analysis.NormEstimates.ProductBound.FiniteProduct
+ public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.ChamberPackets.Entry.Tiles
+ import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.JetsInLabelAndGraphCoordinates
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/ChamberPackets/Setup.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/ChamberPackets/Setup.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.LinearAlgebra.Dual.Lemmas
+ public import OAI.Analysis.AsymptoticField.Sequence
+ public import OAI.Analysis.AsymptoticField.SeparatedParameters.Definition
+ public import OAI.Analysis.Calculus.RightDerivative.Definition
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/FinalInsertion/ExteriorHaze.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/FinalInsertion/ExteriorHaze.lean
+@@ -205,13 +205,13 @@
+     Basin.wind t y = beam vel (t, y) + beam Scrip.gold.1.v (t, y) := by
+   have hour := (world true).timing.hours (veil_sub ht)
+   have band : t ∈ (LaunchDepth.Track.suffixBand t2) nodeV := subset_thicken (Real.exp_pos _) (dawn ht)
+-  have recall := Gallery.Recalled.late ⟨hour,
++  have «recall» := Gallery.Recalled.late ⟨hour,
+     Routes.routes₂.suffix_anti GridOK.fv.le GridOK.v.lt.le band⟩
+   have shown : t ∈ span :=
+     ⟨hour, by rw [Routes.routes₂.path GridOK.v.lt.le]; exact Or.inr band⟩
+   have patch : t ∈ VV.route.patch 0 nodeV :=
+     SupplementaryPaths.Roll.mem_patch (VV.route.station.symm ▸ shown) band
+-  rw [← recall, Footage.forecast, (Archive.plays Footage.shows).source_patch _ le_rfl _ patch,
++  rw [← «recall», Footage.forecast, (Archive.plays Footage.shows).source_patch _ le_rfl _ patch,
+     Picture.piece, ite_eq_right (lt_irrefl _),
+     SupplementaryPaths.lighting₂.full_suffix GridOK.timed₂ GridOK.v.pos GridOK.v.lt.le band, one_smul]
+   have stage := Showtime.pass ⟨Success.here, _, Success.closed⟩
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/FinalInsertion/Gallery/Lamp.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/FinalInsertion/Gallery/Lamp.lean
+@@ -270,7 +270,7 @@
+ end
+ 
+ open ReturnCalibration in
+-theorem recall : WStep (HarmonicTransfer.FarApart GridOK Routes Footage Playing StageSet Review Sight)
++theorem «recall» : WStep (HarmonicTransfer.FarApart GridOK Routes Footage Playing StageSet Review Sight)
+     (: Recalled) := by
+   filter_upwards
+   intros
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Modes/RealProbeHarmonics.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Modes/RealProbeHarmonics.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.Analysis.AsymptoticField.Periodic
+ public import Mathlib.Analysis.Normed.Operator.Mul
+ import OAI.Analysis.AsymptoticField.Scalar
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Moments/MomentsFrame.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Moments/MomentsFrame.lean
+@@ -1,5 +1,9 @@
+ module
+ 
++import Mathlib.Algebra.Module.Card
++import Mathlib.Analysis.Calculus.ContDiff.WithLp
++import Mathlib.Analysis.Calculus.FDeriv.WithLp
++import Mathlib.SetTheory.Cardinal.CountableCover
+ public import OAI.Analysis.Harmonic.SolidHarmonic.Frame
+ public import OAI.Analysis.Harmonic.SolidHarmonic.NearlyInternalCalculus
+ public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Moments.MomentAPI
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/NonlinearStack/Stock.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/NonlinearStack/Stock.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
+ public import OAI.Analysis.AsymptoticField.GaugeSpace.DifferentialLayer.StackedCells
+ public import OAI.Analysis.AsymptoticField.AnalyticDisc.RestrictedRegularity
+ public import Mathlib.Analysis.Matrix.Normed
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/PressureLaw/Scatter/CubeProof/Scalar.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/PressureLaw/Scatter/CubeProof/Scalar.lean
+@@ -1,5 +1,26 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.Finsupp.Antidiagonal
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++import Mathlib.Data.FunLike.Group
++import Mathlib.Data.FunLike.Module
++import Mathlib.Data.FunLike.Ring
++import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+ public import Mathlib.RingTheory.Nakayama
+ public import Mathlib.Analysis.Real.Sqrt
+ public import Mathlib.Algebra.Polynomial.Roots
+@@ -54,7 +75,7 @@
+ 
+ namespace Relations
+ 
+-variable [IsAddTorsionFree A] {L : ℕ → ℕ → ℕ → A} (h : Relations L)
++variable [HasUniqueDiv A] {L : ℕ → ℕ → ℕ → A} (h : Relations L)
+ include h
+ 
+ -- xyz times a square: three independent relations
+@@ -99,7 +120,7 @@
+   have := h.three a 3 c (by omega)
+   grind only
+ 
+-omit [IsAddTorsionFree A] in
++omit [HasUniqueDiv A] in
+ lemma flip : Relations (fun b a c => L a b c) := by
+   constructor <;> intro b a c d <;> have d' : a + b + c = 3 := by omega
+   · have := h.even a b c d'; grind only
+@@ -186,7 +207,7 @@
+   exact mul_mem_mul hu hv
+ 
+ lemma torsionFree {B : Type*} [CommRing B] (f : ℚ →+* B)
+-    (A : Type*) [AddCommGroup A] [Module B A] : IsAddTorsionFree A where
++    (A : Type*) [AddCommGroup A] [Module B A] : HasUniqueDiv A where
+   nsmul_right_injective n hn _ _ h := by
+     have u : IsUnit (n : B) := by
+       simpa only [map_natCast] using
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/PressureLaw/Spool/RouterAndNodalStability.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/PressureLaw/Spool/RouterAndNodalStability.lean
+@@ -442,7 +442,7 @@
+   momentum : ∃ err, Tab ((plain 4).box b) err (cost 674.3 * e) ∧ b.Holds v.R err ∧
+     ∀ p ∈ b.slab span,
+       dot z₀ p + g.Av p *ᵥ z₀ p = g.force (g.vo Ω s.Q z₀) (F.stress m) p + err p
+-  recall : ∀ z, Tab ((plain 4).box b) (z - F.spool m) (cost 674.4 * e) →
++  «recall» : ∀ z, Tab ((plain 4).box b) (z - F.spool m) (cost 674.4 * e) →
+     ∀ i, ∃ d, Tab ((plain 4).spatial Ω) d (cost 674.5 * e) ∧ Inside Ω r.pen d ∧
+       ∀ f, RegularOn f Ω →
+         (g.shot (time i)).pairs Ω f (m i - beta c i - d) =
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/PressureLaw/Spool/RoutingStep.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/PressureLaw/Spool/RoutingStep.lean
+@@ -295,7 +295,7 @@
+   (hear j).path.turn.run (g.shot (time j.1)) Ω (input y z j)
+ 
+ /-- Exact memory response, less the external signal. -/
+-def recall (z) := back z (echo z)
++def «recall» (z) := back z (echo z)
+ 
+ lemma natural_watch [Projection] : Natural b start (fun W => g.watch W y) := by
+   refine ⟨vie.duct_watch_left board response_reg, board, start_mem, fun _ _ e => ?_⟩
+@@ -372,7 +372,7 @@
+   exact t.mono (by trop [run.nonneg])
+ 
+ theorem recall_error [Projection] (h : Nearby z) (i) :
+-    Tab (space 4) (memory i - beta c i - recall z i) (cost 674.5 * e) := by
++    Tab (space 4) (memory i - beta c i - «recall» z i) (cost 674.5 * e) := by
+   have back_err := Tab.total op
+     (((reverse_store.sub (echo_store h.reg)).smul fabric.hear.source.store).pull
+       ((Change.const i).prod Change.id))
+@@ -386,7 +386,7 @@
+       ((Change.const i).prod Change.id)).varies hx
+     have g := (((echo_store h.reg).smul fabric.hear.source.store).pull
+       ((Change.const i).prod Change.id)).varies hx
+-    dsimp [memory, back, recall]
++    dsimp [memory, back, «recall»]
+     rw [add_sub_cancel_left, add_sub_add_comm, ← total_sub f g]
+     simp only [sub_smul]
+     congr 1
+@@ -397,7 +397,7 @@
+ end Nearby
+ 
+ omit [HarmonicTransfer.FarApart] in
+-lemma recall_inside (z i) : Inside Ω r.pen (memory i - beta c i - recall z i) := by
++lemma recall_inside (z i) : Inside Ω r.pen (memory i - beta c i - «recall» z i) := by
+   rw [memory, Pi.add_apply, add_sub_cancel_left]
+   exact (back_inside _ _ _).sub (back_inside _ _ _)
+ 
+@@ -510,7 +510,7 @@
+   exact congrArg total (funext fun _ => (mul_add _ _ _).symm)
+ 
+ theorem pair (hz : RegularOn z b.dom) (i) (hf : RegularOn f Ω) :
+-    (pic i).pairs Ω f (recall z i) = F.charge i f y z := by
++    (pic i).pairs Ω f («recall» z i) = F.charge i f y z := by
+   have hs := fabric.hear.source.store
+   have he := echo_store hz
+   have hm := ((hs.dot3 (.const hf)).mul he).pull (fix_left i)
+@@ -519,7 +519,7 @@
+       rw [((fabric.hear.start _).mono (penR.trans venue.core)).zero_at hx hn]
+       simp
+   · intro x hx
+-    dsimp [recall, back]
++    dsimp [«recall», back]
+     rw [dotProduct_add,
+       dot_total (((he.smul hs).pull (fix_left i)).varies hx)]
+     refine congrArg (_ + ·) (congrArg total (funext fun j => ?_))
+@@ -571,7 +571,7 @@
+     change _ = g.force _ wanted p + _
+     simp only [Vie.force, Pi.sub_apply, Pi.add_apply, hw]
+     abel
+-  recall z hz i := by
++  «recall» z hz i := by
+     have h := nearby hz
+     refine ⟨_, h.recall_error i, recall_inside _ _, ?_⟩
+     intro f hf
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Principal/AngularCalculusInRealm.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Principal/AngularCalculusInRealm.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Principal.RealmsOfAngularSymbols
+ import OAI.Analysis.AsymptoticField.Param
+ import Mathlib.Analysis.Calculus.Deriv.Mul
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Principal/Criteria.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Principal/Criteria.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ import Mathlib.Analysis.Calculus.Deriv.Add
+ import Mathlib.Analysis.Calculus.Deriv.Mul
+ import Mathlib.Analysis.Calculus.Deriv.Comp
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Principal/EnergyOnSlot.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Principal/EnergyOnSlot.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ import Mathlib.Analysis.Calculus.Deriv.Star
+ import Mathlib.Analysis.Calculus.Deriv.Mul
+ import OAI.Analysis.AsymptoticField.Periodic
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Principal/RealmsOfAngularSymbols.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Principal/RealmsOfAngularSymbols.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.FDeriv.Comp
+ import Mathlib.Analysis.Calculus.Deriv.Comp
+ public import Mathlib.Algebra.Algebra.TransferInstance
+ public import OAI.Analysis.AsymptoticField.Integral
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Principal/Tube.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Principal/Tube.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ import Mathlib.Analysis.Calculus.Deriv.Add
+ import Mathlib.Analysis.Calculus.Deriv.Mul
+ import OAI.Analysis.NormEstimates.Absorption
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Quiet/Stencil.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/Quiet/Stencil.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++import Mathlib.Analysis.Convex.Deriv
++import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++import Mathlib.Analysis.SpecialFunctions.Sqrt
+ import OAI.Analysis.NormEstimates.ProductBound.FiniteProduct
+ public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Quiet.Quadrature
+ public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Quiet.AxialRotationGeometry
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/RankOneShear/Price.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/RankOneShear/Price.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.Order.Monotone.Odd
+ public import OAI.Analysis.AsymptoticField.MovingDomain.ArcContinuation
+ public import OAI.Analysis.AsymptoticField.MovingDomain.ArcProof.SpectralCutoff
+ public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.RankOneShear.Vector
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/SeedResponse/Line.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/SeedResponse/Line.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.ShearAmplifier.Basic
+ public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Stroke
+ public import OAI.Analysis.AsymptoticField.ComplexVector
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/SeedResponse/Record.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/SeedResponse/Record.lean
+@@ -64,7 +64,7 @@
+ def back (q : Venue I) : Lag :=
+   (d.correction q).z + (ShearAmplifier.gain * d.coeff q) • (d.plusRay q).z
+ 
+-def recall := d.lightLag w 1 d.back
++def «recall» := d.lightLag w 1 d.back
+ 
+ namespace Response
+ 
+@@ -97,7 +97,7 @@
+   have c : (d.correction q).coeff = 0 := h.correction.coeff_off q hq t ht y
+   simp [back, coeff, h.correction.z_off _ hq t ht, c, (h.off _ hq).2.2]
+ 
+-theorem recall : d.Clip 1 d.recall d.back := h.back_ink.clip (.one h.probe) h.back_off
++theorem «recall» : d.Clip 1 d.recall d.back := h.back_ink.clip (.one h.probe) h.back_off
+ 
+ theorem beat {z : d.Run} (l : z.Live) :
+     (d.film z.q).Beat w.start z.t z.y (d.back z.q)
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/SymbolAlgebra/A/OperatorCalculusOnBox.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/PressureFeedback/SymbolAlgebra/A/OperatorCalculusOnBox.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Analysis.Analytic.Within
++public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.SymbolAlgebra.Definition
+ public import OAI.Analysis.AsymptoticField.Param
+ public import Mathlib.Analysis.Calculus.Deriv.Comp
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/Restart/IV/Age/Clock/ExistenceInterval.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/Restart/IV/Age/Clock/ExistenceInterval.lean
+@@ -1,5 +1,11 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.SProd
++import Mathlib.Data.SetLike.Basic
+ public import Mathlib.Algebra.Order.Field.Basic
+ import Mathlib.Order.Interval.Set.Union
+ import Mathlib.Tactic.Linarith
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/BeaconRegistration/Continues.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/BeaconRegistration/Continues.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.ContDiff.WithLp
++import Mathlib.Analysis.Calculus.FDeriv.WithLp
+ public import OAI.MathematicalPhysics.NavierStokes.StableCascade.BeaconRegistration.Propagation
+ public import OAI.Analysis.Harmonic.SolidHarmonic.Theory
+ public import OAI.Analysis.Harmonic.SolidHarmonic.Gauge
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/CascadeTransport/Raw/CoefficientOperator.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/CascadeTransport/Raw/CoefficientOperator.lean
+@@ -1,5 +1,9 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.SmoothSeries
++public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
++public import Mathlib.Data.Set.Pointwise.Support
++public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+ public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PacketTravel.Cradle
+ public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PhysicalCascade.Stamp
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/DelayedFeedback/Recovery.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/DelayedFeedback/Recovery.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.Analysis.Convex.Cone.Extension
+ public import OAI.MathematicalPhysics.NavierStokes.StableCascade.DelayedFeedback.Clamped
+ import OAI.Analysis.AsymptoticField.Glue
+ import OAI.Analysis.AsymptoticField.Array
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/ExchangeMoments/Restart/AmbientLift.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/ExchangeMoments/Restart/AmbientLift.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.ContDiff.WithLp
++import Mathlib.Analysis.Calculus.FDeriv.WithLp
+ public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ExchangeMoments.Restart.Testing
+ public import OAI.Analysis.AsymptoticField.SmoothRepresentative.Lift
+ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/Labels.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/Labels.lean
+@@ -1,5 +1,12 @@
+ module
+ 
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.SProd
++public import Mathlib.Data.Set.Piecewise
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
+ public import Mathlib.Data.Fintype.BigOperators
+ public import Mathlib.Data.Fintype.Sum
+ public import Mathlib.Tactic.DeriveFintype
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/PhysicalRecovery/SpatialWeight.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/PhysicalRecovery/SpatialWeight.lean
+@@ -1,5 +1,14 @@
+ module
+ 
++import Mathlib.Algebra.Order.Field.Pointwise
++import Mathlib.Analysis.Calculus.Deriv.Prod
++import Mathlib.Analysis.Calculus.FDeriv.Extend
++import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
++import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++import Mathlib.Analysis.SpecialFunctions.Sqrt
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+ public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PhysicalRecoveryDefinition
+ import OAI.Analysis.AsymptoticField.Tropical.Trop.Tactic
+ import Mathlib.MeasureTheory.Constructions.HaarToSphere
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/RegularStages/SolvingStageSystems.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/RegularStages/SolvingStageSystems.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.FDeriv.Const
+ public import OAI.MathematicalPhysics.NavierStokes.StableCascade.RegularStages.Basic
+ import OAI.Analysis.AsymptoticField.Ultrametric
+ import Mathlib.Topology.MetricSpace.Contracting
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/ResponseInvariance/Proof.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/ResponseInvariance/Proof.lean
+@@ -1,5 +1,9 @@
+ module
+ 
++import Mathlib.Algebra.Algebra.TransferInstance
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
++import Mathlib.Data.Nat.Choose.Cast
+ public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ResponseInvarianceStatement
+ import OAI.Analysis.AsymptoticField.Entropy.Basic
+ import Mathlib.Algebra.Order.BigOperators.Expect
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/ShellMeasurement/Pocket.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/ShellMeasurement/Pocket.lean
+@@ -1,5 +1,9 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.SmoothSeries
++import Mathlib.Analysis.InnerProductSpace.EuclideanDist
++import Mathlib.Data.Set.Pointwise.Support
++import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LocalizedVorticity.Glass.ViscosityDetectorWithOneIngress
+ public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Capstan
+ public import OAI.Analysis.AsymptoticField.SeparatedParameters.Separated
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/ShellMeasurement/ViscositySensorReadings.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/ShellMeasurement/ViscositySensorReadings.lean
+@@ -1,5 +1,9 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.SmoothSeries
++import Mathlib.Analysis.InnerProductSpace.EuclideanDist
++import Mathlib.Data.Set.Pointwise.Support
++import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+ public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ShellMeasurement.Pocket
+ public import OAI.MathematicalPhysics.NavierStokes.StableCascade.CapsuleExposurePayload
+ public import OAI.MathematicalPhysics.NavierStokes.StableCascade.TraceAndProjections
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/SlotSolver.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/SlotSolver.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.Topology.ShrinkingLemma
+ public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Local
+ import OAI.Analysis.AsymptoticField.Ultrametric
+ import Mathlib.Analysis.Convex.PartitionOfUnity
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/Wire.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/StableCascade/Wire.lean
+@@ -1,5 +1,26 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Tactic.NoncommRing
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Analysis.Normed.Operator.Basic
+ 
+ /-!
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/Asymptotic/Wind/CircularChartInSharpNorm.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/Asymptotic/Wind/CircularChartInSharpNorm.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++import Mathlib.Analysis.Convex.Deriv
++import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++import Mathlib.Analysis.SpecialFunctions.Sqrt
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.Asymptotic.Wind.Ambient
+ import OAI.Analysis.AsymptoticField.ElemJet
+ import OAI.Analysis.AsymptoticField.MatrixCD
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/Asymptotic/Wind/Film.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/Asymptotic/Wind/Film.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Convex.Deriv
++import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.Asymptotic.Wind.Ambient
+ import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.Asymptotic.Wind.Upper.Entrance
+ import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexWinding.Flux.AdaptedFrameEstimates
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/CompactKernelsForParametrix.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/CompactKernelsForParametrix.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Analysis.Calculus.Deriv.Inv
++public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
+ public import OAI.Analysis.VectorCalculus.MatrixIdentities
+ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/FrozenKernel.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/FrozenKernel.lean
+@@ -1,5 +1,11 @@
+ module
+ 
++public import Mathlib.Algebra.MvPolynomial.PDeriv
++public import Mathlib.Analysis.Matrix.Hermitian
++public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
++public import Mathlib.LinearAlgebra.Charpoly.BaseChange
++public import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
++public import Mathlib.Topology.Semicontinuity.Hemicontinuity
+ public import Mathlib.MeasureTheory.Function.Jacobian
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.CompactKernelsForParametrix
+ public import OAI.Analysis.Calculus.JetBounds.Integral
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Layout/Tools.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Layout/Tools.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Analysis.Convex.Deriv
++public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
+ public import OAI.Analysis.IncompressibleFlow.VolumePreserving.Gevrey
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Layout.Cost
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexWinding.SingleBasic
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Phys/Analytic.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Phys/Analytic.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
++public import Mathlib.Topology.Order.ExtrClosure
++import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Phys.Engine
+ public import OAI.Analysis.IncompressibleFlow.Vorticity.Families
+ public import OAI.Analysis.Calculus.JetBounds.CompositionDifference
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Phys/Bleaching/ExteriorConeEstimate.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Phys/Bleaching/ExteriorConeEstimate.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++import Mathlib.Analysis.LocallyConvex.Barrelled
++import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
++import Mathlib.Analysis.Normed.Operator.Completeness
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Phys.PurifyLaw
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Lights
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Phys.Sonar
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Purify/PlotFilterEstimates.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Purify/PlotFilterEstimates.lean
+@@ -1,5 +1,21 @@
+ module
+ 
++import Mathlib.Algebra.MvPolynomial.PDeriv
++import Mathlib.Algebra.Order.Module.Basic
++import Mathlib.Analysis.Calculus.Deriv.Prod
++import Mathlib.Analysis.Calculus.FDeriv.Extend
++import Mathlib.Analysis.Complex.CauchyIntegral
++import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
++import Mathlib.Analysis.LocallyConvex.Barrelled
++import Mathlib.Analysis.Real.Cardinality
++import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++import Mathlib.Analysis.SpecialFunctions.PolarCoord
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
++import Mathlib.MeasureTheory.Integral.Asymptotics
++import Mathlib.MeasureTheory.Integral.PeakFunction
++import Mathlib.MeasureTheory.Integral.Pi
++import Mathlib.Topology.Algebra.Star.Real
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.LPStatement
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Basics
+ import OAI.Analysis.Calculus.JetBounds.Interpolation
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Purify/PM/PressureOnPanel.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Purify/PM/PressureOnPanel.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Purify.PM.Scene
+ public import OAI.Analysis.PotentialTheory.BiotSavart.Newton
+ public import OAI.Analysis.IncompressibleFlow.Vorticity.Basic
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Purify/Raw/Projection.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Purify/Raw/Projection.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.Order.Interval.Set.IsoIoo
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Purify.PacketAmplitudeRecordsAndPrices
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.LPStatement
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.CompactKernelsForParametrix
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Purify/Weave/Amplify.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Purify/Weave/Amplify.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Purify.Glass
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Purify.Weave.Vortex
+ import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Purify/Weave/GevreyEnvelopesInDesign.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Purify/Weave/GevreyEnvelopesInDesign.lean
+@@ -1,5 +1,9 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Analysis.Calculus.Deriv.AffineMap
++public import Mathlib.Analysis.Calculus.Deriv.Inv
++public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
+ public import OAI.Analysis.Calculus.JetBounds.Definition
+ public import OAI.Analysis.VectorCalculus.Matrix
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.TierBudgets
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Z/NonlocalEstimate.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LayerGeneration/Z/NonlocalEstimate.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Z.CompareLocal
+ public import OAI.Analysis.PotentialTheory.BiotSavart.Newton
+ import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Z.FarVelocityAndGraphAdmission
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LocalizedVorticity/Book/MatrixPacketOperations.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LocalizedVorticity/Book/MatrixPacketOperations.lean
+@@ -1,5 +1,25 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.Analysis.Complex.Basic
+ 
+ /-!
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LocalizedVorticity/Passive/Entropy.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LocalizedVorticity/Passive/Entropy.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.ContDiff.WithLp
++public import Mathlib.Analysis.Calculus.FDeriv.WithLp
+ public import OAI.Analysis.AsymptoticField.Growth
+ public import OAI.Analysis.AsymptoticField.Tropical.Trop.Tactic
+ public import OAI.Analysis.IncompressibleFlow.Vorticity.Equations
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LocalizedVorticity/Readout.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LocalizedVorticity/Readout.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.Analysis.Real.Cardinality
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LocalizedVorticity.Board.EstimatesAndOperations
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LocalizedVorticity.Extract
+ public import OAI.Analysis.Calculus.JetBounds.HolderOperator
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LocalizedVorticity/Transport/Feedback.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/LocalizedVorticity/Transport/Feedback.lean
+@@ -1,5 +1,10 @@
+ module
+ 
++import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
++import Mathlib.Analysis.Complex.RemovableSingularity
++import Mathlib.Analysis.Normed.Module.HahnBanach
++import Mathlib.LinearAlgebra.Complex.FiniteDimensional
++import Mathlib.Topology.Order.ExtrClosure
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LocalizedVorticity.Compose
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LocalizedVorticity.FluxVolterraEquation
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LocalizedVorticity.SDK.Tests
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/Pulse.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/Pulse.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Analysis.Calculus.Deriv.Inv
++public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
+ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+ public import OAI.Analysis.VectorCalculus.Definition
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/Quadratic/CompactlySupportedParametrixKernel.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/Quadratic/CompactlySupportedParametrixKernel.lean
+@@ -1,5 +1,9 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
++public import Mathlib.Data.Nat.Choose.Cast
++public import Mathlib.LinearAlgebra.Dual.Lemmas
+ public import Mathlib.Analysis.Calculus.ContDiff.WithLp
+ public import Mathlib.Analysis.SpecialFunctions.Sqrt
+ public import OAI.Analysis.VectorCalculus.ScopedInstances
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/Quadratic/LaplacianAndCurlIdentities.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/Quadratic/LaplacianAndCurlIdentities.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.ParametricIntegral
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.Quadratic.CompactlySupportedParametrixKernel
+ public import OAI.Analysis.Calculus.JetBounds.VectorCalculus
+ import Mathlib.Analysis.Calculus.ContDiff.Convolution
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/Score.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/Score.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++import Mathlib.MeasureTheory.Group.LIntegral
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.Pulse
+ public import OAI.Analysis.IncompressibleFlow.VolumePreserving.Bounds
+ import OAI.Analysis.VectorCalculus.DifferentialOperators
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/Split/Lead.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/Split/Lead.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.LinearAlgebra.Dual.Lemmas
+ public import OAI.Analysis.ODE.CompleteFlow.Definition
+ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+ import OAI.Analysis.Calculus.JetBounds.Integral
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexLayer/Chart/ThreadEquation.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexLayer/Chart/ThreadEquation.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Calculus.Deriv.Prod
++import Mathlib.Analysis.Calculus.FDeriv.Extend
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.ChartDefs
+ public import Mathlib.Analysis.Calculus.Deriv.Basic
+ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexLayer/Geometry.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexLayer/Geometry.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++import Mathlib.LinearAlgebra.Dual.Lemmas
++import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.Profiles
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.Frame
+ public import Mathlib.MeasureTheory.Integral.Bochner.Set
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexLayer/GraphOp/LeadingEquationAndCoefficientTests.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexLayer/GraphOp/LeadingEquationAndCoefficientTests.lean
+@@ -1,5 +1,6 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.FDeriv.Extend
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.Bands
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.Solver.ApproximateSolver
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.ChartTheory
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexLayer/Near/NearAccuracy.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexLayer/Near/NearAccuracy.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
++public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+ public import OAI.Analysis.Calculus.JointSpatial.DifferentiationUnderIntegral
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.Path
+ public import OAI.Analysis.PotentialTheory.BiotSavart.Newton
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexLayer/Scenario.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexLayer/Scenario.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib.Analysis.Calculus.Deriv.Prod
++public import Mathlib.Analysis.Calculus.FDeriv.Extend
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.Statement
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.JetsInLabelAndGraphCoordinates
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.Frame
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexLayer/Solver/FrozenGaussianKernel.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexLayer/Solver/FrozenGaussianKernel.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++public import Mathlib.Algebra.Algebra.TransferInstance
++public import Mathlib.Analysis.Calculus.Deriv.Inv
++public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.Solver.ApproximateSolver
+ public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexLayer/Spec/Gauge.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexLayer/Spec/Gauge.lean
+@@ -1,5 +1,8 @@
+ module
+ 
++import Mathlib.Analysis.Analytic.Within
++import Mathlib.Analysis.Calculus.Deriv.AffineMap
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+ public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+ public import OAI.Analysis.Calculus.RightDerivative.Definition
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.Spec.Weight
+--- a/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexWinding/TubeAmbient.lean
++++ b/lean/OAI/MathematicalPhysics/NavierStokes/VorticityPreparation/VortexWinding/TubeAmbient.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++import Mathlib.Analysis.Convex.Deriv
++import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
+ public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexWinding.SingleBasic
+ public import OAI.Analysis.IncompressibleFlow.AmbientExtension.Ambient.Extend
+ import Mathlib.Analysis.Real.Pi.Bounds
+--- a/lean/OAI/MeasureTheory/Integral/IntegralLpNorm.lean
++++ b/lean/OAI/MeasureTheory/Integral/IntegralLpNorm.lean
+@@ -1,5 +1,28 @@
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.ENat.SuccOrder
++public import Mathlib.Data.Fintype.Order
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.FunLike.Group
++public import Mathlib.Data.FunLike.IsApply
++public import Mathlib.Data.FunLike.Module
++public import Mathlib.Data.FunLike.Ring
++public import Mathlib.Data.Int.ConditionallyCompleteOrder
++public import Mathlib.Data.Int.LeastGreatest
++public import Mathlib.Data.Int.SuccPred
++public import Mathlib.Data.Multiset.OrderedMonoid
++public import Mathlib.Data.Nat.SuccPred
++public import Mathlib.Data.Prod.Lex
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
++public import Mathlib.Data.Sigma.Lex
++public import Mathlib.Data.Sum.Order
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+ 
+ /-!
+--- a/lean/OAI/Tactic/Cost/PolynomialLoss.lean
++++ b/lean/OAI/Tactic/Cost/PolynomialLoss.lean
+@@ -1,5 +1,12 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.SProd
++public import Mathlib.Data.SetLike.Basic
++public import Mathlib.Data.Setoid.Basic
+ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+ public import Mathlib.Tactic.Positivity.Basic
+ 
+--- a/lean/OAI/Tactic/TinyLinarith/SmallLinearGoals.lean
++++ b/lean/OAI/Tactic/TinyLinarith/SmallLinearGoals.lean
+@@ -1,5 +1,10 @@
+ module
+ 
++public import Mathlib.Data.Bracket
++public import Mathlib.Data.FunLike.Basic
++public import Mathlib.Data.FunLike.Embedding
++public import Mathlib.Data.FunLike.Equiv
++public import Mathlib.Data.SProd
+ public import Mathlib.Algebra.Order.Field.Basic
+ public meta import Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm
+ import Mathlib.Data.Int.Cast.Lemmas
