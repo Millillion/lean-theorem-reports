@@ -15,7 +15,7 @@ This answers a question that the physicist Barry Simon put first on a list of op
 
 **What doubt remains:**
 
-- The proof was published on 31 December 2026, and we found no other person who has checked it yet. Everything else passed.
+- We found no expert on this subject who has publicly explained that the Lean statements say what is claimed. We found one outside run of the checkers, but haven't confirmed whose it is. Everything else passed.
 - AI is on every side. OpenAI's models wrote the proof, and Claude ran this check. But the result rests on the checkers, which are ordinary programs that anyone can run.
 - We checked only the Lean proof, not OpenAI's paper. We found no sign that the paper has been peer reviewed.
 
@@ -58,6 +58,6 @@ theorem positiveVolumeEscape {n d : ℕ} (hn : 6 ≤ n) (hd : d = 2 ∨ d = 3)
 ## Check 4, independent humans confirm the statement and the proof: INCONCLUSIVE
 
 - **4.1** Not found yet.
-- **4.2** Not found yet. An automatic service, [Paperlane](https://github.com/pragyaangaur/paperlane/actions/runs/53102671610), also found that the proof uses only the three standard axioms, but it didn't run comparator.
-- **4.3** Not needed yet: there are no sources to confirm.
+- **4.2** Not confirmed yet. We found [one published run](https://github.com/ZimnyCreative/openai-math-dec31-verification) of comparator on this commit, where Lean's own checker and nanoda both accepted. We don't count it until we have confirmed whose it is. An automatic service, [Paperlane](https://github.com/pragyaangaur/paperlane/actions/runs/53102671610), also found that the proof uses only the three standard axioms, but it didn't run comparator.
+- **4.3** The run in 4.2 is not confirmed.
 - **4.4** We found no objection to this proof.
